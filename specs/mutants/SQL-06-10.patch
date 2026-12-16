@@ -1,0 +1,14 @@
+The query with gaps can run before every gap is filled.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..0ee2afa8 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -219,7 +219,7 @@ export function TaskView({
+   const effMode: SqlMode = desk || !gapsDef ? 'written' : mode;
+   const gaps = effMode === 'gaps' && gapsDef ? gapsDef : null;
+   const query = gaps ? composeGaps(gaps.sql, gaps.items, picks) : text;
+-  const missing = gaps ? emptyGaps(gaps.items, picks) : 0;
++  const missing = 0;
+   const ready = state.phase === 'ready';
+   const failed = state.phase === 'failed';
+   const stale = run !== null && run.source !== query;

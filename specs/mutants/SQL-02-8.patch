@@ -1,0 +1,14 @@
+The result has its header and count but no rows.
+diff --git a/apps/web/src/views/SqlResult.tsx b/apps/web/src/views/SqlResult.tsx
+index 7c02d494..0fd1f3ab 100644
+--- a/apps/web/src/views/SqlResult.tsx
++++ b/apps/web/src/views/SqlResult.tsx
+@@ -269,7 +269,7 @@ export function ResultTable({ result }: { result: Extract<QueryResult, { ok: tru
+           </tr>
+         </thead>
+         <tbody>
+-          {result.rows.map((row, r) => (
++          {result.rows.slice(result.rows.length).map((row, r) => (
+             <tr key={r}>
+               {row.map((v, c) => (
+                 <td key={c}>{v === null ? <i>NULL</i> : v}</td>

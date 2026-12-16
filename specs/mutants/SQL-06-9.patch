@@ -1,0 +1,14 @@
+The keys of the long tabs are 36 px high.
+diff --git a/apps/web/src/styles/app-sql.css b/apps/web/src/styles/app-sql.css
+index ac18f022..72088c8a 100644
+--- a/apps/web/src/styles/app-sql.css
++++ b/apps/web/src/styles/app-sql.css
+@@ -657,7 +657,7 @@ body:has(.sq) {
+   gap: var(--s2);
+ }
+ .sq-kb-grid.long {
+-  --sq-key-h: 44px;
++  --sq-key-h: 36px;
+ }
+ @media (max-height: 700px) {
+   .sq-kb-grid {

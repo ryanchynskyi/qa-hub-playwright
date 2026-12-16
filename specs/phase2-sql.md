@@ -10,8 +10,17 @@ These win over the rest of the plan. Checked against the app at `ef24a5aa`.
 - Tags go into `tag`, never into the title: `{ tag: ['@REQ-SQL-03'] }`.
 - SQL-07 is done: `tests/api/sql-check.spec.ts`. `api.sqlReveal` and `api.sqlCheck` exist; negatives
   use `api.raw`, so `sqlCheckRaw` is not needed.
-- Seeding the storage: the helper writes `qa-hub-sql-v1` only when the key is absent. An init script
-  runs on every load, so an unconditional one would overwrite what the page saved before a reload.
+- The prerequisites exist; names differ from the plan below. Page object: `src/pages/sql-page.ts`
+  (fixture `sql`): `readTasks()` opens the list and returns `{ id, n }[]`, `gotoTask(n)`,
+  `expectReady()`, `runQuery(sql)`, `submitAnswer(text)`, `openTab(key)`, `expectFailed()`. Network
+  (`src/helpers/network.ts`): `recordUrls(page, part)`, `collectBuiltFiles(page)`,
+  `removeSqlEngine(page, 'engine' | 'worker')` → `restore`. Storage (`src/helpers/sql-progress.ts`):
+  `SOLVED`, `SHOWN`, `writeSqlRows`, `writeSqlStorage` (raw), `readSqlRow`.
+- Seeding the storage: from the list page (`readTasks()` first), then `page.reload()` or a goto. The
+  list saves nothing by itself, so no init script is needed.
+- A number needs no query on a wide screen, but on a phone the answer field appears only after a
+  query returned rows (`okResult` in `SqlTask.tsx`).
+- `sql-back` and `sql-panel-open` are wide-screen only: step 5 of 1.3 is a desktop test of its own.
 - 1.1: no wait for an idle network. With the rows on screen the recorded `.bin` list is empty; then
   `sql-open`, and `expect.poll` sees a `.bin` request. The second half proves that the recorder works.
 - 1.2 is three tests: the mixed progress, every task passed, the number past the last one.
@@ -21,8 +30,8 @@ These win over the rest of the plan. Checked against the app at `ef24a5aa`.
   nothing was sent. In step 3 the anchor is `sql-hint`, checked before `sql-verdict` is absent.
 - 1.7–1.9: PostgreSQL's own message is matched verbatim. Our sentence is proved by a short fragment
   copied from the walk (the `lang` fixture pins `uk`). Walk `42P01` too: the plan did not see it.
-- 1.12: the app reloads the page once when the chunk is missing, so wait for the second refused
-  request before `sql-fail`.
+- 1.12: the app reloads the page once when the chunk is missing, so wait until
+  `recordUrls(page, '/assets/engine-')` holds two requests before `sql-fail`.
 - 1.15, step 3 goes to `tests/api/seo.spec.ts`, written by the main session: static pages are
   fetched with `request`, as the other checks of that file.
 - 1.18 is table-driven, one test per raw value, plus the broken row and the repair as tests of
@@ -35,6 +44,14 @@ These win over the rest of the plan. Checked against the app at `ef24a5aa`.
   `ownKeys`), the toggle hides it (`system`).
 - 1.20: every Senior task has gaps (`tasks.ts`: 7 and 11–14). Step 2 is one click per gap: take
   `sql-gap` count first, then pick option 1 of each gap in order.
+- 1.20, step 3 is wrong: «Написати свій запит» opens the editor itself (checklist SQL-004), it does not
+  copy the picks (`onMode` in `SqlTask.tsx` leaves the text alone). On a first visit the editor is empty;
+  type a query there, go back to the gaps (the picks stay) and return: the typed query is still there.
+- 1.19, step 3: the key under test is a column key of the table tab; its text is read from
+  the key itself, not hard-coded.
+- 1.10 has a lower bound too: a query of 3 seconds finishes. 1.9 also covers an unknown column (42703).
+- 1.11: the reload after «Спробувати ще раз» is asserted: after a deploy the old page knows only the
+  addresses of the removed files.
 - Ambiguity 2: «asks nothing» means no confirmation dialog; the request stays asserted. Ambiguities 4
   and 5: the code's behaviour is pinned, the wording is a question for the app's owner (A17).
 

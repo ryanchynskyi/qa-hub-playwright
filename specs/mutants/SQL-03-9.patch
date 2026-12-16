@@ -1,0 +1,14 @@
+«Спробувати ще раз» after a deploy keeps the old page.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..c18d2004 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -109,7 +109,7 @@ export function useSqlEngine(): {
+   const retry = () => {
+     if (engine) {
+       // The old build's files are gone from the site: the same addresses would fail for ever.
+-      if (state.phase === 'failed' && state.stale && !isOffline()) window.location.reload();
++      if (state.phase === 'failed' && state.stale && isOffline()) window.location.reload();
+       else engine.retry();
+       return;
+     }

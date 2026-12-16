@@ -1,0 +1,14 @@
+A saved draft is not put back in the editor.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..88ab2308 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -165,7 +165,7 @@ export function TaskView({
+   const gapsDef = task.gaps;
+ 
+   const [mode, setMode] = useState<SqlMode>(saved?.mode ?? (gapsDef ? 'gaps' : 'written'));
+-  const [text, setText] = useState(saved?.draft ?? '');
++  const [text, setText] = useState('');
+   const [picks, setPicks] = useState<number[]>(() =>
+     gapsDef ? validPicks(gapsDef.items, saved?.gaps) : [],
+   );

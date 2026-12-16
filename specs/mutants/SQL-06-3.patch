@@ -1,0 +1,23 @@
+The desktop shows the gaps too.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..f6a5b16c 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -216,7 +216,7 @@ export function TaskView({
+   const dirty = useRef(false);
+   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+ 
+-  const effMode: SqlMode = desk || !gapsDef ? 'written' : mode;
++  const effMode: SqlMode = !gapsDef ? 'written' : mode;
+   const gaps = effMode === 'gaps' && gapsDef ? gapsDef : null;
+   const query = gaps ? composeGaps(gaps.sql, gaps.items, picks) : text;
+   const missing = gaps ? emptyGaps(gaps.items, picks) : 0;
+@@ -712,7 +712,7 @@ export function TaskView({
+ 
+   // ---- desktop
+ 
+-  if (desk) {
++  if (desk && !gaps) {
+     return (
+       <SqlFrame
+         kicker={kicker}

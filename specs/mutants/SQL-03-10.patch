@@ -1,0 +1,14 @@
+A query is stopped after 1 second.
+diff --git a/apps/web/src/sql/engine.ts b/apps/web/src/sql/engine.ts
+index 92a70b95..828929b7 100644
+--- a/apps/web/src/sql/engine.ts
++++ b/apps/web/src/sql/engine.ts
+@@ -29,7 +29,7 @@ export interface EngineDeps {
+ }
+ 
+ /** A query running longer than this is stopped and the engine starts again. */
+-export const QUERY_TIMEOUT_MS = 5000;
++export const QUERY_TIMEOUT_MS = 1000;
+ 
+ const startWorker = (): WorkerLike =>
+   new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }) as WorkerLike;

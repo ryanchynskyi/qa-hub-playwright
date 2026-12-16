@@ -1,0 +1,14 @@
+The Senior tasks are missing from the list.
+diff --git a/apps/web/src/views/Sql.tsx b/apps/web/src/views/Sql.tsx
+index 55b1f4ab..43c0fdeb 100644
+--- a/apps/web/src/views/Sql.tsx
++++ b/apps/web/src/views/Sql.tsx
+@@ -14,7 +14,7 @@ import {
+ import { SqlFrame } from './SqlFrame';
+ import { TaskView, useSqlEngine } from './SqlTask';
+ 
+-const TIERS: BugTier[] = ['junior', 'middle', 'senior'];
++const TIERS: BugTier[] = ['junior', 'middle'];
+ 
+ /** The × of the list: back to where the player came from inside the site, else home. */
+ function useLeaveList() {

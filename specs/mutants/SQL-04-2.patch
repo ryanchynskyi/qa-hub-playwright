@@ -1,0 +1,13 @@
+A failed reveal takes its button away.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..b883340c 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -423,6 +423,7 @@ export function TaskView({
+       wantFocus.current = true;
+       setVerdict({ kind: 'revealed', solution: res, tries: 0 });
+     } catch (e) {
++      setVerdict(null);
+       setProblem(problemOf(e));
+     }
+   };

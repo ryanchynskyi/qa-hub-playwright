@@ -1,0 +1,14 @@
+«Продовжити» opens the first task even when it is passed.
+diff --git a/apps/web/src/lib/sql-progress.ts b/apps/web/src/lib/sql-progress.ts
+index 9e43c8ce..3f59d661 100644
+--- a/apps/web/src/lib/sql-progress.ts
++++ b/apps/web/src/lib/sql-progress.ts
+@@ -112,7 +112,7 @@ export function firstSqlTask<T extends NumberedTask>(
+   p: SqlProgress,
+ ): T | null {
+   const sorted = [...tasks].sort((a, b) => a.n - b.n);
+-  return sorted.find((t) => !sqlPassed(p.tasks[t.id])) ?? sorted[0] ?? null;
++  return sorted[0] ?? null;
+ }
+ 
+ /** The first task after number `n` that is not passed; null when none is left (go to the list). */

@@ -1,0 +1,14 @@
+The tabs of the SQL keyboard do not switch.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..74584f21 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -952,7 +952,7 @@ export function TaskView({
+               sql={text}
+               taRef={taRef}
+               tab={kbTab}
+-              onTab={setKbTab}
++              onTab={() => undefined}
+             />
+           )}
+           <div className="sq-run-bar">

@@ -1,0 +1,14 @@
+The static page of a task carries its solution.
+diff --git a/apps/web/scripts/prerender-sql.ts b/apps/web/scripts/prerender-sql.ts
+index eb6cd70a..1092e663 100644
+--- a/apps/web/scripts/prerender-sql.ts
++++ b/apps/web/scripts/prerender-sql.ts
+@@ -75,7 +75,7 @@ export function sqlPages(lang: Lang, input: SqlPagesInput): Page[] {
+     },
+   ];
+   for (const t of tasks) {
+-    pages.push({ path: p(taskPath(t.n)), lang, title: SITE_NAME, index: false });
++    pages.push({ path: p(taskPath(t.n)), lang, title: SITE_NAME, index: false, body: '<pre>WHERE city IS NULL</pre>' });
+   }
+   return pages;
+ }

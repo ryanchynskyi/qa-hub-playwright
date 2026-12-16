@@ -1,0 +1,17 @@
+A broken row is kept.
+diff --git a/apps/web/src/lib/sql-progress.ts b/apps/web/src/lib/sql-progress.ts
+index 9e43c8ce..1d150b94 100644
+--- a/apps/web/src/lib/sql-progress.ts
++++ b/apps/web/src/lib/sql-progress.ts
+@@ -46,9 +46,9 @@ export function parseSqlProgress(raw: string | null): SqlProgress {
+     if (!v || typeof v !== 'object' || !v.tasks || typeof v.tasks !== 'object') return EMPTY;
+     const tasks: Record<string, SqlTaskProgress> = {};
+     for (const [id, row] of Object.entries(v.tasks as Record<string, Record<string, unknown>>)) {
+-      if (!row || typeof row !== 'object' || !isCount(row.attempts)) continue;
++      if (!row || typeof row !== 'object') continue;
+       tasks[id] = {
+-        attempts: Math.floor(row.attempts),
++        attempts: Math.floor(row.attempts as number),
+         ...(row.started === true ? { started: true } : {}),
+         ...(typeof row.solvedAt === 'string' ? { solvedAt: row.solvedAt } : {}),
+         ...(typeof row.shownAt === 'string' ? { shownAt: row.shownAt } : {}),

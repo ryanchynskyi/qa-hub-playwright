@@ -1,0 +1,14 @@
+A task with a shown solution does not count as passed.
+diff --git a/apps/web/src/lib/sql-progress.ts b/apps/web/src/lib/sql-progress.ts
+index 9e43c8ce..8b307d10 100644
+--- a/apps/web/src/lib/sql-progress.ts
++++ b/apps/web/src/lib/sql-progress.ts
+@@ -96,7 +96,7 @@ export function withSqlDraft(
+ 
+ /** A task counts as passed after a right answer or after the solution was shown. */
+ export const sqlPassed = (row: SqlTaskProgress | undefined): boolean =>
+-  Boolean(row?.solvedAt || row?.shownAt);
++  Boolean(row?.solvedAt);
+ 
+ export const sqlDoneCount = (ids: readonly string[], p: SqlProgress): number =>
+   ids.filter((id) => sqlPassed(p.tasks[id])).length;

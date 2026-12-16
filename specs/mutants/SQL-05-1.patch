@@ -1,0 +1,23 @@
+Leaving a task before the pause of 400 ms loses the draft.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..0c010386 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -291,7 +291,7 @@ export function TaskView({
+     timer.current = setTimeout(flush, 400);
+   };
+   useEffect(() => {
+-    const leave = () => flush();
++    const leave = () => clearTimeout(timer.current);
+     window.addEventListener('pagehide', leave);
+     return () => {
+       window.removeEventListener('pagehide', leave);
+@@ -644,7 +644,7 @@ export function TaskView({
+   const frameState = verdict ? (verdict.kind === 'wrong' ? 'wrong' : verdict.kind) : 'open';
+ 
+   const leave = () => {
+-    flush();
++    clearTimeout(timer.current);
+     if ((location.state as { from?: string } | null)?.from === 'list') navigate(-1);
+     else navigate('/sql', { replace: true, state: { home: true } });
+   };

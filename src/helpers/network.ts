@@ -40,3 +40,43 @@ export function recordApiRequests(page: Page, path: string): { method: string; b
   });
   return sent;
 }
+
+/**
+ * URLs of every request this page sends from now on whose URL contains `part` (`.bin`,
+ * `/assets/engine-`), for "nothing was downloaded" checks. Anchor an empty list: show that the
+ * same recorder fills once the download is due.
+ */
+export function recordUrls(page: Page, part: string): string[] {
+  const urls: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes(part)) urls.push(request.url());
+  });
+  return urls;
+}
+
+/** URL and text of every HTML and JavaScript file this page receives from now on. */
+export function collectBuiltFiles(page: Page): { url: string; body: string }[] {
+  const files: { url: string; body: string }[] = [];
+  page.on('response', async (response) => {
+    if (!/javascript|html/.test(response.headers()['content-type'] ?? '')) return;
+    // A redirect, or a file still loading when the page moved on, has no body.
+    const body = await response.text().catch(() => '');
+    files.push({ url: response.url(), body });
+  });
+  return files;
+}
+
+/**
+ * Models a deploy that removed a file of the SQL engine (404), until `restore` is called: `engine`
+ * is the chunk the page imports, `worker` the script of the worker that runs PostgreSQL. A route
+ * of the context: a worker's own script is not a request of the page in every browser.
+ */
+export async function removeSqlEngine(
+  page: Page,
+  file: 'engine' | 'worker',
+): Promise<() => Promise<void>> {
+  const url = new RegExp(`/assets/${file}-[^/]+\\.js`);
+  const handler = (route: Route): Promise<void> => route.fulfill({ status: 404, body: 'gone' });
+  await page.context().route(url, handler);
+  return () => page.context().unroute(url, handler);
+}

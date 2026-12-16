@@ -1,0 +1,16 @@
+A write gets the general sentence, not the one about a read-only base.
+diff --git a/apps/web/src/views/SqlResult.tsx b/apps/web/src/views/SqlResult.tsx
+index 7c02d494..4dcb920d 100644
+--- a/apps/web/src/views/SqlResult.tsx
++++ b/apps/web/src/views/SqlResult.tsx
+@@ -196,8 +196,8 @@ function errorSentence(
+   kind: ReturnType<typeof errorKind>,
+   line: number | null,
+ ): string {
+-  if (kind === 'several' || kind === 'zero' || kind === 'readonly') return t.err.noLine[kind];
+-  const body = t.err.kind[kind];
++  if (kind === 'several' || kind === 'zero') return t.err.noLine[kind];
++  const body = t.err.kind[kind === 'readonly' ? 'other' : kind];
+   const head =
+     line === null ? body.charAt(0).toUpperCase() + body.slice(1) : `${t.err.line(line)} ${body}`;
+   return `${head} ${t.err.verbatim}`;

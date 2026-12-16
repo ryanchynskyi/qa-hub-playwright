@@ -1,0 +1,14 @@
+The right panel leaves out the typical mistakes.
+diff --git a/apps/web/src/views/SqlAnswer.tsx b/apps/web/src/views/SqlAnswer.tsx
+index b3ec77b5..287cdebc 100644
+--- a/apps/web/src/views/SqlAnswer.tsx
++++ b/apps/web/src/views/SqlAnswer.tsx
+@@ -230,7 +230,7 @@ export function RightPanel({
+         <span className="sq-kick">{t.solution}</span>
+         <CodeBlock sql={solution.solution} testId="sql-solution" />
+       </section>
+-      {solution.mistakes.length > 0 && (
++      {solution.mistakes.length > 99 && (
+         <section className="sq-sec">
+           <span className="sq-kick">{t.mistakes}</span>
+           <ul className="sq-mistakes">

@@ -1,0 +1,14 @@
+The right panel has no explanation.
+diff --git a/apps/web/src/views/SqlAnswer.tsx b/apps/web/src/views/SqlAnswer.tsx
+index b3ec77b5..e153ac01 100644
+--- a/apps/web/src/views/SqlAnswer.tsx
++++ b/apps/web/src/views/SqlAnswer.tsx
+@@ -223,7 +223,7 @@ export function RightPanel({
+       <section className="sq-sec">
+         <h3 className="sq-h3">{t.explanation}</h3>
+         <p className="sq-tx">
+-          <Rich text={solution.explanation} />
++          <Rich text="" />
+         </p>
+       </section>
+       <section className="sq-sec">

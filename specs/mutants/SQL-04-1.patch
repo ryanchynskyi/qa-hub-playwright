@@ -1,0 +1,14 @@
+A revealed task is saved as solved.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..a5dc6cfb 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -415,7 +415,7 @@ export function TaskView({
+     try {
+       const res = await api.sqlCheck(task.id, lang, { reveal: true });
+       if (res.result === 'wrong') return;
+-      recordSqlShown(task.id);
++      recordSqlSolved(task.id);
+       revealed.current = true;
+       track('sql_reveal', { n: task.n });
+       setProblem(null);
