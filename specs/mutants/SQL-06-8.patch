@@ -1,0 +1,14 @@
+A column key types its id, not its name.
+diff --git a/apps/web/src/sql/keys.ts b/apps/web/src/sql/keys.ts
+index 6064d4d5..d3dd3200 100644
+--- a/apps/web/src/sql/keys.ts
++++ b/apps/web/src/sql/keys.ts
+@@ -263,7 +263,7 @@ export function tableKeys(sql: string, table: KeyTable, all: KeyTable[]): KeyBut
+   const word = (text: string, id: string): KeyButton => ({
+     label: text,
+     id,
+-    key: { kind: 'word', text },
++    key: { kind: 'word', text: id },
+     span: text.length > 9 ? 3 : 2,
+   });
+   const keys = [word(table.name, table.name)];

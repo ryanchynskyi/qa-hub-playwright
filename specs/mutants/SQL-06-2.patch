@@ -1,0 +1,14 @@
+A task with gaps opens the editor on a phone.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..f80afc14 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -164,7 +164,7 @@ export function TaskView({
+   const saved = progress.tasks[task.id];
+   const gapsDef = task.gaps;
+ 
+-  const [mode, setMode] = useState<SqlMode>(saved?.mode ?? (gapsDef ? 'gaps' : 'written'));
++  const [mode, setMode] = useState<SqlMode>(saved?.mode ?? 'written');
+   const [text, setText] = useState(saved?.draft ?? '');
+   const [picks, setPicks] = useState<number[]>(() =>
+     gapsDef ? validPicks(gapsDef.items, saved?.gaps) : [],

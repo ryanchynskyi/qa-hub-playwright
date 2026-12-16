@@ -1,0 +1,14 @@
+«Далі» does not skip a solved task.
+diff --git a/apps/web/src/lib/sql-progress.ts b/apps/web/src/lib/sql-progress.ts
+index 9e43c8ce..10a20a00 100644
+--- a/apps/web/src/lib/sql-progress.ts
++++ b/apps/web/src/lib/sql-progress.ts
+@@ -122,7 +122,7 @@ export function nextSqlTask<T extends NumberedTask>(
+   n: number,
+ ): T | null {
+   const sorted = [...tasks].sort((a, b) => a.n - b.n);
+-  return sorted.find((t) => t.n > n && !sqlPassed(p.tasks[t.id])) ?? null;
++  return sorted.find((t) => t.n > n) ?? null;
+ }
+ 
+ function read(): SqlProgress {

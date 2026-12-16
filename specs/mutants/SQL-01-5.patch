@@ -1,0 +1,14 @@
+The card names the number of passed tasks plus one, not the number of the task.
+diff --git a/apps/web/src/views/Sql.tsx b/apps/web/src/views/Sql.tsx
+index 55b1f4ab..bca4cb80 100644
+--- a/apps/web/src/views/Sql.tsx
++++ b/apps/web/src/views/Sql.tsx
+@@ -78,7 +78,7 @@ export function SqlList() {
+   const kick = allDone
+     ? t.list.allDone(tasks.length)
+     : started && now
+-      ? t.list.resume(now.n, tasks.length)
++      ? t.list.resume(done + 1, tasks.length)
+       : t.list.start(tasks.length);
+   const cta = now && (
+     <div className="sq-cta" data-testid="sql-continue" data-key={now.id}>

@@ -1,0 +1,27 @@
+Unreadable storage breaks the page.
+diff --git a/apps/web/src/lib/sql-progress.ts b/apps/web/src/lib/sql-progress.ts
+index 9e43c8ce..efce5e6a 100644
+--- a/apps/web/src/lib/sql-progress.ts
++++ b/apps/web/src/lib/sql-progress.ts
+@@ -58,8 +58,8 @@ export function parseSqlProgress(raw: string | null): SqlProgress {
+       };
+     }
+     return { tasks };
+-  } catch {
+-    return EMPTY;
++  } catch (e) {
++    throw e;
+   }
+ }
+ 
+@@ -128,8 +128,8 @@ export function nextSqlTask<T extends NumberedTask>(
+ function read(): SqlProgress {
+   try {
+     return parseSqlProgress(localStorage.getItem(KEY));
+-  } catch {
+-    return EMPTY;
++  } catch (e) {
++    throw e;
+   }
+ }
+ 

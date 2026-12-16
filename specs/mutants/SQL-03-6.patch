@@ -1,0 +1,13 @@
+«Спробувати ще раз» does nothing.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..e5da0271 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -440,7 +440,6 @@ export function TaskView({
+ 
+   const again = () => {
+     toWork.current = true;
+-    onRetry();
+   };
+ 
+   // ---- pieces

@@ -35,11 +35,13 @@ import {
   RecallCard,
   SavedAskedQuestions,
   SearchHits,
+  SqlCheck,
   User,
   type Interview,
   type InterviewOutcome,
   type Lang,
   type QuestionLevel,
+  type SqlRevealed,
   type UploadStatus,
 } from './schemas';
 
@@ -123,6 +125,18 @@ export class ApiClient {
 
   async correctIndex(questionId: string): Promise<number> {
     return (await this.checkAnswer(questionId, null)).correctIndex;
+  }
+
+  /** Checks the number typed for an SQL practice task; nothing is stored. */
+  sqlCheck(taskId: string, answer: string, lang: Lang = 'uk'): Promise<SqlCheck> {
+    return this.postJson('sql/check', { taskId, answer, lang }, SqlCheck);
+  }
+
+  /** The task's answer, solution query and typical mistakes, for a deterministic UI test. */
+  async sqlReveal(taskId: string, lang: Lang = 'uk'): Promise<SqlRevealed> {
+    const check = await this.postJson('sql/check', { taskId, lang, reveal: true }, SqlCheck);
+    if (check.result !== 'revealed') throw new Error(`reveal answered ${check.result}`);
+    return check;
   }
 
   recallCards(lang: Lang = 'uk'): Promise<RecallCard[]> {

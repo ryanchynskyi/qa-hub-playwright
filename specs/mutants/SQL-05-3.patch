@@ -1,0 +1,14 @@
+A cleared query is not saved.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..5ae3ec64 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -310,7 +310,7 @@ export function TaskView({
+     setText(v);
+     setNeedQuery(false);
+     begin();
+-    queueSave({ draft: v });
++    if (v) queueSave({ draft: v });
+   };
+   const onMode = (m: SqlMode) => {
+     setMode(m);

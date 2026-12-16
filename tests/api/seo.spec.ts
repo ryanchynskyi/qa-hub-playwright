@@ -73,3 +73,35 @@ test(
     for (const explanation of explanations) expect.soft(html).not.toContain(explanation);
   },
 );
+
+for (const [lang, root] of [
+  ['uk', 'sql/'],
+  ['en', 'en/sql/'],
+] as const) {
+  test(
+    `the static pages of /${root} ship no solution and no explanation`,
+    { tag: ['@REQ-SQL-04', '@prod-safe'] },
+    async ({ request, api }) => {
+      const list = await (await request.get(root)).text();
+      expect(list).toContain(`<link rel="canonical" href="${SITE}${root}"`);
+      const links = [...list.matchAll(/href="\/([^"]*sql\/\d+\/)"/g)].map((m) => m[1]!);
+      const paths = [...new Set(links)].filter((path) => path.startsWith(root));
+      expect(paths.length).toBeGreaterThan(0);
+
+      // No endpoint lists the task ids: one task is the anchor, looked for in every page.
+      const { solution, explanation } = await api.sqlReveal('no-city', lang);
+      // `code` in backticks would be a tag in HTML: look for the plain text around it.
+      const phrases = explanation.split('`').filter(plain);
+      expect(phrases.length).toBeGreaterThan(0);
+      const secrets = [...phrases, ...solution.split('\n').map((line) => line.trim())];
+      for (const secret of secrets) expect.soft(list).not.toContain(secret);
+      for (const path of paths) {
+        const res = await request.get(path);
+        expect(res.status(), path).toBe(200);
+        const html = await res.text();
+        expect(html, path).toContain('<meta name="robots" content="noindex"');
+        for (const secret of secrets) expect.soft(html, path).not.toContain(secret);
+      }
+    },
+  );
+}

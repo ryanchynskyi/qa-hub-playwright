@@ -1,0 +1,14 @@
+A typical mistake gets no note of its own.
+diff --git a/apps/api/src/routes/sql.ts b/apps/api/src/routes/sql.ts
+index c0abb3a..ed9c902 100644
+--- a/apps/api/src/routes/sql.ts
++++ b/apps/api/src/routes/sql.ts
+@@ -45,7 +45,7 @@ export const sqlRoutes: FastifyPluginAsync = async (app) => {
+       const show = hintSource.show;
+       return {
+         result: 'wrong',
+-        note: mistake ? mistake.note[lang] : null,
++        note: null,
+         hint: hintSource.hint[lang],
+         show: show ? { label: show.label[lang], sql: show.sql } : null,
+       };

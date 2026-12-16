@@ -1,0 +1,14 @@
+Text that is not a number is sent to the server.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..a40b12df 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -364,7 +364,7 @@ export function TaskView({
+   const check = async () => {
+     if (checking) return;
+     const typed = answer.trim();
+-    if (parseSqlAnswer(typed) === null) {
++    if (typed === '') {
+       setProblem('notNumber');
+       return;
+     }

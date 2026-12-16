@@ -1,0 +1,14 @@
+The rows of a hint do not close.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..5c22bde4 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -465,7 +465,7 @@ export function TaskView({
+       shown={shown}
+       showBusy={showBusy || running || !ready}
+       onShow={() => void showRows()}
+-      onHideShow={() => setShown(null)}
++      onHideShow={() => undefined}
+       onReveal={() => void reveal()}
+       hintRef={focusNew}
+     />

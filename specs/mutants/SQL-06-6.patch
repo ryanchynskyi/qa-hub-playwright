@@ -1,0 +1,14 @@
+The next empty gap does not open after a pick.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..ac23688e 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -324,7 +324,7 @@ export function TaskView({
+     setPicks(nextPicks);
+     const after = nextPicks.findIndex((p, i) => i > gap && p < 0);
+     const open = after >= 0 ? after : firstEmptyGap(gapsDef.items, nextPicks);
+-    setOpenGap(open);
++    setOpenGap(null);
+     lastGap.current = open ?? gap;
+     // All filled: the options go away, and the focus with them.
+     if (open === null) toWork.current = true;

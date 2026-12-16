@@ -1,0 +1,14 @@
+The hint goes away when another number is typed.
+diff --git a/apps/web/src/views/SqlAnswer.tsx b/apps/web/src/views/SqlAnswer.tsx
+index b3ec77b5..67401641 100644
+--- a/apps/web/src/views/SqlAnswer.tsx
++++ b/apps/web/src/views/SqlAnswer.tsx
+@@ -124,7 +124,7 @@ export function AnswerBlock({
+           </span>
+         </div>
+       )}
+-      {wrong && (
++      {wrong && message && (
+         <>
+           <section key={wrong.id} className="sq-hint" data-testid="sql-hint">
+             <h2 tabIndex={-1} ref={hintRef}>

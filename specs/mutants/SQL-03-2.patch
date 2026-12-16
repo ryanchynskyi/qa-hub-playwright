@@ -1,0 +1,14 @@
+PostgreSQL's own message is not shown.
+diff --git a/apps/web/src/views/SqlResult.tsx b/apps/web/src/views/SqlResult.tsx
+index 7c02d494..38cfec6f 100644
+--- a/apps/web/src/views/SqlResult.tsx
++++ b/apps/web/src/views/SqlResult.tsx
+@@ -226,7 +226,7 @@ export function QueryError({
+       <div data-testid="sql-error-text" data-key={result.code ?? ''}>
+         <p className="sq-tx">{errorSentence(t, kind, spot?.line ?? null)}</p>
+         <div className="sq-pg" lang="en" translate="no">
+-          <span className="sq-pg-msg">{result.message}</span>
++          <span className="sq-pg-msg" />
+           {spot && (
+             <div
+               className="sq-pg-line"

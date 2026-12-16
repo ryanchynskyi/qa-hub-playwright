@@ -1,0 +1,14 @@
+A right answer is not saved.
+diff --git a/apps/web/src/lib/sql-progress.ts b/apps/web/src/lib/sql-progress.ts
+index 9e43c8ce..3d22a245 100644
+--- a/apps/web/src/lib/sql-progress.ts
++++ b/apps/web/src/lib/sql-progress.ts
+@@ -174,7 +174,7 @@ export function recordSqlStart(id: string): boolean {
+ }
+ export const recordSqlAttempt = (id: string) => update((p) => withSqlAttempt(p, id));
+ export const recordSqlSolved = (id: string) =>
+-  update((p) => withSqlSolved(p, id, new Date().toISOString()));
++  store.set(withSqlSolved(store.get(), id, new Date().toISOString()));
+ export const recordSqlShown = (id: string) =>
+   update((p) => withSqlShown(p, id, new Date().toISOString()));
+ export const saveSqlDraft = (

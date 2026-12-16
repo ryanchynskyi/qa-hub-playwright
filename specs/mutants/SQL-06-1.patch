@@ -1,0 +1,13 @@
+A run on a phone does not open «Результат».
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..db947e01 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -355,7 +355,6 @@ export function TaskView({
+     }
+     if (!desk) {
+       wantFocus.current = true;
+-      setTab('result');
+     }
+   };
+ 

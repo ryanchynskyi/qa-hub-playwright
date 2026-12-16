@@ -1,0 +1,14 @@
+An inherited key (constructor) counts as a task.
+diff --git a/apps/api/src/routes/sql.ts b/apps/api/src/routes/sql.ts
+index c0abb3a..9804650 100644
+--- a/apps/api/src/routes/sql.ts
++++ b/apps/api/src/routes/sql.ts
+@@ -33,7 +33,7 @@ export const sqlRoutes: FastifyPluginAsync = async (app) => {
+       const body = sqlCheckSchema.parse(req.body);
+       reply.header('cache-control', 'no-store');
+       // Own keys only: `__proto__` and `constructor` must not find an inherited value.
+-      const task = Object.hasOwn(SQL_ANSWERS, body.taskId) ? SQL_ANSWERS[body.taskId] : undefined;
++      const task = body.taskId in SQL_ANSWERS ? SQL_ANSWERS[body.taskId] : undefined;
+       if (!task) throw notFound('task');
+       const lang = body.lang;
+       if ('reveal' in body) return { result: 'revealed', ...solution(task, lang) };

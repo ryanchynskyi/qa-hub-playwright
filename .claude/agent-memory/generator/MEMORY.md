@@ -14,3 +14,4 @@
 - [Survivor would show](survivor-would-show.md) — a gone/replaced claim needs setup where the survivor would win the read
 - [Exact, not a range](exact-not-range.md) — an input→target claim asserts the state computed for that target, not any-of
 - [Use the named member](use-the-named-member.md) — a locator or helper from src/ is used as declared there: the page-object member, the module import
+- [A no-op looks the same](no-op-looks-the-same.md) — an expect must fail when the action did nothing: exact value, switched state, a setup where the difference shows

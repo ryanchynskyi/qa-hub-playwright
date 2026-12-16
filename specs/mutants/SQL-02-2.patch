@@ -1,0 +1,18 @@
+«Далі» after the last task goes back to an unsolved one instead of the list.
+diff --git a/apps/web/src/lib/sql-progress.ts b/apps/web/src/lib/sql-progress.ts
+index 9e43c8ce..128a6841 100644
+--- a/apps/web/src/lib/sql-progress.ts
++++ b/apps/web/src/lib/sql-progress.ts
+@@ -122,7 +122,11 @@ export function nextSqlTask<T extends NumberedTask>(
+   n: number,
+ ): T | null {
+   const sorted = [...tasks].sort((a, b) => a.n - b.n);
+-  return sorted.find((t) => t.n > n && !sqlPassed(p.tasks[t.id])) ?? null;
++  return (
++    sorted.find((t) => t.n > n && !sqlPassed(p.tasks[t.id])) ??
++    sorted.find((t) => t.n !== n && !sqlPassed(p.tasks[t.id])) ??
++    null
++  );
+ }
+ 
+ function read(): SqlProgress {

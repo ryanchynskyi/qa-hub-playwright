@@ -1,0 +1,14 @@
+The database accepts writes.
+diff --git a/apps/web/src/sql/query.ts b/apps/web/src/sql/query.ts
+index d1399338..27dfca71 100644
+--- a/apps/web/src/sql/query.ts
++++ b/apps/web/src/sql/query.ts
+@@ -82,7 +82,7 @@ export async function runQuery(
+   const t = performance.now();
+   const ms = () => Math.round(performance.now() - t);
+   try {
+-    await db.exec('BEGIN TRANSACTION READ ONLY');
++    await db.exec('BEGIN TRANSACTION');
+     const r = await db.query<unknown[]>(sql, [], { rowMode: 'array', parsers: RAW_TEXT });
+     return {
+       ok: true,

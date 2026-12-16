@@ -1,0 +1,14 @@
+«ABC» does not hide the SQL keyboard.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..46a4bd36 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -945,7 +945,7 @@ export function TaskView({
+         )
+       ) : (
+         <div className="sq-dock">
+-          {ownKeys && (
++          {true && (
+             <SqlKeyboard
+               tables={taskTables}
+               all={allKeyTables}

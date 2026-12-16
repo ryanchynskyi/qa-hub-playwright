@@ -1,0 +1,13 @@
+The list starts the engine and downloads the database.
+diff --git a/apps/web/src/views/Sql.tsx b/apps/web/src/views/Sql.tsx
+index 55b1f4ab..8e13e791 100644
+--- a/apps/web/src/views/Sql.tsx
++++ b/apps/web/src/views/Sql.tsx
+@@ -60,6 +60,7 @@ export function SqlList() {
+   const q = useSqlTasks();
+   const progress = useSqlProgress();
+   const leave = useLeaveList();
++  useSqlEngine();
+   if (q.isError) return <Status text={t.loadError} />;
+   if (!q.data) return <Status text={t.loading} />;
+   const { tasks } = q.data;

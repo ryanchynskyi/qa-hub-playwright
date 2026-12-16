@@ -1,0 +1,13 @@
+The chosen way of writing is not remembered.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..06b1bfe7 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -316,7 +316,6 @@ export function TaskView({
+     setMode(m);
+     if (m === 'written') setTab('query');
+     toWork.current = true;
+-    queueSave({ mode: m });
+   };
+   const onPick = (gap: number, option: number) => {
+     if (!gapsDef) return;

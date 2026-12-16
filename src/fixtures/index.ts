@@ -38,6 +38,7 @@ import { PlanPage } from '../pages/plan-page';
 import { ProfilePage } from '../pages/profile-page';
 import { QuizPage } from '../pages/quiz-page';
 import { RecallPage } from '../pages/recall-page';
+import { SqlPage } from '../pages/sql-page';
 
 export type Device = 'desktop' | 'tablet' | 'phone';
 
@@ -106,6 +107,7 @@ interface TestFixtures {
   dashboard: DashboardPage;
   quiz: QuizPage;
   recall: RecallPage;
+  sql: SqlPage;
   auth: AuthPage;
   kb: KbPage;
   profile: ProfilePage;
@@ -300,6 +302,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   dashboard: async ({ page }, use) => use(new DashboardPage(page)),
   quiz: async ({ page }, use) => use(new QuizPage(page)),
   recall: async ({ page }, use) => use(new RecallPage(page)),
+  sql: async ({ page }, use) => use(new SqlPage(page)),
   auth: async ({ page }, use) => use(new AuthPage(page)),
   kb: async ({ page }, use) => use(new KbPage(page)),
   profile: async ({ page }, use) => use(new ProfilePage(page)),

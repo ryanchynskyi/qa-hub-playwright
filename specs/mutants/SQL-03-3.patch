@@ -1,0 +1,14 @@
+The wrong word is not underlined.
+diff --git a/apps/web/src/views/SqlResult.tsx b/apps/web/src/views/SqlResult.tsx
+index 7c02d494..8ef431a7 100644
+--- a/apps/web/src/views/SqlResult.tsx
++++ b/apps/web/src/views/SqlResult.tsx
+@@ -23,7 +23,7 @@ const CLASS: Record<SqlToken['kind'], string | undefined> = {
+ /** The coloured pieces of a query (the text itself is unchanged). */
+ export function Tokens({ tokens }: { tokens: SqlToken[] }) {
+   return tokens.map((t, i) => {
+-    const cls = [CLASS[t.kind], t.bad ? 'sq-bad' : undefined].filter(Boolean).join(' ');
++    const cls = [CLASS[t.kind], undefined].filter(Boolean).join(' ');
+     return cls ? (
+       <span key={i} className={cls}>
+         {t.text}

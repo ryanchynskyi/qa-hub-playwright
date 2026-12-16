@@ -1,0 +1,16 @@
+Several statements get the sentence about a typo.
+diff --git a/apps/web/src/views/SqlResult.tsx b/apps/web/src/views/SqlResult.tsx
+index 7c02d494..9b0bab73 100644
+--- a/apps/web/src/views/SqlResult.tsx
++++ b/apps/web/src/views/SqlResult.tsx
+@@ -196,8 +196,8 @@ function errorSentence(
+   kind: ReturnType<typeof errorKind>,
+   line: number | null,
+ ): string {
+-  if (kind === 'several' || kind === 'zero' || kind === 'readonly') return t.err.noLine[kind];
+-  const body = t.err.kind[kind];
++  if (kind === 'zero' || kind === 'readonly') return t.err.noLine[kind];
++  const body = t.err.kind[kind === 'several' ? 'syntax' : kind];
+   const head =
+     line === null ? body.charAt(0).toUpperCase() + body.slice(1) : `${t.err.line(line)} ${body}`;
+   return `${head} ${t.err.verbatim}`;

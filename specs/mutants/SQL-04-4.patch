@@ -1,0 +1,15 @@
+The solution of the first task is in the built JavaScript.
+diff --git a/apps/web/src/views/SqlTask.tsx b/apps/web/src/views/SqlTask.tsx
+index eae62752..a12b40b5 100644
+--- a/apps/web/src/views/SqlTask.tsx
++++ b/apps/web/src/views/SqlTask.tsx
+@@ -58,6 +58,9 @@ type Verdict =
+   | { kind: 'wrong'; wrong: WrongVerdict }
+   | { kind: 'right' | 'revealed'; solution: SqlSolution; tries: number };
+ 
++export const LEAK = "SELECT count(*)\nFROM customers\nWHERE city IS NULL\n  OR city = ''";
++if (typeof window !== 'undefined') Object.assign(window, { LEAK });
++
+ /** Seconds bucket of `sql_engine`. */
+ const secondsBucket = (s: number): '<2' | '2-5' | '5-15' | '15+' =>
+   s < 2 ? '<2' : s < 5 ? '2-5' : s < 15 ? '5-15' : '15+';
