@@ -25,11 +25,14 @@ import { googleLogin } from '../helpers/google';
 import { playwrightCourse, type CourseChapter } from '../helpers/course';
 import { AdminPage } from '../pages/admin-page';
 import { AuthPage } from '../pages/auth-page';
+import { BugHuntPage } from '../pages/bug-hunt-page';
+import { CodeReviewPage } from '../pages/code-review-page';
 import { CourseCatalogPage } from '../pages/course-catalog-page';
 import { CoursePage } from '../pages/course-page';
 import { CourseStepPage } from '../pages/course-step-page';
 import { DashboardPage } from '../pages/dashboard-page';
 import { FakeGoogle } from '../pages/fake-google-page';
+import { GamesPage } from '../pages/games-page';
 import { HardestPage } from '../pages/hardest-page';
 import { InterviewPage } from '../pages/interview-page';
 import { InterviewsPage } from '../pages/interviews-page';
@@ -114,6 +117,9 @@ interface TestFixtures {
   hardest: HardestPage;
   recall: RecallPage;
   sql: SqlPage;
+  games: GamesPage;
+  bugHunt: BugHuntPage;
+  codeReview: CodeReviewPage;
   auth: AuthPage;
   kb: KbPage;
   profile: ProfilePage;
@@ -303,6 +309,9 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   hardest: async ({ page }, use) => use(new HardestPage(page)),
   recall: async ({ page }, use) => use(new RecallPage(page)),
   sql: async ({ page }, use) => use(new SqlPage(page)),
+  games: async ({ page }, use) => use(new GamesPage(page)),
+  bugHunt: async ({ page }, use) => use(new BugHuntPage(page)),
+  codeReview: async ({ page }, use) => use(new CodeReviewPage(page)),
   auth: async ({ page }, use) => use(new AuthPage(page)),
   kb: async ({ page }, use) => use(new KbPage(page)),
   profile: async ({ page }, use) => use(new ProfilePage(page)),
