@@ -4,6 +4,7 @@ import {
   HARDEST_MAX_ROWS,
   HARDEST_MIN_ANSWERS,
   HARDEST_MIN_PAGE_ROWS,
+  QUESTION_STAT_MIN,
 } from '../../src/api/schemas';
 import { expect, test } from '../../src/fixtures';
 import {
@@ -20,20 +21,30 @@ test.describe('GET /stats/hardest', { tag: ['@REQ-QUIZ-21'] }, () => {
   const rowsOf = async (api: ApiClient, ids: string[]) =>
     (await api.hardest()).items.filter((item) => ids.includes(item.questionId));
 
+  /** A random one of these, answered by QUESTION_STAT_MIN voters (two right) and by nobody else. */
+  const untouchedQuestion = async (api: ApiClient, ids: string[], voters: string[]) => {
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const id = ids[Math.floor(Math.random() * ids.length)]!;
+      await answerAs(api, voters, id, 2);
+      if ((await api.checkAnswer(id, null)).stat?.answered === QUESTION_STAT_MIN) return id;
+    }
+    throw new Error('No untouched question in 10 tries: npm run stack:reset');
+  };
+
   test('a question gets on the list with its 30th first answer', async ({
     api,
     catalog,
     crowd,
   }) => {
     // Not from the ends of the catalog: the other tests here answer those questions.
-    // shortcut: a random question is untouched almost always, and each run leaves one more at 7 %
-    // (the list holds 100); stack:reset if it fails after many runs
+    // shortcut: each run leaves one more at 7 % (the list holds 100); stack:reset if it fails
+    // after many runs
     const ids = listedQuestions(catalog).slice(
       HARDEST_MAX_ROWS + 1,
       -(HARDEST_MIN_PAGE_ROWS + OWN_QUESTIONS),
     );
-    const id = ids[Math.floor(Math.random() * ids.length)]!;
-    await answerAs(api, crowd.slice(0, HARDEST_MIN_ANSWERS - 1), id, 2);
+    const id = await untouchedQuestion(api, ids, crowd.slice(0, QUESTION_STAT_MIN));
+    await answerAs(api, crowd.slice(QUESTION_STAT_MIN, HARDEST_MIN_ANSWERS - 1), id);
     expect(await rowsOf(api, [id])).toEqual([]);
     await answerAs(api, [crowd[HARDEST_MIN_ANSWERS - 1]!], id);
     // 2 of 30 = 6.67 %, rounded
@@ -80,11 +91,15 @@ test.describe('GET /stats/hardest', { tag: ['@REQ-QUIZ-21'] }, () => {
     expect((await api.hardest()).items).toHaveLength(HARDEST_MAX_ROWS);
   });
 
-  test('anyone may read it, and it is cached for an hour', async ({ api }) => {
+  test('anyone may read it, and it is cached for an hour', async ({ api, catalog, crowd }) => {
+    await answerAs(api, crowd, listedQuestions(catalog).at(-OWN_QUESTIONS)!);
     const before = Date.now();
     const res = await api.raw.get('stats/hardest');
     expect(res.status()).toBe(200);
-    const { updatedAt } = Hardest.parse(await res.json());
+    const body = (await res.json()) as Hardest;
+    // An id and two numbers: no text, nothing about who answered.
+    expect(Object.keys(body.items[0]!).sort()).toEqual(['answered', 'correctPct', 'questionId']);
+    const { updatedAt } = Hardest.parse(body);
     expect(Date.parse(updatedAt)).toBeGreaterThanOrEqual(before);
     expect(res.headers()['cache-control']).toBe('public, max-age=3600');
   });
