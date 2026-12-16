@@ -8,7 +8,7 @@
  *   node scripts/block.mjs --remove <block>
  *
  * The worktree is ../qa-hub-wt/<block> on branch phase2-<block>, from origin/main. The log goes to
- * .stack/blocks/<block>-<agent>.log. The local stack must be running; blocks share it.
+ * .stack/blocks/<brief file name>.log, so two agents with their own briefs can share a block. The local stack must be running; blocks share it.
  * Env (also read from .env): APP_DIR - the app clone; CLAUDE_BIN - the claude executable, by default
  * `claude` from PATH, or the one bundled with the VS Code extension.
  */
@@ -24,7 +24,7 @@ import {
   unlinkSync,
 } from 'node:fs';
 import { homedir } from 'node:os';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 
 try {
   process.loadEnvFile();
@@ -109,7 +109,7 @@ if (!existsSync(dir)) createWorktree(dir, `phase2-${first}`);
 const agent = `playwright-test-${second}`;
 const logDir = resolve(root, '.stack/blocks');
 mkdirSync(logDir, { recursive: true });
-const logFile = resolve(logDir, `${first}-${second}.log`);
+const logFile = resolve(logDir, `${basename(briefFile).replace(/\.[^.]*$/, '')}.log`);
 
 log(`${agent} in ${dir}, log: ${logFile}`);
 // The brief goes through stdin: --allowedTools and --add-dir would take a trailing prompt as a value.
