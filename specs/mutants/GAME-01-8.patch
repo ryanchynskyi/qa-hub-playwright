@@ -1,14 +1,14 @@
-The English site opens the bug hunt.
-diff --git a/apps/web/src/views/BugHunt.tsx b/apps/web/src/views/BugHunt.tsx
-index 38b406e6..19be804e 100644
---- a/apps/web/src/views/BugHunt.tsx
-+++ b/apps/web/src/views/BugHunt.tsx
-@@ -39,7 +39,7 @@ const CloseIcon = () => (
- 
- /** v1 is Ukrainian only: the English site has no game routes. */
- function UkOnly({ children }: { children: ReactNode }) {
--  return useLang() === 'en' ? <Navigate to="/dash" replace /> : children;
-+  return false ? <Navigate to="/dash" replace /> : children;
- }
- 
- /** Full-screen frame of the non-play screens: kicker, × and the page. */
+The English bug hunt shows Ukrainian levels.
+diff --git a/apps/web/src/lib/bughunt.ts b/apps/web/src/lib/bughunt.ts
+index 05580744..dc9a87ad 100644
+--- a/apps/web/src/lib/bughunt.ts
++++ b/apps/web/src/lib/bughunt.ts
+@@ -108,7 +108,7 @@ export function useBugLevels() {
+     queryKey: ['bug-levels', lang],
+     queryFn: () =>
+       lang === 'en'
+-        ? import('@qa-hub/content/bug-hunt/en').then((m) => m.BUG_LEVELS_EN)
++        ? import('@qa-hub/content/bug-hunt').then((m) => m.BUG_LEVELS)
+         : import('@qa-hub/content/bug-hunt').then((m) => m.BUG_LEVELS),
+     staleTime: Infinity,
+   });

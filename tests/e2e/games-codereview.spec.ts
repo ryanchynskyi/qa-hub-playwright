@@ -272,9 +272,9 @@ test.describe("«Рев'ю PR»", () => {
   );
 
   test(
-    'a cleared PR is still marked done after a reload',
+    'a cleared PR is still marked done after a reload, in English too',
     { tag: ['@REQ-GAME-03'] },
-    async ({ page, codeReview }) => {
+    async ({ page, shell, codeReview }) => {
       // 1. Start PR 1 and report every issue correctly
       const level = await codeReview.startLevel();
       for (const i of level.issues.keys()) await codeReview.reportIssue(level, i);
@@ -289,6 +289,12 @@ test.describe("«Рев'ю PR»", () => {
       const saved = await codeReview.saved();
       expect(saved?.[level.id]?.best).toBe(best);
       expect(saved?.[level.id]?.completedAt).toEqual(expect.any(String));
+
+      // 3. Open /en/pr: both languages share the progress
+      await page.goto('en/pr');
+      await shell.expectLanguage('en');
+      await expect(codeReview.level(level.id)).toHaveAttribute('data-state', 'done');
+      await expect(codeReview.progress).toHaveAttribute('data-value', '1');
     },
   );
 

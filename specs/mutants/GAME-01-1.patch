@@ -1,10 +1,10 @@
 The «Рев'ю PR» card leads to the other game.
 diff --git a/apps/web/src/views/Games.tsx b/apps/web/src/views/Games.tsx
-index cd682ce3..79030510 100644
+index bd92aace..93d8d5fe 100644
 --- a/apps/web/src/views/Games.tsx
 +++ b/apps/web/src/views/Games.tsx
-@@ -96,7 +96,7 @@ export function Games() {
-   if (lang === 'en') return <Navigate to="/dash" replace />;
+@@ -93,7 +93,7 @@ export function Games() {
+   const h = t.game.hub;
    const s = t.sqlEntry.game;
    const keys: Key[] = ['bughunt', 'codereview', 'sql'];
 -  const to: Record<Key, string> = { bughunt: '/bug', codereview: '/pr', sql: '/sql' };
