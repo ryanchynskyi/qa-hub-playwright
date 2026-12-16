@@ -182,19 +182,29 @@ async function ensureDatabaseServer() {
   }
 
   // Detached on purpose: the server is shared with the app's own e2e and the Cypress stack, so
-  // it keeps running after this stack stops.
+  // it keeps running after this stack stops. `detached` alone is not enough on Windows: whoever
+  // stops the stack with `taskkill /T` (mutate.mjs, Playwright) kills by parent PID and takes the
+  // database along. A launcher that exits at once leaves it without a living parent.
   log(`database: starting the embedded Postgres on :${DB_PORT}`);
-  const db = spawn(process.execPath, ['--import', 'tsx', 'scripts/dev-db.ts'], {
+  const launcher = `
+    const db = require('node:child_process').spawn(
+      process.execPath,
+      ['--import', 'tsx', 'scripts/dev-db.ts'],
+      { detached: true, stdio: 'ignore', windowsHide: true },
+    );
+    db.unref();
+    console.log(db.pid);`;
+  const launched = spawnSync(process.execPath, ['-e', launcher], {
     cwd: apiDir,
-    detached: true,
-    stdio: 'ignore',
+    encoding: 'utf8',
     windowsHide: true,
   });
-  db.unref();
+  if (launched.status !== 0) fail(`Postgres did not start:\n${launched.stderr}`);
+  const dbPid = launched.stdout.trim();
   await waitFor(`Postgres on :${DB_PORT}`, () => isPortOpen(DB_PORT));
   await waitFor('Postgres to accept queries', dbAcceptsQueries);
   log(
-    `database: Postgres is up (pid ${db.pid}; it keeps running, stop it via taskkill /pid ${db.pid} /T /F)`,
+    `database: Postgres is up (pid ${dbPid}; it keeps running, stop it via taskkill /pid ${dbPid} /T /F)`,
   );
 }
 
