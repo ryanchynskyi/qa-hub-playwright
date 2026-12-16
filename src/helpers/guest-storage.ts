@@ -1,15 +1,19 @@
 import type { Page } from '@playwright/test';
-import type { CardState } from '../api/schemas';
+import type { CardState, CourseRecord, CourseSlug } from '../api/schemas';
 
 /** Keys of the app's guest store ($APP_DIR apps/web/src/progress/guest-store.ts). */
 const GUEST_KEY = 'qa-hub-guest-v1';
 /** Where the app keeps the guest state it has just moved into an account. */
 const BACKUP_KEY = 'qa-hub-guest-v1.imported';
 
-/** Only the parts tests read; the store is app-internal JSON, never written by hand. */
+/**
+ * Only the parts tests read; the store is app-internal JSON, never written by hand, except the
+ * courses (`seedGuestCourses`): a guest has no API to arrange a finished chapter with.
+ */
 export interface GuestState {
   questions: Record<string, unknown>;
   cards: Record<string, CardState>;
+  articlesRead: Record<string, number>;
   stats?: { totalXp: number };
   xpLog: { reason: string; refId?: string; amount: number }[];
 }
@@ -32,5 +36,20 @@ export async function restoreGuestFromBackup(page: Page): Promise<void> {
       localStorage.setItem(guest, saved);
     },
     [GUEST_KEY, BACKUP_KEY] as const,
+  );
+}
+
+/** Gives the guest these course records; the app must have saved its store before. Reload after it. */
+export async function seedGuestCourses(
+  page: Page,
+  courses: Partial<Record<CourseSlug, CourseRecord>>,
+): Promise<void> {
+  await page.evaluate(
+    ([key, records]) => {
+      const raw = localStorage.getItem(key);
+      if (raw === null) throw new Error(`no ${key} in localStorage`);
+      localStorage.setItem(key, JSON.stringify({ ...JSON.parse(raw), courses: records }));
+    },
+    [GUEST_KEY, courses] as const,
   );
 }

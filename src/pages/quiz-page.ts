@@ -45,6 +45,10 @@ export class QuizPage {
   /** «РЕАЛЬНО ПИТАЛИ · N РАЗІВ» (≥ 3 users, guests too): `data-value` = N; and the note under it. */
   readonly askedTag: Locator;
   readonly askedNote: Locator;
+  /** Setup screen after a reload in the middle of a run: `data-value` answered, `data-total`. */
+  readonly resume: Locator;
+  readonly resumeContinue: Locator;
+  readonly resumeDiscard: Locator;
 
   constructor(readonly page: Page) {
     this.root = page.getByTestId('quiz-view');
@@ -79,6 +83,9 @@ export class QuizPage {
     this.resultRecall = page.getByTestId('quiz-result-recall');
     this.askedTag = page.getByTestId('quiz-asked-tag');
     this.askedNote = page.getByTestId('quiz-asked-note');
+    this.resume = page.getByTestId('quiz-resume');
+    this.resumeContinue = page.getByTestId('quiz-resume-continue');
+    this.resumeDiscard = page.getByTestId('quiz-resume-discard');
   }
 
   section(sectionId: string): Locator {
@@ -117,6 +124,22 @@ export class QuizPage {
   async goto(sectionId: string): Promise<void> {
     await this.page.goto(`quiz/${sectionId}`);
     await expect(this.section(sectionId)).toHaveAttribute('aria-selected', 'true');
+  }
+
+  /** `?quick=1`: a run starts at once, without the setup screen. */
+  async gotoQuick(sectionId: string): Promise<void> {
+    await this.page.goto(`quiz/${sectionId}?quick=1`);
+    await expect(this.question).toBeVisible();
+  }
+
+  /** The same address inside the running app: a `goto` would reload and drop the run in memory. */
+  async openQuickInApp(sectionId: string): Promise<void> {
+    await this.page.evaluate((path) => {
+      history.pushState(null, '', path);
+      dispatchEvent(new PopStateEvent('popstate'));
+    }, `/quiz/${sectionId}?quick=1`);
+    // The app takes the parameter off the URL once it has handled it.
+    await expect(this.page).toHaveURL(new RegExp(`/quiz/${sectionId}$`));
   }
 
   async startRun(count: QuizCount = '10'): Promise<void> {
