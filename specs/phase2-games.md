@@ -23,6 +23,9 @@ These win over the rest of the plan. Checked against the app at `320dde4e`.
 - 2.8: the missed and found keys are compared as arrays in data order; 2.4: pick the bug with
   `level.bugs.find((b) => b.targets.length > 1)!`.
 - The `Mutant:` lines are for the main session, not steps.
+- Added after the review: 1.6, the English «Ще» sheet of a phone has no games entry (1.5 sees only
+  the desktop rail); 3.4 starts with ↑ (`cr-extend-up`) from the line below the planted one; 2.8, 2.9,
+  3.7 and 3.8 check the numbers of the breakdown; 3.7 checks the saved `{ best: 0 }`.
 
 ## Application Overview
 
@@ -374,7 +377,7 @@ None. The games are client-only: no endpoint, no server rule, no rejection code.
 
     - expect: Mutant: packages/shared/src/code-review-engine.ts, reportCode: `i.targets.some((t) => picked.includes(t))` -> `picked.every((t) => i.targets.includes(t))`
 
-#### 3.4. 3.4 @REQ-GAME-03 on a phone the dock widens the range down to the planted line (CODE-003)
+#### 3.4. 3.4 @REQ-GAME-03 on a phone the dock widens the range up, and down to the planted line (CODE-003)
 
 **File:** `tests/e2e/games-codereview.spec.ts`
 
