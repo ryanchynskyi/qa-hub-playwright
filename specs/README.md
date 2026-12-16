@@ -22,6 +22,9 @@ Already covered, do not re-plan: <spec files and what they test>.
 Rules: test ids only from $APP_DIR/docs/test-ids.md; tag each scenario @REQ-<ID>; data and
 answers through the ApiClient (src/api/client.ts), never hard-coded content; note every place
 where the app differs from the requirement.
+Past quiz runs: `importRuns` (src/helpers/runs.ts) puts them on any day without the server clock; they
+fill the home's week and topic rows, grant no XP and do not move readiness or `skill-*`, which count
+answers (`finishRun`).
 
 <lessons footer, see below>
 ```
@@ -42,7 +45,9 @@ as the plan says. You cannot edit src/: if a locator or a method is missing, say
 and do not work around it inline: lint rejects any getBy* or byTestId call in tests/, so a spec
 only uses page-object and component members. generator_setup_page opens the guest seed: for a signed-in walk
 register a throwaway account through fetch in the page (POST /api/auth/register with `timeZone:
-'Europe/Kyiv'` and the password `correct-horse-battery`, else 400), then goto; delete it at the end:
+'Europe/Kyiv'` and the password `correct-horse-battery`, else 400), remove
+`qa-hub-session-hint-checked` from localStorage, then goto and check that the account row is there (else
+the page is still a guest). A saved focus belongs to the account: a fresh account per state. Delete it at the end:
 log in again with the same credentials, then DELETE /api/me with the JSON body `{ confirmEmail }`
 (without it, 400).
 A test of the kept token (`qa-hub-rt`: remember-me, logout) signs in through the UI

@@ -1,0 +1,13 @@
+A failed plan load says nothing.
+diff --git a/apps/web/src/views/Dashboard.tsx b/apps/web/src/views/Dashboard.tsx
+--- a/apps/web/src/views/Dashboard.tsx
++++ b/apps/web/src/views/Dashboard.tsx
+@@ -81,7 +81,7 @@
+   useDailyFollowsPlan(planQ.data);
+   // A failed first load (a failed refetch keeps the last plan): say so instead of acting as if
+   // there were no interview.
+-  const planFailed = signedIn && planQ.isError && planQ.data === undefined;
++  const planFailed = !signedIn && planQ.isError && planQ.data === undefined;
+   const ask = useAskInterview();
+   const asked = useAskedInterview();
+   // The questions card that follows «Далі: питання» on this visit opens unfolded on phones.

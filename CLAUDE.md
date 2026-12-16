@@ -55,6 +55,10 @@ One chat stays under 150k tokens of context. `.claude/hooks/context-guard.mjs` w
 (UserPromptSubmit) and loads `.claude/handoff.md` into a new chat (SessionStart). On the warning:
 finish the current step, write the handoff, propose a new chat, start nothing new.
 
+Every time the context runs out, the handoff and the last message give the coverage progress in %:
+✅ and ✅+🟡 of all requirements in the `specs/COVERAGE.md` matrix, before → after this chat, with the
+gain in percentage points.
+
 `.claude/handoff.md` (gitignored, overwritten each time), short, in Ukrainian:
 
 - where we are: plan step, branch, open PR and its CI state, uncommitted changes;

@@ -1,0 +1,13 @@
+The list has no limit.
+diff --git a/apps/api/src/routes/hardest.ts b/apps/api/src/routes/hardest.ts
+--- a/apps/api/src/routes/hardest.ts
++++ b/apps/api/src/routes/hardest.ts
+@@ -33,7 +33,7 @@
+           b.answered - a.answered ||
+           (a.questionId < b.questionId ? -1 : 1),
+       )
+-      .slice(0, HARDEST_MAX_ROWS)
++      .slice(0, HARDEST_MAX_ROWS * 10)
+       .map((r) => ({
+         questionId: r.questionId,
+         answered: r.answered,

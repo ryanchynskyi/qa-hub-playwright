@@ -1,0 +1,13 @@
+«Чому N?» does not close on Escape.
+diff --git a/apps/web/src/views/WhyPanel.tsx b/apps/web/src/views/WhyPanel.tsx
+--- a/apps/web/src/views/WhyPanel.tsx
++++ b/apps/web/src/views/WhyPanel.tsx
+@@ -67,7 +67,7 @@
+         tabIndex={-1}
+         data-testid="why-panel"
+         data-value={number}
+-        onKeyDown={(e) => sheetKeyDown(e, panel.current, onClose)}
++        
+       >
+         <header className="why-head">
+           <h2 id="why-h">{d.whyTitle(number)}</h2>

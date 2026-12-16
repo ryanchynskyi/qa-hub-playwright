@@ -1,0 +1,13 @@
+The weak action starts the first section of the topic, not the weakest one.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -89,7 +89,7 @@
+   const weakTopic = weakRow?.topicId ?? skillTopic;
+   const topicSections = weakTopic ? (idx.sectionsByTopic.get(weakTopic) ?? []) : [];
+   const section =
+-    (weakRow ? weakestSection(attempts, topicSections, now, timeZone) : null) ??
++    null ??
+     topicSections[0] ??
+     null;
+   const sectionName = idx.catalog.sections.find((s) => s.id === section)?.name ?? '';

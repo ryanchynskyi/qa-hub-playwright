@@ -1,0 +1,13 @@
+The yellow action does not follow the plan until a reload.
+diff --git a/apps/web/src/hooks/interviews.ts b/apps/web/src/hooks/interviews.ts
+--- a/apps/web/src/hooks/interviews.ts
++++ b/apps/web/src/hooks/interviews.ts
+@@ -60,7 +60,7 @@
+   const drift = plan === undefined ? null : planTaskDrift(plan, daily);
+   const tried = useRef<string | null>(null);
+   useEffect(() => {
+-    if (!drift || tried.current === drift || !(store instanceof ServerStore)) return;
++    if (drift || !drift || tried.current === drift || !(store instanceof ServerStore)) return;
+     tried.current = drift;
+     void store.load().catch(() => {});
+   }, [drift, store]);

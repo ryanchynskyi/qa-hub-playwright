@@ -1,0 +1,13 @@
+The topic rows ignore the focus.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -73,7 +73,7 @@
+   const week = weekAccuracy(attempts, now, timeZone);
+   const practice = practiceDays(attempts, xpLog, now, timeZone);
+   // With a focus on, only its topics count (the same scope as the readiness number).
+-  const scope = focus ? new Set(skills.map((s) => s.topicId)) : undefined;
++  const scope = undefined;
+   const rows = topicAccuracy(attempts, idx.topicOfSection, now, timeZone, scope);
+   const weakRow = rows.length ? rows[rows.length - 1]! : null;
+   const weakFlag = !!weakRow && weakRow.pct < GOAL;

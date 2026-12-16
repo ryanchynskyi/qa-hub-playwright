@@ -1,0 +1,13 @@
+Closing «Чому N?» drops the focus.
+diff --git a/apps/web/src/views/WhyPanel.tsx b/apps/web/src/views/WhyPanel.tsx
+--- a/apps/web/src/views/WhyPanel.tsx
++++ b/apps/web/src/views/WhyPanel.tsx
+@@ -45,7 +45,7 @@
+   useEffect(() => {
+     const opener = document.activeElement as HTMLElement | null;
+     panel.current?.focus();
+-    return () => opener?.focus({ preventScroll: true });
++    return () => opener?.blur();
+   }, []);
+ 
+   const { questions, correct, answered } = totals;

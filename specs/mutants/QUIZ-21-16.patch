@@ -1,0 +1,14 @@
+A row shows the share in place of the number of answers.
+diff --git a/apps/web/src/views/HardestQuestions.tsx b/apps/web/src/views/HardestQuestions.tsx
+index 22ed6d2d..af44f868 100644
+--- a/apps/web/src/views/HardestQuestions.tsx
++++ b/apps/web/src/views/HardestQuestions.tsx
+@@ -59,7 +59,7 @@ export function HardestQuestions() {
+                     {h.pct(r.correctPct)}
+                   </b>
+                   <span data-testid="hardest-answers" data-value={r.answered}>
+-                    {h.answers(r.answered)}
++                    {h.answers(r.correctPct)}
+                   </span>
+                   <span className="lvl" data-key={r.level}>
+                     {t.levels[r.level]}

@@ -18,6 +18,7 @@ import {
   Comments,
   DailyCount,
   FeedbackCreated,
+  Hardest,
   Health,
   ImportResult,
   InterviewResponse,
@@ -74,7 +75,8 @@ export interface ImportPayload {
   questions: Record<string, { lastResult: 0 | 1; attempts?: number }>;
   cards: Record<string, never>;
   articlesRead: Record<string, number>;
-  attempts: Record<string, never>;
+  /** Finished runs per section: time (ms), answers, correct ones. Past dates are kept. */
+  attempts: Record<string, { at: number; n: number; y: number }[]>;
 }
 
 /**
@@ -125,6 +127,11 @@ export class ApiClient {
 
   async correctIndex(questionId: string): Promise<number> {
     return (await this.checkAnswer(questionId, null)).correctIndex;
+  }
+
+  /** The public list behind `/questions/hardest`: hardest first, ids and numbers only. */
+  hardest(): Promise<Hardest> {
+    return this.getJson('stats/hardest', Hardest);
   }
 
   /** Checks the number typed for an SQL practice task; nothing is stored. */

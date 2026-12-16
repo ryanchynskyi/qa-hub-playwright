@@ -1,0 +1,13 @@
+The weak action starts a full quiz, not the quick one.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -400,7 +400,7 @@
+           {ctaSub && <p className="wk-cta-sub">{ctaSub}</p>}
+           <Link
+             className="wk-go"
+-            to={plan ? plan.to : section ? `/quiz/${section}?quick=1` : '/quiz?pick=1'}
++            to={plan ? plan.to : section ? `/quiz/${section}` : '/quiz?pick=1'}
+             data-testid="dash-cta-go"
+           >
+             {w.start} <span aria-hidden>→</span>

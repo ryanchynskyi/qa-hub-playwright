@@ -1,0 +1,13 @@
+Without a topic row the weak action only opens the quiz setup.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -86,7 +86,7 @@
+       : undefined;
+   const tested = skills.filter((s) => s.tested);
+   const skillTopic = tested[0]?.topicId ?? skills[0]?.topicId ?? null;
+-  const weakTopic = weakRow?.topicId ?? skillTopic;
++  const weakTopic = weakRow?.topicId ?? null;
+   const topicSections = weakTopic ? (idx.sectionsByTopic.get(weakTopic) ?? []) : [];
+   const section =
+     (weakRow ? weakestSection(attempts, topicSections, now, timeZone) : null) ??

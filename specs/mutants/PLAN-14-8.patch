@@ -1,0 +1,13 @@
+After the retry the focus falls to the page.
+diff --git a/apps/web/src/views/Dashboard.tsx b/apps/web/src/views/Dashboard.tsx
+--- a/apps/web/src/views/Dashboard.tsx
++++ b/apps/web/src/views/Dashboard.tsx
+@@ -198,7 +198,7 @@
+                       (
+                         document.querySelector<HTMLElement>('[data-testid="dash-date"]') ??
+                         document.querySelector<HTMLElement>('[data-testid="dash-title"]')
+-                      )?.focus({ preventScroll: true }),
++                      )?.blur(),
+                     );
+                   })
+                 }

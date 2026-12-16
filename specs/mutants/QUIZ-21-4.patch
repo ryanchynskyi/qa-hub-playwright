@@ -1,0 +1,12 @@
+With equal shares the number of answers does not matter.
+diff --git a/apps/api/src/routes/hardest.ts b/apps/api/src/routes/hardest.ts
+--- a/apps/api/src/routes/hardest.ts
++++ b/apps/api/src/routes/hardest.ts
+@@ -30,7 +30,6 @@
+       .sort(
+         (a, b) =>
+           a.correct * b.answered - b.correct * a.answered ||
+-          b.answered - a.answered ||
+           (a.questionId < b.questionId ? -1 : 1),
+       )
+       .slice(0, HARDEST_MAX_ROWS)

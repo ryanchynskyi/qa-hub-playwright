@@ -1,0 +1,22 @@
+With an interview the checklist still offers the first quiz, not the plan.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -235,7 +235,7 @@
+             className="wk-cta"
+             aria-labelledby={ctaId}
+             data-testid="dash-cta"
+-            data-state={plan ? 'plan' : 'start'}
++            data-state="start"
+           >
+             <p className="wk-cta-kl">
+               <span>{plan ? w.ctaPlan(dayNo, planDays.length) : w.startKicker}</span>
+@@ -251,7 +251,7 @@
+             {(plan ? planSub : startTopicName || w.startSubPick) && (
+               <p className="wk-cta-sub">{plan ? planSub : startTopicName || w.startSubPick}</p>
+             )}
+-            <Link className="wk-go" to={plan ? plan.to : startTo} data-testid="dash-cta-go">
++            <Link className="wk-go" to={startTo} data-testid="dash-cta-go">
+               {w.start} <span aria-hidden>→</span>
+             </Link>
+           </section>

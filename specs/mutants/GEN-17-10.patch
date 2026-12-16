@@ -1,0 +1,12 @@
+The topics step opens the setup without moving the focus to it.
+diff --git a/apps/web/src/views/FocusCard.tsx b/apps/web/src/views/FocusCard.tsx
+--- a/apps/web/src/views/FocusCard.tsx
++++ b/apps/web/src/views/FocusCard.tsx
+@@ -47,7 +47,6 @@
+     if (!linked) return;
+     const h = document.getElementById('focus-h');
+     h?.closest('section')?.scrollIntoView({ block: 'start' });
+-    h?.focus({ preventScroll: true });
+   }, [linked]);
+   // The setup goes away on «Готово» or «×»: once it has left the page, move focus to what replaces
+   // it (the «налаштувати» link of the skipped note, a link that reopens the setup, the title)

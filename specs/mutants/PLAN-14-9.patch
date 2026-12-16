@@ -1,0 +1,14 @@
+A failed refresh of the plan shows the error although the last plan is there.
+diff --git a/apps/web/src/views/Dashboard.tsx b/apps/web/src/views/Dashboard.tsx
+index 9aad6cc8..658130a3 100644
+--- a/apps/web/src/views/Dashboard.tsx
++++ b/apps/web/src/views/Dashboard.tsx
+@@ -81,7 +81,7 @@ export function Dashboard() {
+   useDailyFollowsPlan(planQ.data);
+   // A failed first load (a failed refetch keeps the last plan): say so instead of acting as if
+   // there were no interview.
+-  const planFailed = signedIn && planQ.isError && planQ.data === undefined;
++  const planFailed = signedIn && planQ.isError;
+   const ask = useAskInterview();
+   const asked = useAskedInterview();
+   // The questions card that follows «Далі: питання» on this visit opens unfolded on phones.

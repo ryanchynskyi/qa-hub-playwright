@@ -36,6 +36,9 @@ export class InterviewPage {
   readonly changeOpen: Locator;
   readonly change: Locator;
   readonly changeSave: Locator;
+  /** «Видалити» of the profile block, and the button of its dialog. */
+  readonly deleteOpen: Locator;
+  readonly deleteConfirm: Locator;
   readonly topicsEdit: Locator;
   readonly onboard: Locator;
   readonly onboardSum: Locator;
@@ -63,6 +66,8 @@ export class InterviewPage {
     this.changeOpen = page.getByTestId('interview-change-open');
     this.change = page.getByTestId('interview-change');
     this.changeSave = page.getByTestId('interview-change-save');
+    this.deleteOpen = page.getByTestId('interview-delete');
+    this.deleteConfirm = page.getByTestId('interview-delete-confirm');
     this.topicsEdit = page.getByTestId('interview-topics-edit');
     this.onboard = page.getByTestId('interview-onboard');
     this.onboardSum = page.getByTestId('interview-onboard-sum');

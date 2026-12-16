@@ -1,0 +1,13 @@
+The week is 8 days long.
+diff --git a/apps/web/src/lib/dash-stats.ts b/apps/web/src/lib/dash-stats.ts
+--- a/apps/web/src/lib/dash-stats.ts
++++ b/apps/web/src/lib/dash-stats.ts
+@@ -7,7 +7,7 @@
+ } from '@qa-hub/shared';
+ 
+ /** The home's accuracy and practice-days tiles look back this many local days (today included). */
+-const WEEK_DAYS = 7;
++const WEEK_DAYS = 8;
+ /** The topics block looks back this many local days. */
+ const TOPIC_DAYS = 14;
+ /** A topic needs this many answers in the window to get a row. */

@@ -1,0 +1,13 @@
+A saved focus does not tick the topics step.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -133,7 +133,7 @@
+     { key: 'quiz', done: false, to: startTo, title: w.stepQuiz, sub: w.stepQuizSub },
+     {
+       key: 'topics',
+-      done: focus !== null,
++      done: false,
+       to: '/dash?focus=edit',
+       title: w.stepTopics,
+       sub: w.stepTopicsSub,

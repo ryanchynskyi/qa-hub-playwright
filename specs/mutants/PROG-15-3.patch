@@ -1,0 +1,13 @@
+The topics look back 15 days.
+diff --git a/apps/web/src/lib/dash-stats.ts b/apps/web/src/lib/dash-stats.ts
+--- a/apps/web/src/lib/dash-stats.ts
++++ b/apps/web/src/lib/dash-stats.ts
+@@ -9,7 +9,7 @@
+ /** The home's accuracy and practice-days tiles look back this many local days (today included). */
+ const WEEK_DAYS = 7;
+ /** The topics block looks back this many local days. */
+-const TOPIC_DAYS = 14;
++const TOPIC_DAYS = 15;
+ /** A topic needs this many answers in the window to get a row. */
+ const TOPIC_MIN_ANSWERS = 5;
+ /** Rows in the topics block: the weakest topics, shown strongest first. */

@@ -1,0 +1,13 @@
+After the checklist the focus setup sits above the title.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+index 5837a8ca..1fe027ec 100644
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -278,6 +278,7 @@ export function WeekHome({
+ 
+   return (
+     <>
++      {children}
+       <header className="wk-hd">
+         <h1 data-testid="dash-title" tabIndex={-1}>
+           {desktop && name ? w.titleName(name) : w.title}

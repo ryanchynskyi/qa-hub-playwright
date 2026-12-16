@@ -1,0 +1,13 @@
+The checklist stays after the first finished quiz, until the second.
+diff --git a/apps/web/src/lib/dash-stats.ts b/apps/web/src/lib/dash-stats.ts
+--- a/apps/web/src/lib/dash-stats.ts
++++ b/apps/web/src/lib/dash-stats.ts
+@@ -78,7 +78,7 @@
+   planDays: readonly { state: string }[] | undefined,
+ ): boolean {
+   return (
+-    !Object.values(attempts).some((runs) => runs.length > 0) &&
++    !Object.values(attempts).some((runs) => runs.length > 1) &&
+     !planDays?.some((d) => d.state === 'done')
+   );
+ }

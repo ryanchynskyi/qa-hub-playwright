@@ -1,0 +1,13 @@
+The practice tile leads to the plan.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -330,7 +330,7 @@
+             </span>
+           </Link>
+           <Link
+-            to="/stats"
++            to="/plan"
+             data-testid="dash-days"
+             data-value={practice}
+             aria-label={w.practiceAria(practice)}
