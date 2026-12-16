@@ -1,0 +1,13 @@
+A saved interview does not tick the date step.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -140,7 +140,7 @@
+     },
+     {
+       key: 'date',
+-      done: planned !== null,
++      done: false,
+       to: '/profile/interview',
+       title: w.stepDate,
+       sub: w.stepDateSub,

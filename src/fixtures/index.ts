@@ -7,7 +7,7 @@ import {
   type Page,
 } from '@playwright/test';
 import { ApiClient, expectStatus, type Credentials } from '../api/client';
-import { QUESTION_STAT_MIN, type Catalog, type Lang } from '../api/schemas';
+import { HARDEST_MIN_ANSWERS, QUESTION_STAT_MIN, type Catalog, type Lang } from '../api/schemas';
 import { BugDialog } from '../components/bug-dialog';
 import { Checklist } from '../components/checklist';
 import { AskCard } from '../components/ask-card';
@@ -18,6 +18,7 @@ import { FocusWizard } from '../components/focus-wizard';
 import { ImportBanner } from '../components/import-banner';
 import { ReplyOffer } from '../components/reply-offer';
 import { Shell } from '../components/shell';
+import { WhyPanel } from '../components/why-panel';
 import { env } from '../config/env';
 import { ADMIN_EMAIL, DEFAULT_PASSWORD, uniqueEmail } from '../helpers/data';
 import { googleLogin } from '../helpers/google';
@@ -29,6 +30,7 @@ import { CoursePage } from '../pages/course-page';
 import { CourseStepPage } from '../pages/course-step-page';
 import { DashboardPage } from '../pages/dashboard-page';
 import { FakeGoogle } from '../pages/fake-google-page';
+import { HardestPage } from '../pages/hardest-page';
 import { InterviewPage } from '../pages/interview-page';
 import { InterviewsPage } from '../pages/interviews-page';
 import { KbPage } from '../pages/kb-page';
@@ -104,8 +106,12 @@ interface TestFixtures {
   notFound: NotFoundPage;
   /** Tokens of QUESTION_STAT_MIN accounts: the public answer share counts an account once. */
   voters: string[];
+  /** HARDEST_MIN_ANSWERS + 1 accounts, for the hardest-questions list. */
+  crowd: string[];
   dashboard: DashboardPage;
+  whyPanel: WhyPanel;
   quiz: QuizPage;
+  hardest: HardestPage;
   recall: RecallPage;
   sql: SqlPage;
   auth: AuthPage;
@@ -223,20 +229,12 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
 
   voters: async ({ api }, use) => {
     assertNotProd('voters');
-    const accounts = Array.from({ length: QUESTION_STAT_MIN }, () => ({
-      email: uniqueEmail('pw-voter'),
-      password: DEFAULT_PASSWORD,
-    }));
-    try {
-      const tokens: string[] = [];
-      for (const account of accounts) {
-        tokens.push((await api.register({ ...account, displayName: 'PW Voter' })).accessToken);
-      }
-      await use(tokens);
-    } finally {
-      // All at once: a failed register or delete must not leave the other accounts behind.
-      await Promise.all(accounts.map((account) => deleteAccountIfExists(api, account)));
-    }
+    await useAccounts(api, QUESTION_STAT_MIN, use);
+  },
+
+  crowd: async ({ api }, use) => {
+    assertNotProd('crowd');
+    await useAccounts(api, HARDEST_MIN_ANSWERS + 1, use);
   },
 
   otherPage: async ({ browser, lang, visitor, otherUser }, use) => {
@@ -300,7 +298,9 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   shell: async ({ page, device }, use) => use(new Shell(page, device)),
   importBanner: async ({ page }, use) => use(new ImportBanner(page)),
   dashboard: async ({ page }, use) => use(new DashboardPage(page)),
+  whyPanel: async ({ page }, use) => use(new WhyPanel(page)),
   quiz: async ({ page }, use) => use(new QuizPage(page)),
+  hardest: async ({ page }, use) => use(new HardestPage(page)),
   recall: async ({ page }, use) => use(new RecallPage(page)),
   sql: async ({ page }, use) => use(new SqlPage(page)),
   auth: async ({ page }, use) => use(new AuthPage(page)),
@@ -378,6 +378,28 @@ async function apiLogin(request: APIRequestContext, user: Credentials): Promise<
     data: { email: user.email, password: user.password },
   });
   await expectStatus(res, 200);
+}
+
+/** Registers `count` accounts, hands over their tokens and deletes them after the test. */
+async function useAccounts(
+  api: ApiClient,
+  count: number,
+  use: (tokens: string[]) => Promise<void>,
+): Promise<void> {
+  const accounts = Array.from({ length: count }, () => ({
+    email: uniqueEmail('pw-voter'),
+    password: DEFAULT_PASSWORD,
+  }));
+  try {
+    const tokens: string[] = [];
+    for (const account of accounts) {
+      tokens.push((await api.register({ ...account, displayName: 'PW Voter' })).accessToken);
+    }
+    await use(tokens);
+  } finally {
+    // All at once: a failed register or delete must not leave the other accounts behind.
+    await Promise.all(accounts.map((account) => deleteAccountIfExists(api, account)));
+  }
 }
 
 /** Second line of defence after the @prod-safe grep: a mis-tagged test fails, no account is made. */

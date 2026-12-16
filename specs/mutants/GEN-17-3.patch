@@ -1,0 +1,13 @@
+The checklist counts the steps left, not the steps done.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -146,7 +146,7 @@
+       sub: w.stepDateSub,
+     },
+   ] as const;
+-  const doneCount = steps.filter((x) => x.done).length;
++  const doneCount = steps.filter((x) => !x.done).length;
+ 
+   const dateRow = planned && (
+     <Link

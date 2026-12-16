@@ -1,0 +1,14 @@
+The practice days tile shows the number of answers.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+index 5837a8ca..a1df60da 100644
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -337,7 +337,7 @@ export function WeekHome({
+           >
+             <span className="wk-lab">{w.practice}</span>
+             <span className="wk-tv" aria-hidden>
+-              <b>{practice}</b>
++              <b>{week.n}</b>
+               <span>{w.practiceOf}</span>
+             </span>
+           </Link>

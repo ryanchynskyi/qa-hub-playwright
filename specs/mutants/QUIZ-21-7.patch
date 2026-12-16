@@ -1,0 +1,13 @@
+The share is rounded down.
+diff --git a/apps/api/src/routes/hardest.ts b/apps/api/src/routes/hardest.ts
+--- a/apps/api/src/routes/hardest.ts
++++ b/apps/api/src/routes/hardest.ts
+@@ -37,7 +37,7 @@
+       .map((r) => ({
+         questionId: r.questionId,
+         answered: r.answered,
+-        correctPct: Math.round((r.correct / r.answered) * 100),
++        correctPct: Math.floor((r.correct / r.answered) * 100),
+       }));
+     const out: HardestResponse = {
+       minAnswers: HARDEST_MIN_ANSWERS,

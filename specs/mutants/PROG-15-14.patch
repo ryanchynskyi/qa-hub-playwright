@@ -1,0 +1,13 @@
+«Чому N?» counts every answer as wrong.
+diff --git a/apps/web/src/views/WhyPanel.tsx b/apps/web/src/views/WhyPanel.tsx
+--- a/apps/web/src/views/WhyPanel.tsx
++++ b/apps/web/src/views/WhyPanel.tsx
+@@ -49,7 +49,7 @@
+   }, []);
+ 
+   const { questions, correct, answered } = totals;
+-  const wrong = answered - correct;
++  const wrong = answered;
+   const unseen = questions - answered;
+   const share = (n: number) => `${questions ? (n / questions) * 100 : 0}%`;
+   const rows = desktop ? skills : skills.slice(0, PHONE_ROWS);

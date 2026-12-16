@@ -1,0 +1,13 @@
+The easiest question comes first.
+diff --git a/apps/api/src/routes/hardest.ts b/apps/api/src/routes/hardest.ts
+--- a/apps/api/src/routes/hardest.ts
++++ b/apps/api/src/routes/hardest.ts
+@@ -29,7 +29,7 @@
+       // Exact ratio (cross-multiplied), then the larger sample, then the id for a stable order.
+       .sort(
+         (a, b) =>
+-          a.correct * b.answered - b.correct * a.answered ||
++          b.correct * a.answered - a.correct * b.answered ||
+           b.answered - a.answered ||
+           (a.questionId < b.questionId ? -1 : 1),
+       )

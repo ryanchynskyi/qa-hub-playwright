@@ -1,0 +1,13 @@
+«Повторити» does not ask for the plan again.
+diff --git a/apps/web/src/views/Dashboard.tsx b/apps/web/src/views/Dashboard.tsx
+--- a/apps/web/src/views/Dashboard.tsx
++++ b/apps/web/src/views/Dashboard.tsx
+@@ -192,7 +192,7 @@
+                 onClick={() =>
+                   // The row disappears with the error: the focus moves to the restored date row
+                   // (or the title) instead of falling to <body>.
+-                  void planQ.refetch().then((r) => {
++                  void Promise.resolve(planQ).then((r) => {
+                     if (!r.isSuccess) return;
+                     requestAnimationFrame(() =>
+                       (

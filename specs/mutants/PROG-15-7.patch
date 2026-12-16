@@ -1,0 +1,13 @@
+The topics block has six rows.
+diff --git a/apps/web/src/lib/dash-stats.ts b/apps/web/src/lib/dash-stats.ts
+--- a/apps/web/src/lib/dash-stats.ts
++++ b/apps/web/src/lib/dash-stats.ts
+@@ -13,7 +13,7 @@
+ /** A topic needs this many answers in the window to get a row. */
+ const TOPIC_MIN_ANSWERS = 5;
+ /** Rows in the topics block: the weakest topics, shown strongest first. */
+-const TOPIC_ROWS = 5;
++const TOPIC_ROWS = 6;
+ 
+ type Attempts = Record<string, readonly QuizAttemptRecord[]>;
+ type Log = readonly (XpGrant & { at: number })[];

@@ -1,0 +1,13 @@
+The shown line says the share of wrong answers.
+diff --git a/apps/web/src/views/HardestQuestions.tsx b/apps/web/src/views/HardestQuestions.tsx
+--- a/apps/web/src/views/HardestQuestions.tsx
++++ b/apps/web/src/views/HardestQuestions.tsx
+@@ -56,7 +56,7 @@
+                 )}
+                 <p className="hq-meta">
+                   <b className="hq-pct" data-testid="hardest-pct" data-value={r.correctPct}>
+-                    {h.pct(r.correctPct)}
++                    {h.pct(100 - r.correctPct)}
+                   </b>
+                   <span data-testid="hardest-answers" data-value={r.answered}>
+                     {h.answers(r.answered)}

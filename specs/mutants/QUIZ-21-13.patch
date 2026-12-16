@@ -1,0 +1,13 @@
+The topic link of a row goes to the question hub.
+diff --git a/apps/web/src/views/HardestQuestions.tsx b/apps/web/src/views/HardestQuestions.tsx
+--- a/apps/web/src/views/HardestQuestions.tsx
++++ b/apps/web/src/views/HardestQuestions.tsx
+@@ -65,7 +65,7 @@
+                     {t.levels[r.level]}
+                   </span>
+                   <Link
+-                    to={`/questions/${r.topicId}`}
++                    to="/questions"
+                     className="tap-grow"
+                     data-testid="hardest-topic-link"
+                     data-key={r.topicId}

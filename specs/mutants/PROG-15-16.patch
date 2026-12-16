@@ -1,0 +1,13 @@
+«Чому N?» does not close by a click beside it.
+diff --git a/apps/web/src/views/WhyPanel.tsx b/apps/web/src/views/WhyPanel.tsx
+--- a/apps/web/src/views/WhyPanel.tsx
++++ b/apps/web/src/views/WhyPanel.tsx
+@@ -57,7 +57,7 @@
+ 
+   return (
+     <BodyPortal>
+-      <div className="why-scrim" data-testid="why-scrim" onClick={onClose} aria-hidden />
++      <div className="why-scrim" data-testid="why-scrim" aria-hidden />
+       <div
+         ref={panel}
+         className="why-panel"
