@@ -14,6 +14,7 @@ export interface GuestState {
   questions: Record<string, unknown>;
   cards: Record<string, CardState>;
   articlesRead: Record<string, number>;
+  courses: Partial<Record<CourseSlug, CourseRecord>>;
   stats?: { totalXp: number };
   xpLog: { reason: string; refId?: string; amount: number }[];
 }

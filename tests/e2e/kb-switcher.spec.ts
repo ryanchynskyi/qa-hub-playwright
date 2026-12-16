@@ -51,18 +51,18 @@ test.describe('KB-07: article switcher of a chapter', () => {
     'KB-2 kb-article-next walks to the next article and is absent on the last',
     { tag: ['@REQ-KB-07'] },
     async ({ kb, catalog }) => {
-      // 1. Guest: open the first chapter with 3 articles and click nextIn(ids[0])
+      // 1. Guest: open the first chapter with at least 3 articles
       const ids = await open(
         kb,
-        firstChapter(catalog, (n) => n === 3),
+        firstChapter(catalog, (n) => n >= 3),
       );
-      await kb.nextIn(ids[0]!).click();
-      await expectOnlyOpen(kb, ids[1]!);
 
-      // 2. Click nextIn(ids[1])
-      await kb.nextIn(ids[1]!).click();
-      await expectOnlyOpen(kb, ids[2]!);
-      await expect(kb.nextIn(ids[2]!)).toHaveCount(0);
+      // 2. Click «next» of every article but the last, which has none
+      for (const [i, next] of ids.slice(1).entries()) {
+        await kb.nextIn(ids[i]!).click();
+        await expectOnlyOpen(kb, next);
+      }
+      await expect(kb.nextIn(ids.at(-1)!)).toHaveCount(0);
     },
   );
 
@@ -72,17 +72,17 @@ test.describe('KB-07: article switcher of a chapter', () => {
     async ({ page, kb, catalog }) => {
       const readIds = async () => Object.keys((await readGuest(page))?.articlesRead ?? {}).sort();
 
-      // 1. Guest: open the first chapter with 3 articles
+      // 1. Guest: open the first chapter with at least 3 articles
       const ids = await open(
         kb,
-        firstChapter(catalog, (n) => n === 3),
+        firstChapter(catalog, (n) => n >= 3),
       );
       await expect.poll(readIds).toEqual([ids[0]!]);
 
       // 2. Click toggleAll
       await kb.toggleAll.click();
       await expect(kb.toggleAll).toHaveAttribute('aria-pressed', 'true');
-      await expect(kb.openArticles).toHaveCount(3);
+      await expect(kb.openArticles).toHaveCount(ids.length);
       expect(await readIds()).toEqual([ids[0]!]);
 
       // 3. Click collapseIn(ids[2]): showing one counts as reading it, and only it

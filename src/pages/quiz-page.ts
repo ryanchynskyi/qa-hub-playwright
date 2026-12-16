@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import type { ApiClient } from '../api/client';
+import { env } from '../config/env';
 import { byTestId, numberValue } from '../helpers/locators';
 
 export type QuizCount = '10' | '20' | 'all';
@@ -134,10 +135,13 @@ export class QuizPage {
 
   /** The same address inside the running app: a `goto` would reload and drop the run in memory. */
   async openQuickInApp(sectionId: string): Promise<void> {
-    await this.page.evaluate((path) => {
-      history.pushState(null, '', path);
-      dispatchEvent(new PopStateEvent('popstate'));
-    }, `/quiz/${sectionId}?quick=1`);
+    await this.page.evaluate(
+      (url) => {
+        history.pushState(null, '', url);
+        dispatchEvent(new PopStateEvent('popstate'));
+      },
+      new URL(`quiz/${sectionId}?quick=1`, env.baseURL).href,
+    );
     // The app takes the parameter off the URL once it has handled it.
     await expect(this.page).toHaveURL(new RegExp(`/quiz/${sectionId}$`));
   }

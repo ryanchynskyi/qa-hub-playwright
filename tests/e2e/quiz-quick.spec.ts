@@ -1,7 +1,8 @@
 // spec: specs/phase2-resume.md
 // seed: tests/seed.spec.ts
 import { expect, test } from '../../src/fixtures';
-import { onlyJunior, readSavedRun } from '../../src/helpers/quiz-run';
+import { onlyJunior } from '../../src/helpers/network';
+import { readSavedRun } from '../../src/helpers/quiz-run';
 
 test.describe('FB-09 (QS-001 only): quick run', () => {
   test(

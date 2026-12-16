@@ -1,0 +1,14 @@
+The card leads to the first step of the chapter, not the next one.
+diff --git a/apps/web/src/lib/continue-course.ts b/apps/web/src/lib/continue-course.ts
+index c09ca08d..304499dd 100644
+--- a/apps/web/src/lib/continue-course.ts
++++ b/apps/web/src/lib/continue-course.ts
+@@ -58,7 +58,7 @@ export function continueInfo(
+   if (!next) return null;
+   return {
+     slug: def.slug,
+-    to: stepHref(next.chapter.id, next.step, def.base),
++    to: stepHref(next.chapter.id, next.chapter.steps[0]!, def.base),
+     position: next.chapter.position,
+     chapterTitle: next.chapter.title,
+     total: summary.total,

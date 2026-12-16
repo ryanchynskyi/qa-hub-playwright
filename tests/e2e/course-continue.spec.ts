@@ -3,12 +3,7 @@
 import { expect, test } from '../../src/fixtures';
 import type { ApiClient } from '../../src/api/client';
 import type { CourseRecord } from '../../src/api/schemas';
-import {
-  answerInCourse,
-  chapterAt,
-  courseRecord,
-  importCourses,
-} from '../../src/helpers/course';
+import { answerInCourse, chapterAt, courseRecord, importCourses } from '../../src/helpers/course';
 import { readGuest, seedGuestCourses } from '../../src/helpers/guest-storage';
 import { finishRun } from '../../src/helpers/runs';
 
@@ -79,6 +74,8 @@ test.describe('CRS-12: Продовжити курс on the home', () => {
       await dashboard.goto();
       await expect(dashboard.continueCard).toHaveAttribute('data-key', 'api');
       await expect(dashboard.continueCard).toHaveAttribute('data-value', '1');
+      // Its first article is read, so the next step is the second one.
+      await expect(dashboard.continueGo).toHaveAttribute('href', '/course/api/api-cs/article/2');
     },
   );
 
@@ -105,14 +102,14 @@ test.describe('CRS-12: Продовжити курс on the home', () => {
         expect(card!.y).toBeGreaterThanOrEqual(t!.y + t!.height);
         expect(card!.y).toBeGreaterThanOrEqual(y!.y + y!.height);
         expect(date!.y).toBeGreaterThanOrEqual(card!.y + card!.height);
-      }).toPass();
+      }).toPass({ timeout: 5_000 });
     },
   );
 
   test(
     'CC-5 the card is absent for a finished course and without course activity',
     { tag: ['@REQ-CRS-12'] },
-    async ({ page, api, user, course, signIn, shell, dashboard }) => {
+    async ({ api, user, course, signIn, shell, dashboard }) => {
       // 1. Fresh user whose only course record is one skipped question: a skip is not activity
       const skipped = chapterAt(course, 1).plain[0]!;
       await importCourses(api, user.token, {
@@ -131,7 +128,7 @@ test.describe('CRS-12: Продовжити курс on the home', () => {
       // question is answered in the course.
       await importCourses(api, user.token, { playwright: courseRecord(course, Date.now()) });
       await answerInCourse(api, user.token, skipped);
-      await page.reload();
+      await dashboard.reloadWithCourse('playwright');
       await shell.expectSignedIn(user.email);
       await dashboard.expectNoContinue();
     },
@@ -142,8 +139,12 @@ test.describe('CRS-12: Продовжити курс on the home', () => {
     { tag: ['@REQ-CRS-12'] },
     async ({ page, course, kb, dashboard }) => {
       // 1. Guest with chapter 1 done: the card offers chapter 2
-      await kb.gotoChapter('playwright', chapterAt(course, 1).id);
-      await expect.poll(() => readGuest(page)).not.toBeNull();
+      const first = chapterAt(course, 1);
+      await kb.gotoChapter('playwright', first.id);
+      // The read of the opened article is the page's last write; a later one would undo the seeding.
+      await expect
+        .poll(async () => Object.keys((await readGuest(page))?.articlesRead ?? {}))
+        .toEqual([first.articles[0]]);
       await seedGuestCourses(page, { playwright: courseRecord(course.slice(0, 1), Date.now()) });
       await dashboard.goto();
       await expect(dashboard.continueCard).toHaveAttribute('data-key', 'playwright');
@@ -154,8 +155,10 @@ test.describe('CRS-12: Продовжити курс on the home', () => {
       );
 
       // 2. Chapters 1-2 done: chapter 3 is never offered to a guest, although the course goes on
-      await seedGuestCourses(page, { playwright: courseRecord(course.slice(0, 2), Date.now()) });
-      await page.reload();
+      const done = { playwright: courseRecord(course.slice(0, 2), Date.now()) };
+      await seedGuestCourses(page, done);
+      await dashboard.reloadWithCourse('playwright');
+      expect((await readGuest(page))?.courses).toEqual(done);
       await dashboard.expectNoContinue();
     },
   );

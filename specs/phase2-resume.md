@@ -5,7 +5,7 @@
 These win over the rest of the plan. Checked against the app at `320dde4e`.
 
 - The prerequisites exist; read them first: `src/helpers/quiz-run.ts` (`readSavedRun`,
-  `writeSavedRun`, `onlyJunior`), `src/helpers/course.ts` (`courseRecord(chapters, at)`,
+  `writeSavedRun`), `src/helpers/network.ts` (`onlyJunior`), `src/helpers/course.ts` (`courseRecord(chapters, at)`,
   `importCourses(api, token, { playwright: … })`), `src/helpers/guest-storage.ts`
   (`seedGuestCourses`, `readGuest(page)` with `articlesRead`), `QuizPage` (`resume`, `resumeContinue`,
   `resumeDiscard`, `gotoQuick`, `openQuickInApp`), `KbPage` (`openArticles`, `switcher`, `toggleAll`,
@@ -18,6 +18,7 @@ These win over the rest of the plan. Checked against the app at `320dde4e`.
   import and before the first `goto`.
 - CC-2, CC-3: an imported record needs all three maps: `{ questions: {}, cards: {}, articlesRead: { [id]: at } }`.
   The chapter `api-cs` is a stable content id; its article ids come from `api.chapter('api-cs')`.
+- CC-3: also `continueGo` has the href of the second article of `api-cs` (the first one is read).
 - CC-4: make the finished quiz with `finishRun(api, token, sectionId, { right: 3, wrong: 2 })`
   (src/helpers/runs.ts). The order by `boundingBox()`: each block starts at or below the bottom of the
   one before; `dash-topics` and `dash-cta` may stand side by side, so compare the card with both of

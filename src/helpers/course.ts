@@ -1,5 +1,6 @@
+import { expect } from '@playwright/test';
 import type { ApiClient } from '../api/client';
-import type { Catalog, CourseRecord, CourseSlug } from '../api/schemas';
+import { CourseSlug, type Catalog, type CourseRecord } from '../api/schemas';
 
 /** Guests use the first chapters only (`COURSE_GUEST_CHAPTERS`, $APP_DIR packages/shared/src/course.ts). */
 export const GUEST_CHAPTERS = 2;
@@ -148,4 +149,16 @@ export async function importCourses(
     attempts: {},
     courses,
   });
+  // The server drops an unknown id without an error. Ids only: an item it already holds stays as is.
+  const stored = (await api.progress(token)).courses;
+  for (const slug of CourseSlug.options) {
+    for (const part of ['questions', 'cards', 'articlesRead'] as const) {
+      const sent = Object.keys(courses[slug]?.[part] ?? {});
+      const kept = stored[slug]?.[part] ?? {};
+      expect(
+        sent.filter((id) => !(id in kept)),
+        `${slug} ${part} the import dropped`,
+      ).toEqual([]);
+    }
+  }
 }
