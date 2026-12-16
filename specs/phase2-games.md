@@ -23,6 +23,10 @@ These win over the rest of the plan. Checked against the app at `320dde4e`.
 - 2.8: the missed and found keys are compared as arrays in data order; 2.4: pick the bug with
   `level.bugs.find((b) => b.targets.length > 1)!`.
 - The `Mutant:` lines are for the main session, not steps.
+- **The app changed on 2026-12-16 (`330aa55b`): the games work in English.** 1.5 and 1.6 below said the
+  opposite and are replaced in `games-hub.spec.ts`: the English rail and «More» sheet open `/en/games`,
+  its cards and `/en/bug/signup-form`, `/en/pr/1` open English pages. 2.10 and 3.9 also check that a level
+  cleared in Ukrainian is cleared under `/en/`.
 - Added after the review: 1.6, the English «Ще» sheet of a phone has no games entry (1.5 sees only
   the desktop rail); 3.4 starts with ↑ (`cr-extend-up`) from the line below the planted one; 2.8, 2.9,
   3.7 and 3.8 check the numbers of the breakdown; 3.7 checks the saved `{ best: 0 }`.

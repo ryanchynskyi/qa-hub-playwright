@@ -251,9 +251,9 @@ test.describe('«Знайди баг»', () => {
   );
 
   test(
-    'a cleared level is still marked done after a reload',
+    'a cleared level is still marked done after a reload, in English too',
     { tag: ['@REQ-GAME-02'] },
-    async ({ page, bugHunt }) => {
+    async ({ page, shell, bugHunt }) => {
       // 1. Start level 1 and report B1, B2, B3 correctly
       const level = await bugHunt.startLevel();
       for (const i of [0, 1, 2]) await bugHunt.reportBug(level, i);
@@ -268,6 +268,12 @@ test.describe('«Знайди баг»', () => {
       const saved = await bugHunt.saved();
       expect(saved?.[ID]?.best).toBe(best);
       expect(saved?.[ID]?.completedAt).toEqual(expect.any(String));
+
+      // 3. Open /en/bug: both languages share the progress
+      await page.goto('en/bug');
+      await shell.expectLanguage('en');
+      await expect(bugHunt.level(ID)).toHaveAttribute('data-state', 'done');
+      await expect(bugHunt.progress).toHaveAttribute('data-value', '1');
     },
   );
 

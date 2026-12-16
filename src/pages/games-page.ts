@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { byTestId } from '../helpers/locators';
 
-/** The games hub, `/games`; only on the Ukrainian site. */
+/** The games hub, `/games`, in both languages. */
 export class GamesPage {
   readonly root: Locator;
   readonly cards: Locator;

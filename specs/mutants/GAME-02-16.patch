@@ -1,0 +1,14 @@
+The English bug hunt keeps a progress of its own.
+diff --git a/apps/web/src/lib/bughunt.ts b/apps/web/src/lib/bughunt.ts
+index 05580744..6a11db66 100644
+--- a/apps/web/src/lib/bughunt.ts
++++ b/apps/web/src/lib/bughunt.ts
+@@ -4,7 +4,7 @@ import { useLang } from '../i18n';
+ import { isCount, parseLevelRows, withLevelRun, type LevelProgress } from './level-progress';
+ import { createStore } from './stores';
+ 
+-const KEY = 'qa-hub-bughunt-v1';
++const KEY = window.location.pathname.startsWith('/en') ? 'qa-hub-bughunt-en' : 'qa-hub-bughunt-v1';
+ 
+ export interface BugProgress {
+   levels: Record<string, LevelProgress>;
