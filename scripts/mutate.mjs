@@ -11,7 +11,8 @@
  *
  * A patch starts with a one-line description. A first line `Equivalent: <reason>` marks a mutant
  * that cannot change behaviour; it is reported, not run. The stack must be stopped: a running one
- * serves the unmutated app. Env (also read from .env): APP_DIR - the app clone (`npm ci` done).
+ * serves the unmutated app. Env (also read from .env): APP_DIR - the app clone (`npm ci` done);
+ * LANE - run beside other stacks (stack.mjs), from a worktree and an app clone of its own.
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -30,7 +31,10 @@ try {
 const root = resolve(import.meta.dirname, '..');
 const mutantsDir = resolve(root, 'specs/mutants');
 const appDir = resolve(process.env.APP_DIR ?? '');
-const webOrigin = 'http://localhost:4273';
+const lane = Number(process.env.LANE ?? 0);
+const apiPort = 3200 + 10 * lane;
+const webPort = 4273 + 10 * lane;
+const webOrigin = `http://localhost:${webPort}`;
 const READY_TIMEOUT_MS = 300_000;
 
 const log = (msg) => console.log(`[mutate] ${msg}`);
@@ -111,7 +115,7 @@ async function main() {
       `the app clone has uncommitted code changes (${appDir}); a mutant must start from clean code`,
     );
   }
-  for (const port of [3200, 4273]) {
+  for (const port of [apiPort, webPort]) {
     if (await portOpen(port)) fail(`port ${port} is busy: stop the stack first`);
   }
 
@@ -182,7 +186,12 @@ async function main() {
         {
           cwd: root,
           encoding: 'utf8',
-          env: { ...process.env, PLAYWRIGHT_JSON_OUTPUT_FILE: json },
+          env: {
+            ...process.env,
+            BASE_URL: `${webOrigin}/`,
+            API_URL: `${webOrigin}/api/`,
+            PLAYWRIGHT_JSON_OUTPUT_FILE: json,
+          },
           // Soft asserts over the whole catalogue print megabytes; the 1 MB default kills the run.
           maxBuffer: 256 * 1024 * 1024,
         },
@@ -211,7 +220,7 @@ async function main() {
       git('apply', '-R', patch);
       applied = null;
       // The next stack needs the ports back; taskkill returns before Windows frees them.
-      while ((await portOpen(3200)) || (await portOpen(4273))) {
+      while ((await portOpen(apiPort)) || (await portOpen(webPort))) {
         await new Promise((res) => setTimeout(res, 500));
       }
     }

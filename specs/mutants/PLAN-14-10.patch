@@ -1,0 +1,26 @@
+The home keeps the old day after the minutes change on /plan (no refresh on save nor on opening the home).
+diff --git a/apps/web/src/hooks/interviews.ts b/apps/web/src/hooks/interviews.ts
+index 63a84845..0eff7877 100644
+--- a/apps/web/src/hooks/interviews.ts
++++ b/apps/web/src/hooks/interviews.ts
+@@ -44,6 +44,7 @@ export function usePlan() {
+     // Under `interviews`, so every place that refetches the interview refetches the plan too.
+     queryKey: ['interviews', 'plan', id],
+     queryFn: () => api.getPlan(),
++    staleTime: Infinity,
+     enabled: !!id,
+   });
+ }
+diff --git a/apps/web/src/views/Plan.tsx b/apps/web/src/views/Plan.tsx
+index 0312be53..4262c928 100644
+--- a/apps/web/src/views/Plan.tsx
++++ b/apps/web/src/views/Plan.tsx
+@@ -77,7 +77,7 @@ function PlanView({ plan, idx }: { plan: PlanResponse; idx: CatalogIndex }) {
+     setError(null);
+     try {
+       await api.updateInterview(plan.interview.id, { minutesPerDay: m });
+-      await qc.invalidateQueries({ queryKey: ['interviews'] });
++      await qc.invalidateQueries({ queryKey: ['none'] });
+     } catch (err) {
+       setError(errorText(err, t));
+     } finally {

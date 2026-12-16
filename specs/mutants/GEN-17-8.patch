@@ -1,0 +1,12 @@
+The add-date tile shows next to the checklist's own date step.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -272,6 +272,7 @@
+         </div>
+         {asked}
+         {children}
++        {addDate}
+       </>
+     );
+   }

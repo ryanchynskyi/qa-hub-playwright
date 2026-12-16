@@ -1,0 +1,12 @@
+The list also sends the raw number of correct answers.
+diff --git a/apps/api/src/routes/hardest.ts b/apps/api/src/routes/hardest.ts
+--- a/apps/api/src/routes/hardest.ts
++++ b/apps/api/src/routes/hardest.ts
+@@ -37,6 +37,7 @@
+       .map((r) => ({
+         questionId: r.questionId,
+         answered: r.answered,
++        ...{ correct: r.correct },
+         correctPct: Math.round((r.correct / r.answered) * 100),
+       }));
+     const out: HardestResponse = {

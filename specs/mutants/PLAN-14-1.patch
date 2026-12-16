@@ -1,0 +1,13 @@
+The home keeps showing no interview after one is saved.
+diff --git a/apps/web/src/views/InterviewEdit.tsx b/apps/web/src/views/InterviewEdit.tsx
+--- a/apps/web/src/views/InterviewEdit.tsx
++++ b/apps/web/src/views/InterviewEdit.tsx
+@@ -85,7 +85,7 @@
+ 
+   const done = async (kind: 'interview_add' | 'interview_change') => {
+     track(kind);
+-    await qc.invalidateQueries({ queryKey: ['interviews'] });
++    await qc.invalidateQueries({ queryKey: ['none'] });
+     void navigate('/plan');
+   };
+ 

@@ -1,0 +1,14 @@
+The list carries a wrong time.
+diff --git a/apps/api/src/routes/hardest.ts b/apps/api/src/routes/hardest.ts
+index a56de598..0ce47d02 100644
+--- a/apps/api/src/routes/hardest.ts
++++ b/apps/api/src/routes/hardest.ts
+@@ -41,7 +41,7 @@ export const hardestRoutes: FastifyPluginAsync = async (app) => {
+       }));
+     const out: HardestResponse = {
+       minAnswers: HARDEST_MIN_ANSWERS,
+-      updatedAt: new Date(app.now()).toISOString(),
++      updatedAt: new Date(0).toISOString(),
+       items,
+     };
+     reply.header('cache-control', 'public, max-age=3600');

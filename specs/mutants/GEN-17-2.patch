@@ -1,0 +1,13 @@
+Answers without a finished quiz already end the checklist.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -124,7 +124,7 @@
+     .join(', ');
+ 
+   // A newcomer (no finished quiz or plan day yet) gets the start checklist, not empty statistics.
+-  const start = isNewcomer(attempts, planned?.days);
++  const start = isNewcomer(attempts, planned?.days) && !Object.keys(player.questions).length;
+   const startTopic = focus ? (skills[0]?.topicId ?? null) : null;
+   const startSection = startTopic ? (idx.sectionsByTopic.get(startTopic)?.[0] ?? null) : null;
+   const startTo = startSection ? `/quiz/${startSection}?quick=1` : '/quiz?pick=1';

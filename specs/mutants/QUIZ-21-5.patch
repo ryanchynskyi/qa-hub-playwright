@@ -1,0 +1,13 @@
+«Find the bug» questions are listed too.
+diff --git a/apps/api/src/routes/hardest.ts b/apps/api/src/routes/hardest.ts
+--- a/apps/api/src/routes/hardest.ts
++++ b/apps/api/src/routes/hardest.ts
+@@ -25,7 +25,7 @@
+       select: { questionId: true, answered: true, correct: true },
+     });
+     const items: HardestItem[] = rows
+-      .filter((r) => listed.has(r.questionId))
++      .filter((r) => listed.has(r.questionId) || true)
+       // Exact ratio (cross-multiplied), then the larger sample, then the id for a stable order.
+       .sort(
+         (a, b) =>

@@ -11,7 +11,8 @@
  *   --build     rebuild the web app even if the build looks fresh
  *
  * Env (also read from .env): APP_DIR - a clone of the app repo after `npm ci` there (required);
- * DB_URL - full URL of the framework database on an external server (implies --no-db).
+ * DB_URL - full URL of the framework database on an external server (implies --no-db);
+ * LANE - 1, 2, …: a second stack beside the main one, on ports +10 per lane and its own database.
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -25,10 +26,11 @@ try {
   // No .env: everything comes from the real environment.
 }
 
-const API_PORT = 3200;
-const WEB_PORT = 4273;
+const LANE = Number(process.env.LANE ?? 0);
+const API_PORT = 3200 + 10 * LANE;
+const WEB_PORT = 4273 + 10 * LANE;
 const DB_PORT = 5433;
-const DB_NAME = 'qahub_pw';
+const DB_NAME = LANE ? `qahub_pw_${LANE}` : 'qahub_pw';
 const READY_TIMEOUT_MS = 180_000;
 
 const args = new Set(process.argv.slice(2));

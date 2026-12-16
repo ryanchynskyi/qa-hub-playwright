@@ -1,0 +1,13 @@
+The date step leads to the plan, not to the interview form.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -141,7 +141,7 @@
+     {
+       key: 'date',
+       done: planned !== null,
+-      to: '/profile/interview',
++      to: '/plan',
+       title: w.stepDate,
+       sub: w.stepDateSub,
+     },

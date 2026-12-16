@@ -1,0 +1,13 @@
+«Чому N?» lists the strongest topic first.
+diff --git a/apps/web/src/views/Dashboard.tsx b/apps/web/src/views/Dashboard.tsx
+--- a/apps/web/src/views/Dashboard.tsx
++++ b/apps/web/src/views/Dashboard.tsx
+@@ -95,7 +95,7 @@
+     const scoped = focus ? focusCatalog(catalog, focus) : catalog;
+     // Weakest first, like a failing test report; untested topics (no signal yet) go last.
+     const skills = topicSkills(scoped, progress, now).sort(
+-      (a, b) => Number(b.tested) - Number(a.tested) || a.skill - b.skill,
++      (a, b) => Number(b.tested) - Number(a.tested) || b.skill - a.skill,
+     );
+     const readiness = readinessScore(skills);
+     let questions = 0;

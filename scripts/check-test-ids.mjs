@@ -23,11 +23,29 @@ if (!process.env.APP_DIR || !existsSync(catalogFile)) {
   process.exit(1);
 }
 
-// Ids are the backticked names in the first column of the catalog's tables.
+// An id is documented as a backticked name: in the first column of a table, in the notes of its
+// parent's row (`interview-delete` names `interview-delete-confirm`), or in a paragraph, unless that
+// paragraph or its section is about removed ids.
+const ID = /`([a-z][a-z0-9-]*)`/g;
+const REMOVED = /removed|retired|no longer|gone|not on the home/i;
+const ids = (text) => [...text.matchAll(ID)].map((match) => match[1]);
 const catalog = new Set();
-for (const line of readFileSync(catalogFile, 'utf8').split('\n')) {
-  const firstCell = line.startsWith('|') ? line.split('|')[1] : '';
-  for (const [, id] of firstCell.matchAll(/`([a-z][a-z0-9-]*)`/g)) catalog.add(id);
+let heading = '';
+for (const block of readFileSync(catalogFile, 'utf8').split(/\r?\n\s*\r?\n/)) {
+  const prose = [];
+  for (const line of block.split('\n')) {
+    if (line.startsWith('#')) heading = line;
+    if (!line.startsWith('|')) {
+      prose.push(line);
+      continue;
+    }
+    const own = ids(line.split('|')[1]);
+    for (const id of own) catalog.add(id);
+    for (const id of ids(line)) if (own.some((o) => id.startsWith(`${o}-`))) catalog.add(id);
+  }
+  if (!REMOVED.test(`${heading}\n${prose.join('\n')}`)) {
+    for (const id of ids(prose.join('\n'))) catalog.add(id);
+  }
 }
 
 // shortcut: literal ids only (getByTestId('x'), byTestId(scope, 'x'), data-testid="x"), comments

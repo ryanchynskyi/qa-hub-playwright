@@ -1,0 +1,13 @@
+A topic at exactly 70 % is marked weak.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -76,7 +76,7 @@
+   const scope = focus ? new Set(skills.map((s) => s.topicId)) : undefined;
+   const rows = topicAccuracy(attempts, idx.topicOfSection, now, timeZone, scope);
+   const weakRow = rows.length ? rows[rows.length - 1]! : null;
+-  const weakFlag = !!weakRow && weakRow.pct < GOAL;
++  const weakFlag = !!weakRow && weakRow.pct <= GOAL;
+ 
+   // Yellow block: today's plan day while it is still to do, else the weakest spot.
+   const today = planned ? todayDay(planned) : undefined;

@@ -78,6 +78,27 @@ export type Question = z.infer<typeof Question>;
 /** The app shows the correct-answer share from this many first answers ($APP_DIR packages/shared). */
 export const QUESTION_STAT_MIN = 5;
 
+/** A question is on the hardest list from this many counted first answers. */
+export const HARDEST_MIN_ANSWERS = 30;
+/** The list ends here. */
+export const HARDEST_MAX_ROWS = 100;
+/** With fewer rows `/questions/hardest` says that the data is being collected. */
+export const HARDEST_MIN_PAGE_ROWS = 10;
+
+/** GET /stats/hardest, public. Strict: a text, a key or per-user data in it fails the parse. */
+export const Hardest = z.strictObject({
+  minAnswers: z.literal(HARDEST_MIN_ANSWERS),
+  updatedAt: z.iso.datetime(),
+  items: z.array(
+    z.strictObject({
+      questionId: z.string(),
+      answered: z.number().int(),
+      correctPct: z.number().int().min(0).max(100),
+    }),
+  ),
+});
+export type Hardest = z.infer<typeof Hardest>;
+
 /** GET /recall/cards; `question` and `answer` are markdown, the UI renders them. */
 export const RecallCard = z.object({
   id: z.string(),

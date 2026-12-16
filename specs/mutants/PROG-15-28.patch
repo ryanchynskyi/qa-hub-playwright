@@ -1,0 +1,14 @@
+The weak action names the topic, not the weakest section.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+index 5837a8ca..a8f8614d 100644
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -109,7 +109,7 @@ export function WeekHome({
+   const goalDate = planned ? shortDate(planned.interview.date) : null;
+   const goalLong = planned ? longDate(planned.interview.date, t.locale) : null;
+ 
+-  const ctaHead = plan ? plan.head : sectionName || topicLabel;
++  const ctaHead = plan ? plan.head : topicLabel;
+   // Without a section name the title is the topic: don't repeat it in the sub line.
+   // The plan's head already names its topics («QA Fundamentals: 30 питань»): show them once.
+   const planSub = plan?.sub && !plan.head.includes(plan.sub) ? plan.sub : '';

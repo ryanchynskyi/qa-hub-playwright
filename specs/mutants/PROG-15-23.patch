@@ -1,0 +1,13 @@
+The topics block leads to the quiz.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -344,7 +344,7 @@
+         </div>
+         <Link
+           className="wk-card"
+-          to="/stats"
++          to="/quiz"
+           data-testid="dash-topics"
+           data-value={rows.length}
+           aria-label={rows.length ? w.topicsAria(!!focus, topicRowText) : undefined}

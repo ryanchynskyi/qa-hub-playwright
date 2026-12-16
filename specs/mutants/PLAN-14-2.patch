@@ -1,0 +1,26 @@
+The home keeps the old date after the interview is changed (no refresh on save nor on opening the home).
+diff --git a/apps/web/src/hooks/interviews.ts b/apps/web/src/hooks/interviews.ts
+index 63a84845..0eff7877 100644
+--- a/apps/web/src/hooks/interviews.ts
++++ b/apps/web/src/hooks/interviews.ts
+@@ -44,6 +44,7 @@ export function usePlan() {
+     // Under `interviews`, so every place that refetches the interview refetches the plan too.
+     queryKey: ['interviews', 'plan', id],
+     queryFn: () => api.getPlan(),
++    staleTime: Infinity,
+     enabled: !!id,
+   });
+ }
+diff --git a/apps/web/src/views/InterviewCard.tsx b/apps/web/src/views/InterviewCard.tsx
+index 0180b109..f1e974ea 100644
+--- a/apps/web/src/views/InterviewCard.tsx
++++ b/apps/web/src/views/InterviewCard.tsx
+@@ -222,7 +222,7 @@ function ChangeDialog({
+     try {
+       await api.updateInterview(active.id, { date, level });
+       track('interview_change');
+-      await qc.invalidateQueries({ queryKey: ['interviews'] });
++      await qc.invalidateQueries({ queryKey: ['none'] });
+       onClose();
+     } catch (e) {
+       setError(errorText(e, t));

@@ -1,0 +1,13 @@
+The page turns the order of the list around.
+diff --git a/apps/web/src/views/HardestQuestions.tsx b/apps/web/src/views/HardestQuestions.tsx
+--- a/apps/web/src/views/HardestQuestions.tsx
++++ b/apps/web/src/views/HardestQuestions.tsx
+@@ -39,7 +39,7 @@
+             {h.updated(updated)}
+           </p>
+           <ol className="iq-list hq-list" data-testid="hardest-list">
+-            {data.rows.map((r) => (
++            {[...data.rows].reverse().map((r) => (
+               <li
+                 key={r.questionId}
+                 data-testid="hardest-row"

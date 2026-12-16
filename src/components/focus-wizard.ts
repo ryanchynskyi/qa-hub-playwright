@@ -29,6 +29,9 @@ export class FocusWizard {
   /** Topics ticked on the topics step (`data-state` = on). */
   readonly ticked: Locator;
   readonly setupOpen: Locator;
+  /** The setup itself on the home, and its heading (takes the focus when the setup opens). */
+  readonly setup: Locator;
+  readonly heading: Locator;
 
   constructor(readonly page: Page) {
     this.gate = page.getByTestId('focus-gate');
@@ -48,6 +51,8 @@ export class FocusWizard {
     this.topicsMore = page.getByTestId('focus-topics-more');
     this.ticked = page.locator('[data-testid="focus-topic"][data-state="on"]');
     this.setupOpen = page.getByTestId('focus-setup-open');
+    this.setup = page.getByTestId('focus-setup');
+    this.heading = this.setup.locator('#focus-h');
   }
 
   level = (key: 'junior' | 'middle' | 'senior') => byTestId(this.page, 'focus-level', key);
