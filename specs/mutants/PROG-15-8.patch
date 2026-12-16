@@ -1,0 +1,13 @@
+The topics block keeps the strongest topics.
+diff --git a/apps/web/src/lib/dash-stats.ts b/apps/web/src/lib/dash-stats.ts
+--- a/apps/web/src/lib/dash-stats.ts
++++ b/apps/web/src/lib/dash-stats.ts
+@@ -129,7 +129,7 @@
+   }
+   // Weakest first (more answers, then id, break ties so the order is stable), cut, then flip.
+   rows.sort((a, b) => a.pct - b.pct || b.n - a.n || a.topicId.localeCompare(b.topicId));
+-  return rows.slice(0, TOPIC_ROWS).reverse();
++  return rows.slice(-TOPIC_ROWS).reverse();
+ }
+ 
+ /** The section of `sectionIds` with the lowest 14-day accuracy, or `null` without answers there. */

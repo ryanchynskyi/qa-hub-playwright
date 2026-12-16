@@ -1,0 +1,13 @@
+Four answers are enough for a topic row.
+diff --git a/apps/web/src/lib/dash-stats.ts b/apps/web/src/lib/dash-stats.ts
+--- a/apps/web/src/lib/dash-stats.ts
++++ b/apps/web/src/lib/dash-stats.ts
+@@ -11,7 +11,7 @@
+ /** The topics block looks back this many local days. */
+ const TOPIC_DAYS = 14;
+ /** A topic needs this many answers in the window to get a row. */
+-const TOPIC_MIN_ANSWERS = 5;
++const TOPIC_MIN_ANSWERS = 4;
+ /** Rows in the topics block: the weakest topics, shown strongest first. */
+ const TOPIC_ROWS = 5;
+ 

@@ -1,0 +1,20 @@
+The focus setup sits above the title and the action.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -186,6 +186,7 @@
+   if (start) {
+     return (
+       <>
++        {children}
+         <header className="wk-hd">
+           <h1 data-testid="dash-title" tabIndex={-1}>
+             {w.startTitle}
+@@ -271,7 +272,6 @@
+           </div>
+         </div>
+         {asked}
+-        {children}
+       </>
+     );
+   }

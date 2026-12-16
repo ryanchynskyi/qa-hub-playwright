@@ -1,0 +1,13 @@
+The list is not cached.
+diff --git a/apps/api/src/routes/hardest.ts b/apps/api/src/routes/hardest.ts
+--- a/apps/api/src/routes/hardest.ts
++++ b/apps/api/src/routes/hardest.ts
+@@ -44,7 +44,7 @@
+       updatedAt: new Date(app.now()).toISOString(),
+       items,
+     };
+-    reply.header('cache-control', 'public, max-age=3600');
++    reply.header('cache-control', 'no-store');
+     return out;
+   });
+ };

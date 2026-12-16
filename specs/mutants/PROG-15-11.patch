@@ -1,0 +1,13 @@
+A week without answers shows 0 %.
+diff --git a/apps/web/src/lib/dash-stats.ts b/apps/web/src/lib/dash-stats.ts
+--- a/apps/web/src/lib/dash-stats.ts
++++ b/apps/web/src/lib/dash-stats.ts
+@@ -28,7 +28,7 @@
+   pct: number | null;
+ }
+ 
+-const pctOf = (n: number, y: number): number | null => (n > 0 ? Math.round((y / n) * 100) : null);
++const pctOf = (n: number, y: number): number | null => (n > 0 ? Math.round((y / n) * 100) : 0);
+ 
+ /** First local date of a window of `days` days ending today. */
+ const windowFrom = (now: number, timeZone: string, days: number): LocalDate =>

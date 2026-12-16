@@ -1,0 +1,13 @@
+The home keeps the old date after the interview is changed.
+diff --git a/apps/web/src/views/InterviewCard.tsx b/apps/web/src/views/InterviewCard.tsx
+--- a/apps/web/src/views/InterviewCard.tsx
++++ b/apps/web/src/views/InterviewCard.tsx
+@@ -222,7 +222,7 @@
+     try {
+       await api.updateInterview(active.id, { date, level });
+       track('interview_change');
+-      await qc.invalidateQueries({ queryKey: ['interviews'] });
++      await qc.invalidateQueries({ queryKey: ['none'] });
+       onClose();
+     } catch (e) {
+       setError(errorText(e, t));

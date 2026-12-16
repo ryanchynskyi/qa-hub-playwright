@@ -1,0 +1,12 @@
+Only finished quizzes count as practice days.
+diff --git a/apps/web/src/lib/dash-stats.ts b/apps/web/src/lib/dash-stats.ts
+--- a/apps/web/src/lib/dash-stats.ts
++++ b/apps/web/src/lib/dash-stats.ts
+@@ -93,7 +93,6 @@
+     if (d >= from && d <= today) days.add(d);
+   };
+   for (const runs of Object.values(attempts)) for (const r of runs) add(r.at);
+-  for (const g of log) add(g.at);
+   return days.size;
+ }
+ 

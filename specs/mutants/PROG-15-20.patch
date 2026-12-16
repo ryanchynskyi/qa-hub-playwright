@@ -1,0 +1,13 @@
+The title of the week has no name.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -280,7 +280,7 @@
+     <>
+       <header className="wk-hd">
+         <h1 data-testid="dash-title" tabIndex={-1}>
+-          {desktop && name ? w.titleName(name) : w.title}
++          {w.title}
+         </h1>
+         <Link className="wk-lnk" to="/stats" data-testid="dash-stats-link">
+           {w.allStats}

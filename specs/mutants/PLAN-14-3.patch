@@ -1,0 +1,13 @@
+The home keeps the deleted interview.
+diff --git a/apps/web/src/views/InterviewCard.tsx b/apps/web/src/views/InterviewCard.tsx
+--- a/apps/web/src/views/InterviewCard.tsx
++++ b/apps/web/src/views/InterviewCard.tsx
+@@ -151,7 +151,7 @@
+     setError(null);
+     try {
+       await api.deleteInterview(id);
+-      await qc.invalidateQueries({ queryKey: ['interviews'] });
++      await qc.invalidateQueries({ queryKey: ['none'] });
+       onClose();
+     } catch (e) {
+       setError(errorText(e, t));

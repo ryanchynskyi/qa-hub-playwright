@@ -1,0 +1,13 @@
+Ten questions are still «the data is being collected».
+diff --git a/apps/web/src/views/HardestQuestions.tsx b/apps/web/src/views/HardestQuestions.tsx
+--- a/apps/web/src/views/HardestQuestions.tsx
++++ b/apps/web/src/views/HardestQuestions.tsx
+@@ -17,7 +17,7 @@
+   const { data, error, retry } = useHardest();
+   if (!data) return error ? <LoadError error={error} retry={retry} /> : <Loading />;
+ 
+-  const populated = data.rows.length >= HARDEST_MIN_PAGE_ROWS;
++  const populated = data.rows.length > HARDEST_MIN_PAGE_ROWS;
+   const updated = data.updatedAt.slice(0, 10);
+   return (
+     <div

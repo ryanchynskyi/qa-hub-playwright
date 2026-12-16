@@ -1,0 +1,13 @@
+A question is listed only after its 31st answer.
+diff --git a/apps/api/src/routes/hardest.ts b/apps/api/src/routes/hardest.ts
+--- a/apps/api/src/routes/hardest.ts
++++ b/apps/api/src/routes/hardest.ts
+@@ -21,7 +21,7 @@
+       catalog.questions.filter((q) => !review.has(q.sectionId)).map((q) => q.id),
+     );
+     const rows = await app.db.questionStat.findMany({
+-      where: { answered: { gte: HARDEST_MIN_ANSWERS } },
++      where: { answered: { gt: HARDEST_MIN_ANSWERS } },
+       select: { questionId: true, answered: true, correct: true },
+     });
+     const items: HardestItem[] = rows

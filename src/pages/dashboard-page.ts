@@ -10,6 +10,19 @@ export class DashboardPage {
   readonly title: Locator;
   /** Start checklist of a newcomer; it replaces the week statistics and `addDate`. */
   readonly start: Locator;
+  readonly startCount: Locator;
+  readonly startSteps: Locator;
+  /** The readiness block; with `accuracy`, `practiceDays` and `topics` it is the statistics. */
+  readonly readiness: Locator;
+  /** Quiz accuracy of the last 7 local days; `data-value` is empty (text «—») without answers. */
+  readonly accuracy: Locator;
+  /** Distinct days with practice in the last 7. */
+  readonly practiceDays: Locator;
+  /** Accuracy by topic over 14 days; `data-value` = number of rows. */
+  readonly topics: Locator;
+  /** At most 5 topics with ≥ 5 answers, strongest first; the last is `weak` below 70 %. */
+  readonly topicRows: Locator;
+  readonly statsLink: Locator;
   /** Yellow action block: `data-state` = `start`, `weak` or `plan` (today's plan day is to do). */
   readonly cta: Locator;
   readonly ctaGo: Locator;
@@ -28,11 +41,22 @@ export class DashboardPage {
   /** Signed in, no active interview, not a newcomer: the «Додай дату співбесіди» tile. */
   readonly addDate: Locator;
   readonly addDateLink: Locator;
+  /** The first load of the plan failed: the alert and its «Повторити». */
+  readonly planError: Locator;
+  readonly planRetry: Locator;
 
   constructor(readonly page: Page) {
     this.root = page.getByTestId('dash');
     this.title = page.getByTestId('dash-title');
     this.start = page.getByTestId('dash-start');
+    this.startCount = page.getByTestId('dash-start-count');
+    this.startSteps = page.getByTestId('dash-start-step');
+    this.readiness = page.getByTestId('dash-ready');
+    this.accuracy = page.getByTestId('dash-acc');
+    this.practiceDays = page.getByTestId('dash-days');
+    this.topics = page.getByTestId('dash-topics');
+    this.topicRows = page.getByTestId('dash-topic-row');
+    this.statsLink = page.getByTestId('dash-stats-link');
     this.cta = page.getByTestId('dash-cta');
     this.ctaGo = page.getByTestId('dash-cta-go');
     this.dateRow = page.getByTestId('dash-date');
@@ -45,6 +69,8 @@ export class DashboardPage {
     this.dayDate = page.getByTestId('dash-day-date');
     this.addDate = page.getByTestId('dash-add-date');
     this.addDateLink = page.getByTestId('dash-add-date-link');
+    this.planError = page.getByTestId('dash-plan-error');
+    this.planRetry = page.getByTestId('dash-plan-retry');
   }
 
   /** A plan day cell: `data-key` = date, `data-state` done/today/ahead (a missed day is `ahead`). */
@@ -55,6 +81,17 @@ export class DashboardPage {
   /** A row of the start checklist, `data-state` todo/done; `quiz` is always todo. */
   startStep(key: 'quiz' | 'topics' | 'date'): Locator {
     return byTestId(this.page, 'dash-start-step', key);
+  }
+
+  /** `[topic, percent, weak]` of every row of `topics`, in DOM order. */
+  topicTable(): Promise<[topicId: string, pct: number, weak: boolean][]> {
+    return this.topicRows.evaluateAll((rows) =>
+      rows.map((row) => [
+        row.getAttribute('data-key')!,
+        Number(row.getAttribute('data-value')),
+        row.getAttribute('data-state') === 'weak',
+      ]),
+    );
   }
 
   async goto(): Promise<void> {

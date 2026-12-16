@@ -1,0 +1,13 @@
+A failed plan load looks like no interview.
+diff --git a/apps/web/src/views/Dashboard.tsx b/apps/web/src/views/Dashboard.tsx
+--- a/apps/web/src/views/Dashboard.tsx
++++ b/apps/web/src/views/Dashboard.tsx
+@@ -227,7 +227,7 @@
+               ) : null
+             }
+             // `data === null`: the plan query answered «no active interview» (not still loading).
+-            addDate={signedIn && planQ.data === null ? <AddDate /> : undefined}
++            addDate={signedIn && !planQ.data ? <AddDate /> : undefined}
+           >
+             {/* Below the yellow block: above it, the card pushed «Почати» off the first screen
+                 and put an h2 before the page's h1 (prod smoke after #150). */}
