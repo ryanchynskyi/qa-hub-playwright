@@ -1,0 +1,14 @@
+A second target of a found bug counts as a false report.
+diff --git a/packages/shared/src/hunt-core.ts b/packages/shared/src/hunt-core.ts
+index 949da13a..51aba519 100644
+--- a/packages/shared/src/hunt-core.ts
++++ b/packages/shared/src/hunt-core.ts
+@@ -44,7 +44,7 @@ export function judgeHuntReport<K extends string, I extends HuntItem<K>>(
+     return { type: 'found', item: hit, severityOk, points, combo };
+   }
+   const done = candidates.find((c) => foundIds.includes(c.id));
+-  if (done) return { type: 'already', item: done };
++  
+   return { type: 'false', points: BUG_SCORE.falseReport };
+ }
+ 

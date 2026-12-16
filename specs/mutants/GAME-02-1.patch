@@ -1,0 +1,14 @@
+A junior level lasts 80 s.
+diff --git a/packages/shared/src/bug-hunt.ts b/packages/shared/src/bug-hunt.ts
+index 89acf5fc..72e58e71 100644
+--- a/packages/shared/src/bug-hunt.ts
++++ b/packages/shared/src/bug-hunt.ts
+@@ -26,7 +26,7 @@ export const BUG_KINDS: readonly BugKind[] = [
+ export const BUG_SEVERITIES: readonly BugSeverity[] = ['low', 'medium', 'high', 'critical'];
+ 
+ /** Seconds per level by tier (owner, chat 221). */
+-export const BUG_TIMER_SECONDS: Record<BugTier, number> = { junior: 90, middle: 75, senior: 60 };
++export const BUG_TIMER_SECONDS: Record<BugTier, number> = { junior: 80, middle: 75, senior: 60 };
+ 
+ /** Scoring (owner, chat 221): A base + B severity + C combo. */
+ export const BUG_SCORE = {

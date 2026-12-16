@@ -1,0 +1,14 @@
+Combo does not double the points.
+diff --git a/packages/shared/src/hunt-core.ts b/packages/shared/src/hunt-core.ts
+index 949da13a..f2aed958 100644
+--- a/packages/shared/src/hunt-core.ts
++++ b/packages/shared/src/hunt-core.ts
+@@ -39,7 +39,7 @@ export function judgeHuntReport<K extends string, I extends HuntItem<K>>(
+     const severityOk =
+       report.severity === hit.severity || !!hit.alsoSeverities?.includes(report.severity);
+     const points =
+-      BUG_SCORE.found * (combo ? BUG_SCORE.comboMultiplier : 1) +
++      BUG_SCORE.found * 1 +
+       (severityOk ? BUG_SCORE.severity : 0);
+     return { type: 'found', item: hit, severityOk, points, combo };
+   }

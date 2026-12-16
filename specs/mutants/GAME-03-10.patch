@@ -1,0 +1,14 @@
+«Exit» only closes the dialog.
+diff --git a/apps/web/src/views/CodePlay.tsx b/apps/web/src/views/CodePlay.tsx
+index cf36cec2..88b70190 100644
+--- a/apps/web/src/views/CodePlay.tsx
++++ b/apps/web/src/views/CodePlay.tsx
+@@ -542,7 +542,7 @@ export function CodePlay({
+               type="button"
+               className="bh-btn main"
+               data-testid="cr-close-exit"
+-              onClick={onExit}
++              onClick={() => setConfirm(false)}
+             >
+               {t.close.exit}
+             </button>

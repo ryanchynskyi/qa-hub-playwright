@@ -1,0 +1,14 @@
+The diff of a card has no lines of the fix.
+diff --git a/apps/web/src/views/CodeParts.tsx b/apps/web/src/views/CodeParts.tsx
+index 5ffe2c53..21b58bdf 100644
+--- a/apps/web/src/views/CodeParts.tsx
++++ b/apps/web/src/views/CodeParts.tsx
+@@ -29,7 +29,7 @@ function issueDiff(issue: CodeIssue, file: CodeFile | undefined) {
+   const src = (file?.code ?? '').split('\n');
+   const before = dedent(issue.lines.map((n) => src[n - 1] ?? ''));
+   // An empty fix means «delete these lines»: the diff shows only the removed ones.
+-  const after = issue.fix ? dedent(issue.fix.split('\n')) : [];
++  const after: string[] = [];
+   return { before, after };
+ }
+ 

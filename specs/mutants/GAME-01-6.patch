@@ -1,0 +1,14 @@
+The English «More» sheet has a games entry.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index edfc55c5..a6287b1e 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -1088,7 +1088,7 @@ function MoreSheet({ onClose, donate }: { onClose: () => void; donate: DonateTog
+         <p className="sh-grp">{t.menu.groupLearn}</p>
+         {item('/course', 'courses', t.menu.courses)}
+         {item('/stats', 'stats', t.menu.stats)}
+-        {lang === 'uk' &&
++        {true &&
+           item('/games', 'games', t.game.menuGames, gamesSeen ? undefined : t.game.menuNew)}
+         {item('/leaderboard', 'leaderboard', t.menu.leaderboard)}
+         {user && (

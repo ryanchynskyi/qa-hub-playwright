@@ -1,0 +1,13 @@
+The «нове» tag comes back after a reload.
+diff --git a/apps/web/src/lib/games-seen.ts b/apps/web/src/lib/games-seen.ts
+index e95cb7dd..f8441098 100644
+--- a/apps/web/src/lib/games-seen.ts
++++ b/apps/web/src/lib/games-seen.ts
+@@ -16,7 +16,6 @@ export const useGamesSeen = seen.use;
+ 
+ export function markGamesSeen(): void {
+   try {
+-    localStorage.setItem(GAMES_SEEN_KEY, '1');
+   } catch {
+     // No storage: the badge goes away for this page load only.
+   }

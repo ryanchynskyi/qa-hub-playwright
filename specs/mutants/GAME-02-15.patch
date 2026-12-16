@@ -1,0 +1,14 @@
+The combo is missing from the score breakdown.
+diff --git a/apps/web/src/views/BugHunt.tsx b/apps/web/src/views/BugHunt.tsx
+index 38b406e6..6f568092 100644
+--- a/apps/web/src/views/BugHunt.tsx
++++ b/apps/web/src/views/BugHunt.tsx
+@@ -336,7 +336,7 @@ function ResultBody({
+         : b.result.kickerTimeout;
+   const lines: { key: string; text: string; value: number }[] = [
+     { key: 'found', text: b.result.lines.found(found.length), value: base },
+-    { key: 'combo', text: b.result.lines.combo, value: comboBonus },
++    { key: 'combo', text: b.result.lines.combo, value: 0 },
+     { key: 'severity', text: b.result.lines.severity, value: sevBonus },
+     {
+       key: 'time',

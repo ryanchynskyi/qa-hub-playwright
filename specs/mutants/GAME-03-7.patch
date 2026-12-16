@@ -1,0 +1,14 @@
+The timer is low already at 20 s.
+diff --git a/apps/web/src/views/CodePlay.tsx b/apps/web/src/views/CodePlay.tsx
+index cf36cec2..67d893c4 100644
+--- a/apps/web/src/views/CodePlay.tsx
++++ b/apps/web/src/views/CodePlay.tsx
+@@ -232,7 +232,7 @@ export function CodePlay({
+       aria-label={t.bar.timer(left)}
+       data-testid="cr-timer"
+       data-value={left}
+-      data-state={left < 20 ? 'low' : 'ok'}
++      data-state={left <= 20 ? 'low' : 'ok'}
+     >
+       {mmss(left)}
+     </span>

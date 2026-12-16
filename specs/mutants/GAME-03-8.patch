@@ -1,0 +1,14 @@
+No bonus for the seconds left.
+diff --git a/packages/shared/src/code-review-engine.ts b/packages/shared/src/code-review-engine.ts
+index 4ea22e73..ea63dd9b 100644
+--- a/packages/shared/src/code-review-engine.ts
++++ b/packages/shared/src/code-review-engine.ts
+@@ -126,7 +126,7 @@ export function finishCodeRun(
+   const foundIds = state.found.map((f) => f.issueId);
+   const missed = level.issues.filter((i) => !foundIds.includes(i.id));
+   const all = missed.length === 0;
+-  const timeBonus = huntTimeBonus(all, secondsLeft);
++  const timeBonus = huntTimeBonus(false, secondsLeft);
+   return {
+     score: Math.max(0, state.score + timeBonus),
+     timeBonus,

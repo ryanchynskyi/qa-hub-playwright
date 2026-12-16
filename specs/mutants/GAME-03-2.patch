@@ -1,0 +1,14 @@
+No combo in the code review.
+diff --git a/packages/shared/src/code-review-engine.ts b/packages/shared/src/code-review-engine.ts
+index 4ea22e73..a837453b 100644
+--- a/packages/shared/src/code-review-engine.ts
++++ b/packages/shared/src/code-review-engine.ts
+@@ -69,7 +69,7 @@ export function reportCode(
+       state: {
+         ...state,
+         found: [...state.found, { issueId: v.item.id, severityOk: v.severityOk, points: v.points }],
+-        combo: true,
++        combo: false,
+         score: state.score + v.points,
+       },
+       outcome: {
