@@ -17,8 +17,9 @@ workflow; `docs/WORKFLOW.md` is that explanation.
 ## Agents
 
 - `.claude/agents/playwright-test-{planner,generator,healer}.md` and `.mcp.json` come from
-  `npx playwright init-agents --loop=claude`; re-running it overwrites them, so project rules live
-  here, in `test-reviewer` and in `.claude/agent-memory/`, not in those files. They start from
+  `npx playwright init-agents --loop=claude`; re-running it overwrites them (put `--headless` back
+  into `.mcp.json`: the agents' browsers must not open windows), so project rules live here, in
+  `test-reviewer` and in `.claude/agent-memory/`, not in those files. They start from
   `tests/seed.spec.ts`; plans go to `specs/`.
 - Their `*_setup_page` tools need `project: "desktop"`: without it they take the first project
   (`api`), which does not include the seed, and fail with "seed test not found".
