@@ -133,8 +133,9 @@ test.describe('Recall: rating', () => {
       await expect(recall.bar.nth(i)).toHaveAttribute('data-state', state);
     }
     await expect(recall.progress).toHaveAttribute('data-value', '4');
-    // The card rated 1 was put back: one more place in the session
-    await expect(recall.progress).toHaveAttribute('data-total', String(size + 1));
+    // The card rated 1 was put back: one more place in the bar, not one more card
+    await expect(recall.bar).toHaveCount(size + 1);
+    await expect(recall.progress).toHaveAttribute('data-total', String(size));
   });
 
   test(
@@ -149,7 +150,7 @@ test.describe('Recall: rating', () => {
       await recall.showAnswer();
       await recall.rateCard(1);
       await expect(recall.progress).toHaveAttribute('data-value', '2');
-      await expect(recall.progress).toHaveAttribute('data-total', String(size + 1));
+      await expect(recall.progress).toHaveAttribute('data-total', String(size));
       await expect(recall.bar.nth(0)).toHaveAttribute('data-state', 'fail');
       await expect(recall.bar).toHaveCount(size + 1);
 
@@ -158,14 +159,15 @@ test.describe('Recall: rating', () => {
         await recall.showAnswer();
         await recall.rateCard(5);
       }
-      await expect(recall.progress).toHaveAttribute('data-value', '5');
       await expect(recall.card).toHaveAttribute('data-key', a);
+      // Four different cards so far: the returned one is not a new one
+      await expect(recall.progress).toHaveAttribute('data-value', '4');
       await expect(recall.card).toHaveAttribute('data-state', 'front');
 
       // 3. Rate it 1 again: it does not come back a second time
       await recall.showAnswer();
-      await recall.rateCard(1, false, false);
-      await expect(recall.progress).toHaveAttribute('data-total', String(size + 1));
+      await recall.rateCard(1);
+      await expect(recall.progress).toHaveAttribute('data-total', String(size));
       await expect(recall.bar).toHaveCount(size + 1);
     },
   );

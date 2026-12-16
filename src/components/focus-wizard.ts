@@ -4,8 +4,9 @@ import type { QuizPage } from '../pages/quiz-page';
 
 /**
  * First visit (`focus-gate`, replaces the shell): the guest home, then, after the 5-question first
- * run, the focus wizard, and what the wizard leaves on the dashboard. Two steps: topics
- * (`focus-next`, disabled until one is ticked), then level (`focus-save`, `focus-skip`).
+ * run, the focus wizard, and what the wizard leaves on the dashboard. Two steps: topics (folded
+ * behind `focus-own-toggle`; `focus-next` is disabled until one is ticked), then level
+ * (`focus-save`). `focus-skip` is on both steps of the first setup.
  * Steps change ~300 ms after a click: assert, never read.
  */
 export class FocusWizard {
@@ -19,8 +20,9 @@ export class FocusWizard {
   readonly save: Locator;
   readonly skip: Locator;
   readonly total: Locator;
-  readonly summary: Locator;
   readonly skipped: Locator;
+  /** «Обрати теми самостійно»: unfolds the topic list and the search, then is gone. */
+  readonly ownToggle: Locator;
   readonly topics: Locator;
   readonly search: Locator;
   readonly topicsMore: Locator;
@@ -39,8 +41,8 @@ export class FocusWizard {
     this.save = page.getByTestId('focus-save');
     this.skip = page.getByTestId('focus-skip');
     this.total = page.getByTestId('focus-total');
-    this.summary = page.getByTestId('focus-summary');
     this.skipped = page.getByTestId('focus-skipped');
+    this.ownToggle = page.getByTestId('focus-own-toggle');
     this.topics = page.getByTestId('focus-topic');
     this.search = page.getByTestId('focus-search');
     this.topicsMore = page.getByTestId('focus-topics-more');
@@ -51,8 +53,15 @@ export class FocusWizard {
   level = (key: 'junior' | 'middle' | 'senior') => byTestId(this.page, 'focus-level', key);
   topic = (id: string) => byTestId(this.page, 'focus-topic', id);
 
+  /** Step 1: unfolds the topic list. */
+  async openTopics(): Promise<void> {
+    await this.ownToggle.click();
+    await expect(this.topics.first()).toBeVisible();
+  }
+
   /** Step 1 to step 2: ticks the first listed topic (or the given one) and clicks next. */
   async toLevelStep(topicId?: string): Promise<void> {
+    await this.openTopics();
     await (topicId ? this.topic(topicId) : this.topics.first()).click();
     await this.next.click();
     await expect(this.step).toHaveAttribute('data-value', '2');

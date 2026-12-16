@@ -1,0 +1,14 @@
+An article of an unknown chapter redirects to the dashboard instead of the not-found page.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 07fbcf38..a3ed69e7 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -797,7 +797,7 @@ export function CourseRunStep({ kind }: { kind: 'practice' | 'test' }) {
+   if (error) return <LoadError error={error} retry={retry} />;
+   if (!course) return <Loading />;
+   const chapter = course.chapters.find((c) => c.id === chapterId);
+-  if (!chapter) return <NotFound />;
++  if (!chapter) return <Navigate to="/dash" replace />;
+ 
+   if (chapterLocked(chapter, guest))
+     return <LockedStep chapter={chapter} total={course.chapters.length} />;

@@ -1,15 +1,14 @@
 Ping answers status up instead of ok.
-
 diff --git a/apps/api/src/routes/health.ts b/apps/api/src/routes/health.ts
-index 0ca4f05..a67d383 100644
+index 4d4f7ccc..4fb1a63c 100644
 --- a/apps/api/src/routes/health.ts
 +++ b/apps/api/src/routes/health.ts
-@@ -2,7 +2,7 @@ import type { FastifyPluginAsync } from 'fastify';
+@@ -9,7 +9,7 @@ type Counts = { questions: number; recallCards: number; articles: number };
  
  export const healthRoutes: FastifyPluginAsync = async (app) => {
    /** Keep-alive and Render health check: never touches Postgres, so Neon can sleep. */
 -  app.get('/ping', async () => ({ status: 'ok' }));
 +  app.get('/ping', async () => ({ status: 'up' }));
  
-   /** Liveness + database check. Returns 503 when Postgres is unreachable. */
-   app.get('/health', async (_req, reply) => {
+   let counts: { at: number; value: Counts } | null = null;
+ 

@@ -1,0 +1,14 @@
+Replaying a rotated refresh token long after the grace is still accepted.
+diff --git a/apps/api/src/routes/auth.ts b/apps/api/src/routes/auth.ts
+index da1387cd..6bcf4adc 100644
+--- a/apps/api/src/routes/auth.ts
++++ b/apps/api/src/routes/auth.ts
+@@ -32,7 +32,7 @@ import { progressZone } from '../progress/zone';
+  * A token rotated this recently is treated as a benign race (a reload during a refresh, two tabs
+  * refreshing), not theft: it gets a successor of its own while the session is live.
+  */
+-const REUSE_GRACE_MS = 30_000;
++const REUSE_GRACE_MS = 30_000_000;
+ /** Users may move their time zone once a day, so they can't farm extra daily-task sets. */
+ const TZ_CHANGE_COOLDOWN_MS = DAY_MS;
+ 

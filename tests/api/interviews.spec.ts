@@ -7,7 +7,7 @@ import { localDate } from '../../src/helpers/data';
 
 test.describe('POST /me/interviews', () => {
   test(
-    'the date must be tomorrow … today + 7, chapters non-empty, minutes 15/30/60',
+    'the date must be tomorrow … today + 14, chapters non-empty, minutes 15/30/60',
     { tag: ['@REQ-PLAN-01'] },
     async ({ api, catalog, user }) => {
       const valid: InterviewInput = {
@@ -18,7 +18,7 @@ test.describe('POST /me/interviews', () => {
       };
       const refused = [
         [{ ...valid, date: localDate(0) }, 'interview_date'],
-        [{ ...valid, date: localDate(8) }, 'interview_date'],
+        [{ ...valid, date: localDate(15) }, 'interview_date'],
         [{ ...valid, chapterIds: [] }, 'bad_request'],
         [{ ...valid, minutesPerDay: 20 }, 'bad_request'],
       ] as const;
@@ -33,8 +33,8 @@ test.describe('POST /me/interviews', () => {
       ).toBeNull();
 
       expect((await api.createInterview(user.token, valid)).date).toBe(localDate(1));
-      const week = { ...valid, date: localDate(7), replace: true };
-      expect((await api.createInterview(user.token, week)).date).toBe(localDate(7));
+      const latest = { ...valid, date: localDate(14), replace: true };
+      expect((await api.createInterview(user.token, latest)).date).toBe(localDate(14));
     },
   );
 

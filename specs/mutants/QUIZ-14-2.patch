@@ -1,15 +1,14 @@
 The weak chapter link loses its chapter.
-
 diff --git a/apps/web/src/views/QuizResults.tsx b/apps/web/src/views/QuizResults.tsx
-index 2150c31..47cba14 100644
+index fc6b8ce8..651d0f4a 100644
 --- a/apps/web/src/views/QuizResults.tsx
 +++ b/apps/web/src/views/QuizResults.tsx
-@@ -314,7 +314,7 @@ export function Results({
+@@ -335,7 +335,7 @@ export function Results({
            {weak && recallCards > 0 && (
              <Link
-               className="qz-lnk qz-recall"
+               className="qz-lnk qz-recall tap-grow"
 -              to={`/recall/ch/${weak.chapterId}`}
-+              to="C:/Program Files/Git/recall"
++              to="/recall"
                title={idx.chapter.get(weak.chapterId)?.title}
                data-testid="quiz-result-recall"
                data-key={weak.chapterId}

@@ -1,5 +1,13 @@
 import type { ApiClient } from '../api/client';
-import type { Catalog } from '../api/schemas';
+import type { Catalog, Progress } from '../api/schemas';
+
+/**
+ * Total XP without the rewards of daily tasks: any answer, read or rating can complete one, and the
+ * day's tasks are random per user.
+ */
+export const xpWithoutTasks = ({ stats, xpLog }: Progress): number =>
+  stats.totalXp -
+  xpLog.filter((g) => g.reason === 'daily_task').reduce((sum, g) => sum + g.amount, 0);
 
 /**
  * Gives an account a place on the board (it lists users with XP only). Only the first correct

@@ -1,15 +1,14 @@
 A skipped guest question counts as answered.
-
 diff --git a/apps/api/src/routes/quiz.ts b/apps/api/src/routes/quiz.ts
-index e12cc2a..111f0b0 100644
+index e226ca49..3fafffc1 100644
 --- a/apps/api/src/routes/quiz.ts
 +++ b/apps/api/src/routes/quiz.ts
-@@ -57,7 +57,7 @@ export const quizRoutes: FastifyPluginAsync = async (app) => {
-       };
-       // shortcut: a guest's `first` is client-trusted (one person can inflate a question's
-       // counts within the rate limit); upgrade to a per-guest id if the stat starts to matter.
+@@ -108,7 +108,7 @@ export const quizRoutes: FastifyPluginAsync = async (app) => {
+       }
+       // A guest's `first` is client-trusted, a user's comes back after a section reset: either
+       // counts at most once per IP (guest) or account (user) and question per Kyiv day.
 -      let first = !userId && outcome !== 'skipped' && body.first === true;
 +      let first = !userId && body.first === true;
+       let who = `g:${app.clientIp(req)}`;
        if (userId) {
          const answered = await app.progress.answer(userId, body.questionId, outcome, body.course);
-         res.progress = answered.update;

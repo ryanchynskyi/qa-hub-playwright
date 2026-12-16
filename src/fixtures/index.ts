@@ -7,7 +7,7 @@ import {
   type Page,
 } from '@playwright/test';
 import { ApiClient, expectStatus, type Credentials } from '../api/client';
-import type { Catalog, Lang } from '../api/schemas';
+import { QUESTION_STAT_MIN, type Catalog, type Lang } from '../api/schemas';
 import { BugDialog } from '../components/bug-dialog';
 import { Checklist } from '../components/checklist';
 import { AskCard } from '../components/ask-card';
@@ -18,7 +18,6 @@ import { FocusWizard } from '../components/focus-wizard';
 import { ImportBanner } from '../components/import-banner';
 import { ReplyOffer } from '../components/reply-offer';
 import { Shell } from '../components/shell';
-import { Tour } from '../components/tour';
 import { env } from '../config/env';
 import { ADMIN_EMAIL, DEFAULT_PASSWORD, uniqueEmail } from '../helpers/data';
 import { googleLogin } from '../helpers/google';
@@ -34,6 +33,7 @@ import { InterviewPage } from '../pages/interview-page';
 import { InterviewsPage } from '../pages/interviews-page';
 import { KbPage } from '../pages/kb-page';
 import { LeaderboardPage } from '../pages/leaderboard-page';
+import { NotFoundPage } from '../pages/not-found-page';
 import { PlanPage } from '../pages/plan-page';
 import { ProfilePage } from '../pages/profile-page';
 import { QuizPage } from '../pages/quiz-page';
@@ -49,10 +49,9 @@ export interface FrameworkOptions {
 }
 
 /**
- * `new`: first visit (guest home, then the focus wizard and the dashboard tour); `skipped`: the
- * wizard skipped, the tour still ahead; `returning`: neither.
+ * `new`: first visit (guest home, then the focus wizard); `returning`: the wizard is skipped.
  */
-export type Visitor = 'returning' | 'new' | 'skipped';
+export type Visitor = 'returning' | 'new';
 
 export interface TestUser extends Credentials {
   displayName: string;
@@ -63,7 +62,7 @@ export interface TestUser extends Credentials {
 interface TestFixtures {
   /** UI language pinned before the app loads. `test.use({ lang: 'en' })` for English. */
   lang: Lang;
-  /** `test.use({ visitor: 'new' })` keeps the first visit; `'skipped'` keeps only the tour. */
+  /** `test.use({ visitor: 'new' })` keeps the first visit. */
   visitor: Visitor;
   /** Layout of the current project; page objects use it to hide desktop/phone differences. */
   device: Device;
@@ -101,7 +100,9 @@ interface TestFixtures {
   shell: Shell;
   importBanner: ImportBanner;
   focus: FocusWizard;
-  tour: Tour;
+  notFound: NotFoundPage;
+  /** Tokens of QUESTION_STAT_MIN accounts: the public answer share counts an account once. */
+  voters: string[];
   dashboard: DashboardPage;
   quiz: QuizPage;
   recall: RecallPage;
@@ -145,7 +146,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
 
   // Every page of every test starts with the same browser state, set before the app's own code
   // runs: no analytics, the chosen language and, for a returning visitor, no first-visit focus
-  // wizard (it replaces the whole shell), no dashboard tour covering the UI and no sheets after
+  // wizard (it replaces the whole shell), no short dashboard and no sheets after
   // a finished quiz.
   // Keys: $APP_DIR/docs/test-ids.md.
   context: async ({ context, lang, visitor }, use) => {
@@ -216,6 +217,20 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
     const { accessToken, user } = await api.register({ ...credentials, displayName: 'PW Other' });
     await use({ ...credentials, displayName: user.displayName, token: accessToken });
     await deleteAccountIfExists(api, credentials);
+  },
+
+  voters: async ({ api }, use) => {
+    assertNotProd('voters');
+    const accounts = Array.from({ length: QUESTION_STAT_MIN }, () => ({
+      email: uniqueEmail('pw-voter'),
+      password: DEFAULT_PASSWORD,
+    }));
+    const tokens: string[] = [];
+    for (const account of accounts) {
+      tokens.push((await api.register({ ...account, displayName: 'PW Voter' })).accessToken);
+    }
+    await use(tokens);
+    for (const [i, { email }] of accounts.entries()) await api.deleteAccount(tokens[i]!, email);
   },
 
   otherPage: async ({ browser, lang, visitor, otherUser }, use) => {
@@ -305,7 +320,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   },
   signIn: async ({ page }, use) => use((user) => apiLogin(page.request, user)),
   focus: async ({ page }, use) => use(new FocusWizard(page)),
-  tour: async ({ page }, use) => use(new Tour(page)),
+  notFound: async ({ page }, use) => use(new NotFoundPage(page)),
 });
 
 export { expect };
@@ -322,7 +337,6 @@ async function prepareContext(
       localStorage.setItem('qa-hub-lang', language);
       if (visitor === 'new') return;
       localStorage.setItem('qa-hub-focus', 'skipped');
-      if (visitor === 'skipped') return;
       localStorage.setItem('qa-hub-tour-v1', JSON.stringify({ stage: 'done', weakHint: true }));
       // The content note after a finished quiz covers the result buttons.
       localStorage.setItem('qa-hub-content-note', 'dismissed');

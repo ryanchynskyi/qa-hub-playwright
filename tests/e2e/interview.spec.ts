@@ -62,7 +62,7 @@ test.describe('PLAN-01 add an interview', () => {
   );
 
   test(
-    'the boundary dates tomorrow and today+7 are accepted, today and today+8 refused in the form',
+    'the boundary dates tomorrow and today+14 are accepted, today and today+15 refused in the form',
     { tag: ['@REQ-PLAN-01'] },
     async ({ authedPage, catalog, interview }) => {
       // 1. Open the form, pick one topic, fill today
@@ -72,20 +72,20 @@ test.describe('PLAN-01 add an interview', () => {
       await expect(interview.dateError).toBeVisible();
       await expect(interview.save).toBeDisabled();
 
-      // 2. Fill today+8
-      await interview.date.fill(localDate(8));
+      // 2. Fill today+15
+      await interview.date.fill(localDate(15));
       await expect(interview.dateError).toBeVisible();
       await expect(interview.save).toBeDisabled();
 
-      // 3. Fill tomorrow, then today+7
+      // 3. Fill tomorrow, then today+14
       await interview.date.fill(localDate(1));
       await expect(interview.dateError).toHaveCount(0);
       await expect(interview.save).toBeEnabled();
       await expect(interview.days).toHaveAttribute('data-value', '1');
-      await interview.date.fill(localDate(7));
+      await interview.date.fill(localDate(14));
       await expect(interview.dateError).toHaveCount(0);
       await expect(interview.save).toBeEnabled();
-      await expect(interview.days).toHaveAttribute('data-value', '7');
+      await expect(interview.days).toHaveAttribute('data-value', '14');
       await expect(authedPage).toHaveURL(/\/profile\/interview$/);
     },
   );

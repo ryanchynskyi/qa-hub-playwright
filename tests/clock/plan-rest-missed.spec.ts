@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import type { ApiClient } from '../../src/api/client';
 import type { Catalog, Plan } from '../../src/api/schemas';
-import { day, ddmm, noon, topicChapters, wholeNumber } from '../../src/helpers/clock';
+import { day, noon, topicChapters } from '../../src/helpers/clock';
 import { DashboardPage } from '../../src/pages/dashboard-page';
 import { expect, test, type TestUser } from '../../src/fixtures';
 
@@ -77,23 +77,15 @@ test.describe('PLAN-07 rest day and missed day (UI + server clock)', () => {
       await openDash(page, signIn, user, noon(1));
 
       await expect(dashboard.root).toHaveAttribute('data-state', 'plan');
-      await expect(dashboard.planRest).toBeVisible();
 
-      // 2. Read the day blocks.
-      const today = dashboard.day(day(1));
-      await expect(today).toHaveAttribute('data-state', 'done');
-      await expect(today).toHaveAttribute('aria-current', 'date');
+      // 2. Read the day blocks: today is done, so the main action is not the plan.
+      await expect(dashboard.day(day(1))).toHaveAttribute('data-state', 'done');
       await expect(dashboard.day(day(0))).toHaveAttribute('data-state', 'done');
-      await expect(dashboard.day(day(2))).toHaveAttribute('data-state', 'todo');
+      await expect(dashboard.day(day(2))).toHaveAttribute('data-state', 'ahead');
       // The last block is «Фініш» on D0+3.
       await expect(dashboard.dayBlocks.last()).toHaveAttribute('data-key', day(3));
 
-      await expect(dashboard.planNext).toHaveAttribute('data-state', 'rest');
-      await expect(dashboard.planNext).toContainText(ddmm(day(2)));
-      await expect(dashboard.planTaskResult).toContainText(
-        `${questionIds.length} / ${questionIds.length}`,
-      );
-      await expect(dashboard.planAheadRow).toHaveAttribute('data-key', day(2));
+      await expect(dashboard.cta).toHaveAttribute('data-state', 'weak');
       // The rest day is not a missed day: the plan carries no `missed` either.
       await expect(dashboard.planMissed).toHaveCount(0);
       expect((await api.plan(token)).missed).toBeNull();
@@ -150,7 +142,7 @@ test.describe('PLAN-07 rest day and missed day (UI + server clock)', () => {
   test(
     'a missed day shows the «Учора без плану» notice and re-packs the plan',
     { tag: ['@REQ-PLAN-07'] },
-    async ({ api, catalog, dashboard, page, serverClock, signIn, user }) => {
+    async ({ api, catalog, dashboard, page, plan: planPage, serverClock, signIn, user }) => {
       // 1. Clock D0, interview D0+3 (30 min) over two topics, so D0 and D0+1 get one each; clock
       // D0+1; open /dash on the same instant.
       const { token, onD0 } = await missedDay(api, catalog, serverClock, user, { topics: 2 });
@@ -162,15 +154,16 @@ test.describe('PLAN-07 rest day and missed day (UI + server clock)', () => {
       await expect(dashboard.planMissedKeep).toBeVisible();
       await expect(dashboard.planMissedClose).toBeVisible();
 
-      // 2. Read the day blocks and the API plan.
+      // 2. Read the day blocks (a missed day looks like one not done yet), /plan and the API plan.
       const plan = await api.plan(token);
-      await expect(dashboard.day(day(0))).toHaveAttribute('data-state', 'missed');
-      const today = dashboard.day(day(1));
-      await expect(today).toHaveAttribute('data-state', 'todo');
-      await expect(today).toHaveAttribute('aria-current', 'date');
-      await expect(today).toContainText(wholeNumber(plan.todayQuestions));
+      await expect(dashboard.day(day(0))).toHaveAttribute('data-state', 'ahead');
+      await expect(dashboard.day(day(1))).toHaveAttribute('data-state', 'today');
       // The last block is «Фініш» on D0+2.
       await expect(dashboard.dayBlocks.last()).toHaveAttribute('data-key', day(2));
+      await planPage.goto();
+      await expect(planPage.day(day(0))).toHaveAttribute('data-state', 'missed');
+      await expect(planPage.day(day(1))).toHaveAttribute('data-state', 'todo');
+      await expect(planPage.day(day(1))).toHaveAttribute('data-value', String(plan.todayQuestions));
 
       expect(plan.today).toBe(day(1));
       expect(plan.missed?.date).toBe(day(0));
@@ -195,7 +188,7 @@ test.describe('PLAN-07 rest day and missed day (UI + server clock)', () => {
   test(
     '«Сьогодні 1 год» makes today’s round 60 questions',
     { tag: ['@REQ-PLAN-07'] },
-    async ({ api, catalog, dashboard, page, serverClock, signIn, user }) => {
+    async ({ api, catalog, dashboard, page, plan: planPage, serverClock, signIn, user }) => {
       // 1. A missed day with the interview on D0+5, so D0+2 and D0+3 stay regular days.
       const { token } = await missedDay(api, catalog, serverClock, user, { interviewIn: 5 });
       const before = await api.plan(token);
@@ -204,7 +197,8 @@ test.describe('PLAN-07 rest day and missed day (UI + server clock)', () => {
       await dashboard.planMissedHour.click();
 
       await expect(dashboard.planMissed).toHaveCount(0);
-      await expect(dashboard.day(day(1))).toContainText(wholeNumber(60));
+      await planPage.goto();
+      await expect(planPage.day(day(1))).toHaveAttribute('data-value', '60');
 
       // 2. Read the plan through the API and start today's round.
       const plan = await api.plan(token);

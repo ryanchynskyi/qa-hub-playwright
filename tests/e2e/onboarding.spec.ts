@@ -1,5 +1,4 @@
 import { expect, test } from '../../src/fixtures';
-import { numberValue } from '../../src/helpers/locators';
 import { readStorage } from '../../src/helpers/storage';
 
 // spec: specs/phase2-onboarding.md
@@ -35,13 +34,16 @@ test.describe('focus wizard', () => {
     'topics step: next is disabled until a topic is ticked',
     { tag: ['@REQ-GEN-11'] },
     async ({ focus }) => {
-      // 1. Step 1: nothing is ticked, next is disabled, skip exists on step 2 only
+      // 1. Step 1: the topics are folded, skip is offered; unfolded, nothing is ticked and next is
+      // disabled
       await expect(focus.step).toHaveAttribute('data-value', '1');
-      await expect(focus.topics.first()).toBeVisible();
+      await expect(focus.topics).toHaveCount(0);
+      await expect(focus.skip).toBeVisible();
+      await focus.openTopics();
+      await expect(focus.ownToggle).toHaveCount(0);
       await expect(focus.ticked).toHaveCount(0);
       await expect(focus.total).toHaveAttribute('data-value', '0');
       await expect(focus.next).toBeDisabled();
-      await expect(focus.skip).toHaveCount(0);
 
       // 2. Tick one topic, then another
       await focus.topics.first().click();
@@ -84,10 +86,11 @@ test.describe('focus wizard', () => {
   );
 
   test(
-    'saving closes the gate and shows the dashboard with the focus summary',
+    'saving closes the gate and keeps the focus',
     { tag: ['@REQ-GEN-11'] },
-    async ({ page, dashboard, shell, focus, tour }) => {
+    async ({ page, dashboard, shell, focus, profile }) => {
       // 1. Tick two topics, next, junior, save
+      await focus.openTopics();
       const picked = [
         await focus.topics.first().getAttribute('data-key'),
         await focus.topics.nth(1).getAttribute('data-key'),
@@ -102,12 +105,9 @@ test.describe('focus wizard', () => {
       await expect(focus.gate).toBeHidden();
       await expect(shell.sidebar).toBeVisible();
       await expect(dashboard.root).toBeVisible();
-      // The first run was activity, so the dashboard tour starts right away.
-      await expect(tour.overlay).toHaveAttribute('data-key', 'today');
-
-      // 2. The focus summary in dash-ready counts the ticked topics
-      await expect(focus.summary).toHaveAttribute('data-value', '2');
       await expect(focus.skipped).toHaveCount(0);
+
+      // 2. The browser keeps the level and the ticked topics
       // The saved focus is JSON {track, level, topics, scope} (test-ids.md, qa-hub-focus).
       const saved = JSON.parse((await readStorage(page, 'qa-hub-focus')) ?? '{}') as {
         level?: string;
@@ -116,10 +116,12 @@ test.describe('focus wizard', () => {
       expect(saved.level).toBe('junior');
       expect([...(saved.topics ?? [])].sort()).toEqual([...picked].sort());
 
-      // 3. Reload: the focus is kept, the wizard does not come back
+      // 3. Reload: the wizard does not come back, the profile counts the chosen topics
       await page.reload();
-      await expect(focus.summary).toHaveAttribute('data-value', '2');
+      await expect(dashboard.root).toBeVisible();
       await expect(focus.gate).toBeHidden();
+      await profile.goto();
+      await expect(profile.focusTopics).toHaveAttribute('data-value', '2');
     },
   );
 });
@@ -128,15 +130,14 @@ test.describe('focus skip', () => {
   test.beforeEach(async ({ dashboard, quiz, focus }) => {
     await dashboard.goto();
     await focus.openAfterFirstRun(quiz);
-    // Skip exists on step 2 only.
-    await focus.toLevelStep();
   });
 
   test(
     'skip closes the gate, shows the dashboard with the shell and the skipped line',
     { tag: ['@REQ-GEN-12'] },
-    async ({ page, dashboard, shell, focus, tour }) => {
-      // 1. The wizard is open on step 2
+    async ({ page, dashboard, shell, focus }) => {
+      // 1. Tick a topic and go to step 2
+      await focus.toLevelStep();
       await expect(focus.gate).toBeVisible();
       await expect(focus.skip).toBeVisible();
 
@@ -146,9 +147,7 @@ test.describe('focus skip', () => {
       await expect(shell.sidebar).toBeVisible();
       await expect(dashboard.root).toBeVisible();
       await expect(focus.skipped).toContainText('Показуємо всі теми.');
-      await expect(tour.overlay).toHaveAttribute('data-key', 'today');
       await expect(focus.setupOpen).toBeVisible();
-      await expect(focus.summary).toHaveCount(0);
 
       // 3. Read localStorage qa-hub-focus: the ticked topic is not saved
       await expect.poll(() => readStorage(page, 'qa-hub-focus')).toBe('skipped');
@@ -159,7 +158,7 @@ test.describe('focus skip', () => {
     'the skip survives a reload and /',
     { tag: ['@REQ-GEN-12'] },
     async ({ page, shell, focus }) => {
-      // 1. Click focus-skip, reload /dash
+      // 1. Click focus-skip on step 1, reload /dash
       await focus.skip.click();
       await expect(focus.gate).toBeHidden();
       await page.reload();
@@ -172,147 +171,6 @@ test.describe('focus skip', () => {
       await expect(shell.sidebar).toBeVisible();
       await expect(focus.skipped).toBeVisible();
       await expect(focus.gate).toBeHidden();
-    },
-  );
-});
-
-test.describe('short dashboard and tour', () => {
-  // DASH-030: a visitor who skipped the wizard and has no activity yet. The first visit now opens
-  // the guest home, and the wizard only follows a first run, which is activity itself.
-  test.use({ visitor: 'skipped' });
-
-  test(
-    "a new visitor's short dashboard hides the full blocks until first activity",
-    { tag: ['@REQ-GEN-14'] },
-    async ({ page, dashboard, shell, tour }) => {
-      // 1. Open /dash with the focus skipped
-      await dashboard.goto();
-      await expect(shell.sidebar).toBeVisible();
-
-      // 2. Check the kept blocks first: only the short dashboard has a locked topic list
-      await expect(dashboard.title).toBeVisible();
-      await expect(dashboard.quickstart).toBeVisible();
-      // A skipped focus keeps the track switch, set to all tracks.
-      await expect(dashboard.quickstartTrack('all')).toHaveAttribute('aria-pressed', 'true');
-      await expect(dashboard.topics).toHaveAttribute('data-state', 'locked');
-      await expect(dashboard.topicsLock).toBeVisible();
-
-      // 3. Check the hidden blocks
-      for (const block of dashboard.fullOnly) await expect(block).toHaveCount(0);
-
-      // 4. Another /dash with no quiz, Recall or KB page in between does not arm the tour
-      await page.reload();
-      await expect(dashboard.topics).toHaveAttribute('data-state', 'locked');
-      await expect(tour.pop).toHaveCount(0);
-    },
-  );
-
-  for (const target of ['quiz', 'recall', 'kb'] as const) {
-    test(
-      `opening ${target} arms the tour on the next dashboard`,
-      { tag: ['@REQ-GEN-14'] },
-      async ({ dashboard, shell, tour }) => {
-        // 1. Open /dash with the focus skipped, then open the page
-        await dashboard.goto();
-        await shell.open(target);
-        await shell.expectActive(target);
-
-        // 2. Open the dashboard
-        await shell.open('dash');
-        await expect(tour.pop).toBeVisible();
-        await expect(tour.overlay).toHaveAttribute('data-key', 'today');
-        await expect(tour.pop).toHaveAttribute('role', 'dialog');
-
-        // 3. Check the blocks the tour unhides
-        await expect(dashboard.today).toHaveCount(1);
-        await expect(dashboard.ready).toHaveCount(1);
-        await expect(dashboard.topicsLock).toHaveCount(0);
-      },
-    );
-  }
-
-  test(
-    'the tour runs through its steps to Готово',
-    { tag: ['@REQ-GEN-14', '@responsive'] },
-    async ({ dashboard, shell, tour }) => {
-      // 1. Open /dash with the focus skipped, open /quiz, open the dashboard
-      await dashboard.goto();
-      await shell.open('quiz');
-      await shell.expectActive('quiz');
-      await shell.open('dash');
-      await expect(tour.overlay).toHaveAttribute('data-key', 'today');
-      await expect(tour.counter).toHaveAttribute('data-value', '1');
-      await expect(tour.counter).toHaveAttribute('data-total', /^\d+$/);
-      const total = await numberValue(tour.counter, 'data-total');
-      await expect(tour.next).toHaveText('Далі');
-      await expect(tour.skip).toBeVisible();
-
-      // 2. Click tour-next once
-      await tour.ready();
-      await tour.next.click();
-      await expect(tour.overlay).toHaveAttribute('data-key', 'dash-ready');
-      await expect(tour.counter).toHaveAttribute('data-value', '2');
-
-      // 3. Walk to the last step
-      await tour.walkToEnd();
-      await expect(tour.overlay).toHaveAttribute('data-key', 'why-open');
-      await expect(tour.counter).toHaveAttribute('data-value', String(total));
-
-      // 4. Click Готово
-      await tour.next.click();
-      await expect(tour.overlay).toHaveCount(0);
-      await expect(dashboard.today).toBeVisible();
-      await expect(dashboard.ready).toBeVisible();
-    },
-  );
-
-  test(
-    'tour-skip ends the tour and a reload does not start it again',
-    { tag: ['@REQ-GEN-14'] },
-    async ({ page, dashboard, shell, tour }) => {
-      // 1. Open /dash with the focus skipped, open /kb, open the dashboard, click tour-skip
-      await dashboard.goto();
-      await shell.open('kb');
-      await shell.expectActive('kb');
-      await shell.open('dash');
-      await tour.ready();
-      await tour.skip.click();
-      await expect(tour.overlay).toHaveCount(0);
-      await expect(dashboard.today).toBeVisible();
-      await expect(dashboard.ready).toBeVisible();
-
-      // 2. Read qa-hub-tour-v1
-      await expect.poll(() => readStorage(page, 'qa-hub-tour-v1')).toContain('"stage":"done"');
-
-      // 3. Reload /dash
-      await page.reload();
-      await expect(dashboard.today).toBeVisible();
-      await expect(tour.overlay).toHaveCount(0);
-    },
-  );
-
-  test(
-    'Escape ends the tour and a reload does not start it again',
-    { tag: ['@REQ-GEN-14'] },
-    async ({ page, dashboard, shell, tour }) => {
-      // 1. Open /dash with the focus skipped, open /quiz, open the dashboard, tour-next once, press Escape
-      await dashboard.goto();
-      await shell.open('quiz');
-      await shell.expectActive('quiz');
-      await shell.open('dash');
-      await tour.ready();
-      await tour.next.click();
-      await expect(tour.counter).toHaveAttribute('data-value', '2');
-      await page.keyboard.press('Escape');
-      await expect(tour.overlay).toHaveCount(0);
-      await expect(dashboard.today).toBeVisible();
-      await expect(dashboard.ready).toBeVisible();
-      await expect.poll(() => readStorage(page, 'qa-hub-tour-v1')).toContain('"stage":"done"');
-
-      // 2. Reload /dash
-      await page.reload();
-      await expect(dashboard.today).toBeVisible();
-      await expect(tour.overlay).toHaveCount(0);
     },
   );
 });

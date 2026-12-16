@@ -17,6 +17,8 @@ export class RecallPage {
   readonly progress: Locator;
   readonly bar: Locator;
   readonly card: Locator;
+  /** The card while its answer is hidden. */
+  private readonly nextFront: Locator;
   readonly question: Locator;
   readonly reveal: Locator;
   readonly back: Locator;
@@ -38,6 +40,7 @@ export class RecallPage {
     this.progress = page.getByTestId('recall-progress');
     this.bar = page.getByTestId('recall-bar').locator('span');
     this.card = page.getByTestId('recall-card');
+    this.nextFront = page.locator('[data-testid="recall-card"][data-state="front"]');
     this.question = this.card.getByTestId('recall-front');
     this.reveal = page.getByTestId('recall-reveal');
     this.back = this.card.getByTestId('recall-back');
@@ -90,18 +93,11 @@ export class RecallPage {
 
   /**
    * Rates the shown answer with the rating sent (1, 3 or 5): the button, or with `byKey` its key
-   * (1, 2, 3 for ratings 1, 3, 5). Waits for the next card, or
-   * for the result view after the last one. The first rating 1 of a card puts it back three places
-   * later (Recall.tsx `rate()`), so the session goes on; pass `requeued: false` for a second 1.
+   * (1, 2, 3 for ratings 1, 3, 5). Waits for the front of the next card or for the result view
+   * after the last one; `recall-progress` counts different cards, so it may stay the same.
    */
-  async rateCard(rating: number, byKey = false, requeued = rating === 1): Promise<void> {
-    const position = await numberValue(this.progress);
-    const total = await numberValue(this.progress, 'data-total');
+  async rateCard(rating: number, byKey = false): Promise<void> {
     await (byKey ? this.page.keyboard.press(String((rating + 1) / 2)) : this.rate(rating).click());
-    if (position < total || requeued) {
-      await expect(this.progress).toHaveAttribute('data-value', String(position + 1));
-    } else {
-      await expect(this.done).toBeVisible();
-    }
+    await expect(this.nextFront.or(this.done)).toBeVisible();
   }
 }

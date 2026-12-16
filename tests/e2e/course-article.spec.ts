@@ -155,7 +155,7 @@ test.describe('CRS-03 Article step', () => {
   );
 
   test(
-    'Unknown chapter or article number lands on the course page',
+    'Unknown article number or missing step lands on the course page',
     { tag: '@REQ-CRS-03' },
     async ({ courseStep, coursePage, course, user, signIn, page }) => {
       const full = chapterOf(course, 'full');
@@ -163,7 +163,6 @@ test.describe('CRS-03 Article step', () => {
       const noCards = chapterOf(course, 'noCards');
       // table per visit: what is opened; every one ends on the course page
       const missing = [
-        () => courseStep.gotoArticle('nope', 1),
         () => courseStep.gotoArticle(full.id, full.articles.length + 1),
         () => courseStep.gotoArticle(full.id, 0),
         () => courseStep.gotoStep(noCode.id, 'practice'),
@@ -171,7 +170,7 @@ test.describe('CRS-03 Article step', () => {
       ];
       await signIn(user);
 
-      // 1-3. Open the missing chapter, the article after the last and before the first, the steps that do not exist
+      // 1-2. Open the article after the last and before the first, the steps that do not exist
       for (const open of missing) {
         await open();
         await expect(page).toHaveURL(onCoursePage);
@@ -180,4 +179,17 @@ test.describe('CRS-03 Article step', () => {
       }
     },
   );
+
+  for (const step of ['article/1', 'practice', 'test', 'cards', 'retry', 'result'] as const) {
+    test(
+      `Unknown chapter shows the not-found page on ${step}`,
+      { tag: '@REQ-CRS-03' },
+      async ({ page, notFound, coursePage }) => {
+        await page.goto(`course/playwright/nope/${step}`);
+        await expect(notFound.root).toBeVisible();
+        await expect(page).toHaveURL(new RegExp(`/course/playwright/nope/${step}$`));
+        await expect(coursePage.root).toHaveCount(0);
+      },
+    );
+  }
 });

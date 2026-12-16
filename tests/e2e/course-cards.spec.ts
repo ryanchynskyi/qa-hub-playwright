@@ -93,11 +93,13 @@ test.describe('CRS-05 Cards', () => {
       await expect(recall.progress).toHaveAttribute('data-value', '1');
       const total = await numberValue(recall.progress, 'data-total');
 
-      // 2. Reveal the card and rate 1: the session is one longer, unlike the course
+      // 2. Reveal the card and rate 1: the session gets one more place, unlike the course
+      await expect(recall.bar).toHaveCount(total);
       await recall.showAnswer();
       await recall.rate(1).click();
       await expect(recall.progress).toHaveAttribute('data-value', '2');
-      await expect(recall.progress).toHaveAttribute('data-total', String(total + 1));
+      await expect(recall.progress).toHaveAttribute('data-total', String(total));
+      await expect(recall.bar).toHaveCount(total + 1);
     },
   );
 

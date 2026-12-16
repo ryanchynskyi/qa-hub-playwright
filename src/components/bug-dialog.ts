@@ -33,9 +33,9 @@ export class BugDialog {
     this.error = page.getByTestId('bug-error');
   }
 
-  /** Where focus returns when the dialog closes. */
+  /** Where focus returns when the dialog closes: `nav-bug` is gone with its menu by then. */
   get opener(): Locator {
-    return this.shell.link('bug');
+    return this.shell.isPhone ? this.shell.moreButton : this.shell.railMore;
   }
 
   async open(): Promise<void> {

@@ -55,7 +55,6 @@ test.describe('PLAN-11 «Як пройшла?», move, history, profile tiles (U
       await expect(askCard.save).toBeDisabled();
       await expect(askCard.later).toBeVisible();
       await expect(askCard.close).toBeVisible();
-      await expect(dashboard.tickerItem('ask')).toBeVisible();
 
       // 2. Pick «чекаю», save.
       await askCard.option('waiting').check();
@@ -121,7 +120,6 @@ test.describe('PLAN-11 «Як пройшла?», move, history, profile tiles (U
       await page.clock.setSystemTime(noon(9));
       await dashAfterInterviews(interviews, shell, dashboard, interview.id);
       await expect(askCard.root).toHaveCount(0);
-      await expect(dashboard.tickerItem('ask')).toHaveCount(0);
 
       await interviews.goto();
       await expect(interviews.row(interview.id)).toHaveAttribute('data-state', 'none');
@@ -224,7 +222,7 @@ test.describe('PLAN-11 «Як пройшла?», move, history, profile tiles (U
 
       await interviews.goto();
       await expect(interviews.empty).toBeVisible();
-      await expect(interviews.tile('past')).toHaveAttribute('data-value', '0');
+      await expect(interviews.tile('past')).toHaveCount(0);
       await expect(interviews.rows).toHaveCount(0);
     },
   );
@@ -240,11 +238,9 @@ test.describe('PLAN-11 «Як пройшла?», move, history, profile tiles (U
       await signIn(user);
       await page.clock.install({ time: noon(3) });
       await dashboard.goto();
-      // A10: with an active interview the card stays, only the ticker item `ask` goes (the
-      // card and the plan's ticker item are both drawn, so both answers are in).
+      // A10: with an active interview (its date row is drawn) the card stays.
+      await expect(dashboard.dateRow).toBeVisible();
       await expect(askCard.root).toHaveAttribute('data-state', 'late');
-      await expect(dashboard.tickerItem('interview')).toBeVisible();
-      await expect(dashboard.tickerItem('ask')).toHaveCount(0);
       await askCard.option('moved').check();
       await askCard.chip('in3').click();
       await askCard.save.click();
@@ -402,8 +398,8 @@ test.describe('PLAN-11 «Як пройшла?», move, history, profile tiles (U
       });
       await expectError(active, 404, 'not_found');
 
-      // Move: a date outside tomorrow … +7 (today and +8), then onto the active B.
-      for (const date of [day(2), day(10)]) {
+      // Move: a date outside tomorrow … +14 (today and +15), then onto the active B.
+      for (const date of [day(2), day(17)]) {
         const res = await api.raw.post(`me/interviews/${a.id}/move`, { data: { date }, headers });
         await expectError(res, 400, 'interview_date');
       }

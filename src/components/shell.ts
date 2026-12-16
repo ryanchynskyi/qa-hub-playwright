@@ -5,17 +5,11 @@ import { readGuest } from '../helpers/guest-storage';
 import { byTestId, numberValue } from '../helpers/locators';
 
 /** Main links are on every layout (the phone tab bar); the rest live in the "Ще" sheet on phones. */
-const MAIN_LINKS = ['dash', 'quiz', 'courses', 'kb'] as const;
-/** The narrow rail (901–1279px, tablet) folds these into its "Ще" popover (`rail-pop`). */
-const RAIL_MORE: readonly string[] = ['whats-new', 'tutorial', 'bug', 'feedback', 'admin'];
+const MAIN_LINKS = ['dash', 'quiz', 'recall', 'kb'] as const;
+/** The rail (desktop and tablet) keeps these in its "Ще" popover (`rail-pop`). */
+const RAIL_MORE: readonly string[] = ['bug', 'feedback'];
 export type NavTarget =
-  | (typeof MAIN_LINKS)[number]
-  | 'recall'
-  | 'leaderboard'
-  | 'tutorial'
-  | 'profile'
-  | 'bug'
-  | 'feedback';
+  (typeof MAIN_LINKS)[number] | 'courses' | 'leaderboard' | 'profile' | 'bug' | 'feedback';
 
 /**
  * The app shell around every page: navigation, level/XP, language switch, account row.
@@ -31,6 +25,8 @@ export class Shell {
   readonly breadcrumb: Locator;
   readonly moreButton: Locator;
   readonly moreSheet: Locator;
+  /** «Допомога й відгук» of the rail: opens `rail-pop`. */
+  readonly railMore: Locator;
   readonly accountGuest: Locator;
   readonly account: Locator;
   /** The top-bar streak pill: `data-value` = the streak as the client computes it (rest days count). */
@@ -48,6 +44,7 @@ export class Shell {
     this.breadcrumb = page.getByTestId('breadcrumb');
     this.moreButton = page.getByTestId('nav-more');
     this.moreSheet = page.getByTestId('more-sheet');
+    this.railMore = page.getByTestId('nav-rail-more');
     this.accountGuest = page.getByTestId('account-guest');
     this.account = page.getByTestId('account');
     this.streak = page.getByTestId('streak');
@@ -68,8 +65,8 @@ export class Shell {
     if (this.isPhone && !(MAIN_LINKS as readonly string[]).includes(target)) {
       await this.openMoreSheet();
     }
-    if (this.device === 'tablet' && RAIL_MORE.includes(target)) {
-      await this.page.getByTestId('nav-rail-more').click();
+    if (!this.isPhone && RAIL_MORE.includes(target)) {
+      await this.railMore.click();
       await expect(this.page.getByTestId('rail-pop')).toBeVisible();
     }
     await this.link(target).click();
@@ -115,14 +112,15 @@ export class Shell {
     switch (this.device) {
       case 'desktop':
         await expect(this.sidebar).toBeVisible();
-        await expect(this.breadcrumb).toBeVisible();
+        // First-level sections, the dashboard included, have no breadcrumb.
+        await expect(this.breadcrumb).toHaveCount(0);
         await expect(this.tabbar).toHaveCount(0);
         break;
       case 'tablet': {
         // Narrow rail: numbers instead of labels, so its links are named by aria-label.
         await expect(this.sidebar).toHaveAttribute('data-mode', 'narrow');
         const box = await this.sidebar.boundingBox();
-        expect(box?.width, 'narrow rail width').toBeLessThanOrEqual(72);
+        expect(box?.width, 'narrow rail width').toBe(96);
         await expect(this.link('quiz')).toHaveAttribute('aria-label', /\S/);
         break;
       }

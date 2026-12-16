@@ -3,7 +3,7 @@ import type { CourseSlug } from '../api/schemas';
 import { byTestId } from '../helpers/locators';
 
 /** «Готуємо» chips of the catalog (test-ids.md, Courses). */
-export type SoonKey = 'cypress' | 'selenium' | 'typescript' | 'sql' | 'appium';
+export type SoonKey = 'cypress' | 'selenium' | 'typescript' | 'appium';
 
 /** `/course`: one card per course, the card ids repeat, so they are read inside `card(slug)`. */
 export class CourseCatalogPage {

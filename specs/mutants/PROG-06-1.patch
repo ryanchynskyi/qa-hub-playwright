@@ -1,0 +1,14 @@
+The dashboard of a newcomer has an empty title.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+index 5837a8ca..47e240a2 100644
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -188,7 +188,7 @@ export function WeekHome({
+       <>
+         <header className="wk-hd">
+           <h1 data-testid="dash-title" tabIndex={-1}>
+-            {w.startTitle}
++            {''}
+           </h1>
+           <span className="wk-hd-n" data-testid="dash-start-count">
+             {w.startCount(doneCount)}

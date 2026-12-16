@@ -13,9 +13,8 @@ export class ProfilePage {
   readonly passwordMessage: Locator;
   readonly deleteConfirm: Locator;
   readonly deleteButton: Locator;
-  readonly dailyCount: Locator;
-  readonly dailyPending: Locator;
-  readonly dailyError: Locator;
+  /** «Мій фокус»: `data-value` = the number of chosen topics; only while a focus is set. */
+  readonly focusTopics: Locator;
   readonly feedback: Locator;
   readonly feedbackItems: Locator;
   readonly feedbackEmpty: Locator;
@@ -29,9 +28,7 @@ export class ProfilePage {
     this.passwordMessage = page.getByTestId('profile-password-message');
     this.deleteConfirm = page.getByTestId('profile-delete-confirm');
     this.deleteButton = page.getByTestId('profile-delete');
-    this.dailyCount = page.getByTestId('profile-daily-count');
-    this.dailyPending = page.getByTestId('profile-daily-pending');
-    this.dailyError = page.getByTestId('profile-daily-error');
+    this.focusTopics = page.getByTestId('profile-focus-topics');
     this.feedback = page.getByTestId('profile-feedback');
     this.feedbackItems = page.getByTestId('profile-feedback-item');
     this.feedbackEmpty = page.getByTestId('profile-feedback-empty');
@@ -54,16 +51,6 @@ export class ProfilePage {
   /** `data-state` on the method row is `on|off`. */
   method(key: SignInMethod): Locator {
     return byTestId(this.page, 'profile-method', key);
-  }
-
-  dailyOption(count: number): Locator {
-    return byTestId(this.page, 'profile-daily-option', count);
-  }
-
-  /** Saved on click (guests: localStorage; signed in: PUT /me/daily-count). */
-  async setDailyCount(count: number): Promise<void> {
-    await this.dailyOption(count).click();
-    await expect(this.dailyCount).toHaveAttribute('data-value', String(count));
   }
 
   async goto(): Promise<void> {

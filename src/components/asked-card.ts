@@ -3,9 +3,10 @@ import { byTestId } from '../helpers/locators';
 
 /**
  * «Які питання тобі ставили?» after the result: on the dashboard (`asked-card`, `data-state`
- * `list` / `search` (phone) / `thanks`) and inside the history sheet (`asked-sheet`). Questions
- * are native checkboxes (`data-key` = question id, `data-state` on/off); search is debounced, 2+
- * characters. «Пізніше» hides the card until tomorrow.
+ * `list` / `thanks`) one own question only; the bank picker (`options`, `search`, `results`,
+ * `none`) is in the history sheet (`asked-sheet`). Questions are native checkboxes (`data-key` =
+ * question id, `data-state` on/off); search is debounced, 2+ characters. «Пізніше» hides the card
+ * until tomorrow.
  */
 export class AskedCard {
   readonly root: Locator;
@@ -21,7 +22,7 @@ export class AskedCard {
   readonly close: Locator;
   readonly error: Locator;
   readonly thanks: Locator;
-  /** `data-value` = marks + own questions saved. */
+  /** `data-value` = marks + own questions saved; absent when nothing is marked. */
   readonly thanksCount: Locator;
   /** «Повтори їхні розділи»: `data-key` = section id. */
   readonly sections: Locator;

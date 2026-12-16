@@ -24,7 +24,7 @@ function arrange(
 
 test.describe('PLAN-04 dashboard plan state and /plan', () => {
   test(
-    'the dashboard in plan state: days and ticker',
+    'the dashboard in plan state: the days to the interview',
     { tag: ['@REQ-PLAN-04'] },
     async ({ authedPage, user, api, catalog, dashboard }) => {
       // 1. Arrange an interview for today+3 and open /dash
@@ -32,19 +32,20 @@ test.describe('PLAN-04 dashboard plan state and /plan', () => {
       const { days } = await api.plan(user.token);
       await dashboard.goto();
       await expect(dashboard.root).toHaveAttribute('data-state', 'plan');
-      await expect(dashboard.tickerItems.nth(0)).toHaveAttribute('data-key', 'interview');
-      await expect(dashboard.tickerItems.nth(1)).toHaveAttribute('data-key', 'days');
-      await expect(dashboard.days).toHaveAttribute('data-value', '3');
+      await expect(dashboard.dateRow).toHaveAttribute('data-value', '3');
       expect(days.map((d) => d.date)).toEqual([localDate(0), localDate(1), localDate(2)]);
-      for (const day of days)
-        await expect(dashboard.day(day.date)).toHaveAttribute('data-state', 'todo');
       // the interview day itself is not a block
-      await expect(dashboard.day(localDate(3))).toHaveCount(0);
-      await expect(dashboard.day(days[0]!.date)).toHaveAttribute('aria-current', 'date');
-      await expect(dashboard.day(days[1]!.date)).not.toHaveAttribute('aria-current', 'date');
+      await expect(dashboard.dayBlocks).toHaveCount(days.length);
+      for (const [i, state] of ['today', 'ahead', 'ahead'].entries()) {
+        await expect(dashboard.dayBlocks.nth(i)).toHaveAttribute('data-key', days[i]!.date);
+        await expect(dashboard.dayBlocks.nth(i)).toHaveAttribute('data-state', state);
+      }
+      // today's plan day is to do: the main action is the plan
+      await expect(dashboard.cta).toHaveAttribute('data-state', 'plan');
       // the last block is the «Фініш» day: no topics in the plan
       expect(days.at(-1)!.topicIds).toEqual([]);
-      await expect(authedPage).toHaveURL(/\/dash$/);
+      await dashboard.ctaGo.click();
+      await expect(authedPage).toHaveURL(new RegExp(`/plan/day\\?d=${days[0]!.date}$`));
     },
   );
 
@@ -73,24 +74,6 @@ test.describe('PLAN-04 dashboard plan state and /plan', () => {
   );
 
   test(
-    'the plan explainer is hidden for good after OK',
-    { tag: ['@REQ-PLAN-04'] },
-    async ({ authedPage, user, api, catalog, dashboard }) => {
-      // 1. Arrange the interview, open /dash
-      await arrange(api, user.token, catalog);
-      await dashboard.goto();
-      await expect(dashboard.planHow).toBeVisible();
-
-      // 2. Click OK, then reload
-      await dashboard.planHowOk.click();
-      await expect(dashboard.planHow).toHaveCount(0);
-      await authedPage.reload();
-      await expect(dashboard.root).toHaveAttribute('data-state', 'plan');
-      await expect(dashboard.planHow).toHaveCount(0);
-    },
-  );
-
-  test(
     'minutes per day rebuild the days and survive a reload',
     { tag: ['@REQ-PLAN-04'] },
     async ({ authedPage, user, api, catalog, plan }) => {
@@ -110,25 +93,6 @@ test.describe('PLAN-04 dashboard plan state and /plan', () => {
       await expect(plan.day(localDate(0))).toHaveAttribute('data-value', '15');
       expect((await api.plan(user.token)).perDay).toBe(15);
       expect((await api.interviews(user.token)).active?.minutesPerDay).toBe(15);
-    },
-  );
-
-  test(
-    'tasks per day persist across a reload',
-    { tag: ['@REQ-PLAN-04'] },
-    async ({ authedPage, user, api, catalog, plan }) => {
-      // 1. Arrange, open /plan and pick 5 tasks
-      await arrange(api, user.token, catalog);
-      await plan.goto();
-      await expect(plan.tasks).toHaveAttribute('data-value', '3');
-      await plan.tasksOption(5).click();
-      await expect(plan.tasks).toHaveAttribute('data-value', '5');
-      await expect(plan.tasksOption(5)).toHaveAttribute('data-state', 'on');
-      await expect(plan.bonus).toBeVisible();
-
-      // 2. Reload
-      await authedPage.reload();
-      await expect(plan.tasks).toHaveAttribute('data-value', '5');
     },
   );
 

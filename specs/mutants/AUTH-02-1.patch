@@ -1,0 +1,13 @@
+Emails keep their letter case.
+diff --git a/packages/shared/src/api.schema.ts b/packages/shared/src/api.schema.ts
+index 515b79ea..ee1a3d8e 100644
+--- a/packages/shared/src/api.schema.ts
++++ b/packages/shared/src/api.schema.ts
+@@ -34,7 +34,6 @@ export const searchQuerySchema = z.object({
+ const email = z
+   .string()
+   .trim()
+-  .toLowerCase()
+   .pipe(z.email({ message: 'Невірний email' }).max(254));
+ const password = z
+   .string()

@@ -9,6 +9,7 @@ import {
   GUEST_CHAPTERS,
   missInCourse,
 } from '../../src/helpers/course';
+import { xpWithoutTasks } from '../../src/helpers/xp';
 import { CourseStepPage } from '../../src/pages/course-step-page';
 
 test.describe('CRS-06 Chapter result', () => {
@@ -134,12 +135,12 @@ test.describe('CRS-06 Chapter result', () => {
       expect(wrong).toContain(first);
 
       // 2. Answer the first correctly (XP rises by the verdict's gain), Enter, skip the second
-      const before = (await api.progress(user.token)).stats.totalXp;
+      const before = xpWithoutTasks(await api.progress(user.token));
       await quiz.answerCorrectly(api);
       const gain = await quiz.shownXpGain();
       expect(gain).toBeGreaterThan(0);
       await expect
-        .poll(async () => (await api.progress(user.token)).stats.totalXp)
+        .poll(async () => xpWithoutTasks(await api.progress(user.token)))
         .toBe(before + gain);
       await page.keyboard.press('Enter');
       await expect(courseStep.counter).toHaveAttribute('data-value', '2');
@@ -239,7 +240,7 @@ test.describe('CRS-06 Chapter result', () => {
   test(
     'After the last chapter the result leads to the course summary',
     { tag: '@REQ-CRS-06' },
-    async ({ courseStep, api, course, user, signIn, page }) => {
+    async ({ courseStep, api, course, user, signIn }) => {
       const last = chapterAt(course, course.length);
       await signIn(user);
 
@@ -248,11 +249,6 @@ test.describe('CRS-06 Chapter result', () => {
       await courseStep.gotoStep(last.id, 'result');
       await expect(courseStep.next).toHaveAttribute('data-key', 'done');
       await expect(courseStep.summaryLink).toHaveAttribute('href', /\/course\/playwright\/done$/);
-
-      // 2. Open the result of a chapter that does not exist
-      await courseStep.gotoStep('nope', 'result');
-      await expect(page).toHaveURL((url) => url.pathname === '/course/playwright');
-      await expect(courseStep.result).toHaveCount(0);
     },
   );
 
