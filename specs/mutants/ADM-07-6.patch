@@ -1,0 +1,14 @@
+The tabs wrap on a phone instead of scrolling sideways.
+diff --git a/apps/web/src/styles/app-admin.css b/apps/web/src/styles/app-admin.css
+index 5cde46a7..865b08fc 100644
+--- a/apps/web/src/styles/app-admin.css
++++ b/apps/web/src/styles/app-admin.css
+@@ -69,7 +69,7 @@
+   display: flex;
+   gap: var(--s1);
+   border-bottom: 1px solid var(--line);
+-  overflow-x: auto;
++  flex-wrap: wrap;
+   scrollbar-width: none;
+ }
+ .adm-tab {

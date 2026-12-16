@@ -1,0 +1,14 @@
+The inbox is grouped by kind, not newest first.
+diff --git a/apps/web/src/views/admin/Inbox.tsx b/apps/web/src/views/admin/Inbox.tsx
+index 708b0227..a50600d5 100644
+--- a/apps/web/src/views/admin/Inbox.tsx
++++ b/apps/web/src/views/admin/Inbox.tsx
+@@ -76,7 +76,7 @@ export function buildEntries(
+       item,
+     })),
+   ];
+-  return all.sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
++  return all;
+ }
+ 
+ const firstLine = (s: string) => s.split('\n', 1)[0]!.trim();

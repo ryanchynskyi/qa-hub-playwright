@@ -1,0 +1,14 @@
+The phone select does nothing.
+diff --git a/apps/web/src/views/Admin.tsx b/apps/web/src/views/Admin.tsx
+index 1fea9d72..3915c63f 100644
+--- a/apps/web/src/views/Admin.tsx
++++ b/apps/web/src/views/Admin.tsx
+@@ -336,7 +336,7 @@ function AdminHeader({
+           aria-label={t.admin.periodLabel}
+           value={days}
+           data-testid="admin-period-select"
+-          onChange={(e) => onDays(Number(e.target.value) as AdminPeriod)}
++          onChange={() => {}}
+         >
+           {ADMIN_PERIODS.map((d) => (
+             <option key={d} value={d}>

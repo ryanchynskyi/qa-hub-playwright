@@ -1,0 +1,14 @@
+A tab click does not set ?tab=.
+diff --git a/apps/web/src/views/Admin.tsx b/apps/web/src/views/Admin.tsx
+index 1fea9d72..3443d600 100644
+--- a/apps/web/src/views/Admin.tsx
++++ b/apps/web/src/views/Admin.tsx
+@@ -96,7 +96,7 @@ export function Admin() {
+       tab={parseTab(params.get('tab'))}
+       days={days}
+       type={parseType(params.get('type'))}
+-      onTab={(tab) => setParam({ tab: tab === 'overview' ? null : tab, type: null })}
++      onTab={(tab) => setParam({ tab: null, type: null })}
+       onDays={(d) => setParam({ days: d === 30 ? null : String(d) }, true)}
+       onType={(ty) => setParam({ type: ty === 'all' ? null : ty }, true)}
+     />

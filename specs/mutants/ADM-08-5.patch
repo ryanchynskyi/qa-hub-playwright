@@ -1,0 +1,14 @@
+An expanded row does not collapse.
+diff --git a/apps/web/src/views/admin/Inbox.tsx b/apps/web/src/views/admin/Inbox.tsx
+index 708b0227..c186ee48 100644
+--- a/apps/web/src/views/admin/Inbox.tsx
++++ b/apps/web/src/views/admin/Inbox.tsx
+@@ -820,7 +820,7 @@ export function InboxTab({
+                 a={actions}
+                 now={now}
+                 open={openKey === key(e)}
+-                onToggle={() => setOpenKey(openKey === key(e) ? null : key(e))}
++                onToggle={() => setOpenKey(key(e))}
+                 selected={selected.has(key(e))}
+                 onSelect={(on) => {
+                   const next = new Set(selected);

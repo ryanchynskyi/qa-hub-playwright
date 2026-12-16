@@ -1,0 +1,14 @@
+The inbox opens with every status.
+diff --git a/apps/web/src/views/Admin.tsx b/apps/web/src/views/Admin.tsx
+index 1fea9d72..a99fa062 100644
+--- a/apps/web/src/views/Admin.tsx
++++ b/apps/web/src/views/Admin.tsx
+@@ -131,7 +131,7 @@ function AdminApp({
+   const qc = useQueryClient();
+   const now = useNow();
+   const { data: catalog } = useCatalog();
+-  const [status, setStatus] = useState<InboxStatus>('open');
++  const [status, setStatus] = useState<InboxStatus>('all');
+   const inbox = useInbox(userId);
+   const bans = useQuery({
+     queryKey: ['admin-chat-bans', userId],

@@ -1,0 +1,14 @@
+«Close selected» closes every shown row.
+diff --git a/apps/web/src/views/admin/Inbox.tsx b/apps/web/src/views/admin/Inbox.tsx
+index 708b0227..b5b28df7 100644
+--- a/apps/web/src/views/admin/Inbox.tsx
++++ b/apps/web/src/views/admin/Inbox.tsx
+@@ -802,7 +802,7 @@ export function InboxTab({
+             disabled={picked.length === 0}
+             data-testid="admin-inbox-close-selected"
+             onClick={() => {
+-              picked.forEach((e) => close(e, actions));
++              closable.forEach((e) => close(e, actions));
+               setSelected(new Set());
+             }}
+           >

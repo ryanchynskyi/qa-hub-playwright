@@ -1,0 +1,14 @@
+The second click on delete sends nothing.
+diff --git a/apps/web/src/views/admin/useInbox.ts b/apps/web/src/views/admin/useInbox.ts
+index 83fb621f..c66724a7 100644
+--- a/apps/web/src/views/admin/useInbox.ts
++++ b/apps/web/src/views/admin/useInbox.ts
+@@ -65,7 +65,7 @@ export function useInbox(userId: string) {
+       await refresh('admin-feedback');
+     },
+     onDeleteComment: async (id) => {
+-      await api.deleteComment(Number(id));
++      
+       await refresh('admin-comments');
+     },
+     onAskedStatus: (id: number, next: AskedStatus) => {
