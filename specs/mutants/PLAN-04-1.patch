@@ -1,13 +1,14 @@
-«Зрозуміло» hides «Як працює план» only in memory: it is back after a reload.
-
-diff --git a/apps/web/src/lib/plan.ts b/apps/web/src/lib/plan.ts
---- a/apps/web/src/lib/plan.ts
-+++ b/apps/web/src/lib/plan.ts
-@@ -194,7 +194,6 @@
- export const useHowSeen = howSeen.use;
- export function markHowSeen(): void {
-   try {
--    localStorage.setItem(HOW_KEY, '1');
-   } catch {
-     // storage unavailable: the strip shows again after a reload
-   }
+The home keeps the start or weakest-spot action while today's plan day is to do.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+index 5837a8ca..49c80958 100644
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -81,7 +81,7 @@ export function WeekHome({
+   // Yellow block: today's plan day while it is still to do, else the weakest spot.
+   const today = planned ? todayDay(planned) : undefined;
+   const planTask =
+-    planned && today?.state === 'todo'
++    planned && today?.state === 'done'
+       ? daily?.tasks.find((x) => x.type === 'PLAN_DAY')
+       : undefined;
+   const tested = skills.filter((s) => s.tested);

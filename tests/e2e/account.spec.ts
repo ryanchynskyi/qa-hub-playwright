@@ -14,11 +14,12 @@ const GOOGLE_STATE_URL = /\/api\/__e2e\/google\?state=/;
 
 test.describe('AUTH-06 Remember me', () => {
   test(
-    'Remember me on (default): the session survives a browser restart',
+    'Remember me on: the session survives a browser restart',
     { tag: ['@REQ-AUTH-06'] },
     async ({ page, auth, shell, user, restartBrowser, device }) => {
-      // 1. Open /login; check remember is on; sign in as user
+      // 1. Open /login, tick remember, sign in as user
       await auth.goto('login');
+      await auth.remember.check();
       await expect(auth.remember).toHaveAttribute('data-state', 'on');
       await auth.login(user);
       await shell.expectSignedIn(user.email);
@@ -51,6 +52,7 @@ test.describe('AUTH-06 Remember me', () => {
     async ({ page, auth, shell, user }) => {
       // 1. Sign in with remember on: the refresh token is kept in the browser
       await auth.goto('login');
+      await auth.remember.check();
       await auth.login(user);
       await shell.expectSignedIn(user.email);
       await expect.poll(() => readStorage(page, REFRESH_KEY)).toMatch(/^[\w-]{43}$/);
@@ -64,25 +66,26 @@ test.describe('AUTH-06 Remember me', () => {
   );
 
   test(
-    'Remember me off: nothing is persisted and the session ends after a restart',
+    'Remember me off (default): no kept token, the cookie alone carries the session over a restart',
     { tag: ['@REQ-AUTH-06'] },
     async ({ page, auth, shell, user, restartBrowser, device }) => {
-      // 1. Open /login, untick remember, sign in as user
+      // 1. Open /login, remember is off; sign in as user
       await auth.goto('login');
-      await auth.remember.uncheck();
       await expect(auth.remember).toHaveAttribute('data-state', 'off');
       await auth.login(user);
       await shell.expectSignedIn(user.email);
 
-      // 2. Read localStorage and the cookies
-      await expect.poll(() => readStorage(page, REFRESH_KEY)).toBeNull();
-      const refresh = (await page.context().cookies()).find((c) => c.name === 'qa_rt');
-      expect(refresh?.expires).toBe(-1);
-
-      // 3. Restart the browser and open /dash
+      // 2. Read localStorage; restart the browser and open /dash
+      expect(await readStorage(page, REFRESH_KEY)).toBeNull();
       const next = await restartBrowser(page);
       await next.goto('dash');
       const nextShell = new Shell(next, device);
+      await nextShell.expectSignedIn(user.email);
+      expect(await readStorage(next, REFRESH_KEY)).toBeNull();
+
+      // 3. Clear the cookies and reload: nothing else restores the session
+      await next.context().clearCookies();
+      await next.reload();
       await expect(nextShell.accountGuest).toBeAttached();
       await expect(nextShell.account).toHaveCount(0);
     },
@@ -94,12 +97,14 @@ test.describe('AUTH-08 Logout', () => {
     'Logout returns to an empty guest and stays signed out after reload',
     { tag: ['@REQ-AUTH-08'] },
     async ({ page, auth, api, catalog, shell, importBanner, profile, user }) => {
-      // 1. Give the account progress through the API, sign in on /login. Not authedPage: an API
-      // login keeps no token in localStorage, so step 4 would pass without logout clearing it.
+      // 1. Give the account progress through the API, sign in on /login with
+      // remember on. Not authedPage: an API login keeps no token in localStorage, so step 2 would
+      // pass without logout clearing it.
       const { id, sectionId } = catalog.questions[0]!;
       await api.checkAnswer(id, await api.correctIndex(id), user.token);
       await api.finishQuiz(user.token, sectionId, [id]);
       await auth.goto('login');
+      await auth.remember.check();
       await auth.login(user);
       await shell.expectSignedIn(user.email);
       await expect.poll(() => readStorage(page, REFRESH_KEY)).not.toBeNull();

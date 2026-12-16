@@ -89,7 +89,7 @@ export async function interviewThenJump(
 
 /**
  * A fresh page load of the history (its row proves GET /me/interviews answered), then the dashboard
- * through the in-app link: `ask-card`, `asked-card` and the ticker item `ask` come from that cached
+ * through the in-app link: `ask-card` and `asked-card` come from that cached
  * answer, so they are decided on the dashboard's first render and an absence check cannot run early.
  */
 export async function dashAfterInterviews(

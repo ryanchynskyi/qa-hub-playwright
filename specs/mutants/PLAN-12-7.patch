@@ -1,26 +1,25 @@
 Guests never see the «реально питали» tag (signed-in users still do).
-
 diff --git a/apps/web/src/views/QuestionCard.tsx b/apps/web/src/views/QuestionCard.tsx
-index 928f0a8..8871f5b 100644
+index c27950f8..1e9c9837 100644
 --- a/apps/web/src/views/QuestionCard.tsx
 +++ b/apps/web/src/views/QuestionCard.tsx
-@@ -5,6 +5,7 @@ import {
-   type CheckAnswerResponse,
+@@ -6,6 +6,7 @@ import {
    type QuizQuestion,
  } from '@qa-hub/shared';
-+import { useAuth } from '../auth/AuthProvider';
  import { useT } from '../i18n';
- import { Fmt, shuffled } from '../lib/ui';
++import { useAuth } from '../auth/AuthProvider';
+ import { Fmt, explanationOf, focusOnMount, optionNotesOf, shuffled } from '../lib/ui';
+ import { bottomBarRef } from '../lib/bottom-bar';
  
-@@ -65,6 +66,7 @@ export function QuestionCard({
+@@ -81,6 +82,7 @@ export function QuestionCard({
    board?: { step: number; total: number; compact: boolean };
  }) {
    const t = useT();
 +  const guest = useAuth().state.status === 'guest';
-   const verdict =
-     a && (a.check.outcome === 'correct' ? 'y' : a.check.outcome === 'wrong' ? 'n' : 's');
- 
-@@ -81,7 +83,7 @@ export function QuestionCard({
+   /** The question whose collapsed options the reader opened (a new question starts collapsed). */
+   const [openedFor, setOpenedFor] = useState<string | null>(null);
+   /** The question whose «why not the others» notes the reader opened. */
+@@ -136,7 +138,7 @@ export function QuestionCard({
        </span>
      );
      // «Реально питали» (board Д46): a public count of users, only from 3 of them up.

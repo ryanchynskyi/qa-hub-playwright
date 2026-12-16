@@ -142,7 +142,7 @@ test.describe('sessions', () => {
   );
 
   test(
-    'remember me decides between a persistent and a session refresh cookie',
+    'remember me decides whether the body carries the refresh token; the cookie lasts 30 days',
     { tag: ['@REQ-AUTH-06'] },
     async ({ user }) => {
       for (const remember of [true, false]) {
@@ -156,11 +156,7 @@ test.describe('sessions', () => {
             .headersArray()
             .find((h) => /^set-cookie$/i.test(h.name) && h.value.startsWith('qa_rt='));
           expect(cookie, 'qa_rt cookie').toBeDefined();
-          // 30 days; without Max-Age or Expires the browser drops the cookie when it closes.
-          expect(cookie!.value.includes('Max-Age=2592000'), `remember ${remember}`).toBe(remember);
-          expect(/;\s*(max-age|expires)=/i.test(cookie!.value), `remember ${remember}`).toBe(
-            remember,
-          );
+          expect(cookie!.value, `remember ${remember}`).toContain('Max-Age=2592000');
           // The app keeps the body token in `qa-hub-rt` only for "remember me".
           const { refreshToken } = AuthResponse.parse(await res.json());
           expect(refreshToken !== undefined, `remember ${remember}`).toBe(remember);

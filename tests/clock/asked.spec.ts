@@ -76,7 +76,7 @@ async function inboxItem(api: ApiClient, adminToken: string, text: string) {
 
 test.describe('PLAN-12 «Які питання тобі ставили?» (UI + API)', () => {
   test(
-    'after the result the asked card offers suggestions, search and one own question',
+    'after the result the asked card takes one own question',
     { tag: ['@REQ-PLAN-12'] },
     async ({
       api,
@@ -91,10 +91,45 @@ test.describe('PLAN-12 «Які питання тобі ставили?» (UI + 
       user,
     }) => {
       // 1. Past interview on D0+1, clock D0+2, result saved through the API; open /dash.
+      const { interview, token } = await pastInterview(api, catalog, serverClock, user);
+      const own = `own ${newNonce().nonce}`;
+      await signIn(user);
+      await page.clock.install({ time: noon(2) });
+      await dashAfterInterviews(interviews, shell, dashboard, interview.id);
+
+      await expect(askedCard.root).toHaveAttribute('data-state', 'list');
+      await expect(askedCard.root).toHaveAttribute('data-value', day(1));
+      await expect(askedCard.save).toBeDisabled();
+      await expect(askedCard.later).toBeVisible();
+      // The bank picker is in the history sheet only.
+      await expect(askedCard.options).toHaveCount(0);
+      await expect(askedCard.search).toHaveCount(0);
+
+      // 2. Fill one own question, save.
+      await askedCard.text.fill(own);
+      await expect(askedCard.save).toHaveAttribute('data-value', '1');
+      await askedCard.save.click();
+      await expect(askedCard.root).toHaveAttribute('data-state', 'thanks');
+      // The big number counts marks; own words alone have none.
+      await expect(askedCard.thanks).toBeVisible();
+      await expect(askedCard.thanksCount).toHaveCount(0);
+
+      const saved = await api.askedQuestions(token, interview.id);
+      expect(saved.picked).toEqual([]);
+      expect(saved.texts).toEqual([own]);
+    },
+  );
+
+  test(
+    'the history sheet offers suggestions and a search over the bank',
+    { tag: ['@REQ-PLAN-12'] },
+    async ({ api, askedCard, catalog, interviews, page, serverClock, signIn, user }) => {
+      // 1. Past interview on D0+1, clock D0+2, result saved through the API.
       const { interview, token, asked } = await pastInterview(api, catalog, serverClock, user);
       const [first] = asked.suggested;
       expect(first, 'a suggestion').toBeDefined();
       // Suggestions are questions of the interview's chapters and level.
+      expect(asked.suggested).toHaveLength(4);
       const chapters = topicChapters(catalog);
       const bank = await api.questions(first?.sectionId ?? '');
       for (const suggestion of asked.suggested) {
@@ -109,53 +144,39 @@ test.describe('PLAN-12 «Які питання тобі ставили?» (UI + 
       expect(candidate, 'a question to find through the search').toBeDefined();
       const term = (candidate?.text ?? '').slice(0, 40).trim();
       expect((await api.askedSearch(token, term)).map((q) => q.id)).toContain(candidate?.id);
-      const own = `own ${newNonce().nonce}`;
 
+      // 2. Open the history, the row, «Питання»: the API's suggestions, nothing marked.
       await signIn(user);
       await page.clock.install({ time: noon(2) });
-      await dashAfterInterviews(interviews, shell, dashboard, interview.id);
-
-      await expect(askedCard.root).toHaveAttribute('data-state', 'list');
-      await expect(askedCard.root).toHaveAttribute('data-value', day(1));
-      await expect(askedCard.options).toHaveCount(4);
+      await interviews.goto();
+      await interviews.row(interview.id).click();
+      await interviews.questions.click();
+      await expect(askedCard.sheet).toBeVisible();
+      await expect(askedCard.options).toHaveCount(asked.suggested.length);
       for (const suggestion of asked.suggested) {
         await expect(askedCard.option(suggestion.id)).toHaveAttribute('data-state', 'off');
       }
-      await expect(askedCard.save).toHaveAttribute('data-value', '0');
       await expect(askedCard.save).toBeDisabled();
-      await expect(askedCard.later).toBeVisible();
-      await expect(askedCard.text).toBeVisible();
 
-      // 2. Check the first suggestion.
+      // 3. Check the first suggestion; search: no hit for a nonce, then a term from a question's
+      // own text; mark the result.
       await askedCard.option(first?.id ?? '').check();
-      await expect(askedCard.option(first?.id ?? '')).toHaveAttribute('data-state', 'on');
       await expect(askedCard.save).toHaveAttribute('data-value', '1');
-
-      // 3. Search: no hit for a nonce, then a term from a question's own text; mark the result;
-      // fill one own question.
       await askedCard.search.fill(newNonce().nonce);
       await expect(askedCard.none).toBeVisible();
       await askedCard.search.fill(term);
-      await expect(askedCard.result(candidate?.id ?? '')).toBeVisible();
       await askedCard.result(candidate?.id ?? '').click();
       await expect(askedCard.result(candidate?.id ?? '')).toHaveAttribute('data-state', 'on');
       await expect(askedCard.save).toHaveAttribute('data-value', '2');
-      await askedCard.text.fill(own);
-      await expect(askedCard.save).toHaveAttribute('data-value', '3');
 
-      // 4. Save.
+      // 4. Save: the row of the result sheet counts both, the API has them.
       await askedCard.save.click();
-      await expect(askedCard.root).toHaveAttribute('data-state', 'thanks');
-      // marks + own questions (test-ids: asked-thanks-count)
-      await expect(askedCard.thanksCount).toHaveAttribute('data-value', '3');
-      // Both marked questions are of one section (`bank`), so one row.
-      await expect(askedCard.sections).toHaveAttribute('data-key', first?.sectionId ?? '');
-
+      await expect(askedCard.sheet).toHaveCount(0);
+      await expect(interviews.questions).toHaveAttribute('data-value', '2');
       const saved = await api.askedQuestions(token, interview.id);
       expect(saved.picked.map((q) => q.id).sort()).toEqual(
         [first?.id ?? '', candidate?.id ?? ''].sort(),
       );
-      expect(saved.texts).toEqual([own]);
     },
   );
 

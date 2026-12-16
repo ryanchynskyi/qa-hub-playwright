@@ -72,13 +72,9 @@ test.describe('PLAN-10 the interview day (UI + server clock)', () => {
       await expect(checklist.items).toHaveCount(3);
       await expect(checklist.all).toBeVisible();
 
-      await expect(dashboard.days).toHaveCount(0);
+      await expect(dashboard.dateRow).toHaveCount(0);
       await expect(finish.card).toHaveCount(0);
-      const keys = ['interview', 'streak', 'luck'];
-      await expect(dashboard.tickerItems).toHaveCount(keys.length);
-      for (const [i, key] of keys.entries()) {
-        await expect(dashboard.tickerItems.nth(i)).toHaveAttribute('data-key', key);
-      }
+      await expect(dashboard.cta).toHaveCount(0);
     },
   );
 
@@ -172,7 +168,7 @@ test.describe('PLAN-10 the interview day (UI + server clock)', () => {
       await expect(askCard.root).toHaveAttribute('data-value', day(2));
       await expect(finish.warmupCard).toHaveCount(0);
       await expect(finish.card).toHaveCount(0);
-      await expect(dashboard.days).toHaveCount(0);
+      await expect(dashboard.dateRow).toHaveCount(0);
     },
   );
 });

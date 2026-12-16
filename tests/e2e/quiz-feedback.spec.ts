@@ -1,7 +1,6 @@
 // spec: specs/phase2-quiz.md
 // seed: tests/seed.spec.ts
 import { expect, test } from '../../src/fixtures';
-import { QUESTION_STAT_MIN } from '../../src/api/schemas';
 
 test.describe('Quiz: feedback after the verdict', () => {
   test.beforeEach(async ({ quiz, catalog }) => {
@@ -16,13 +15,11 @@ test.describe('Quiz: feedback after the verdict', () => {
   test(
     'The correct-answer share appears only after the verdict',
     { tag: ['@REQ-QUIZ-09'] },
-    async ({ quiz, api }) => {
-      // 1. Guest starts a run; seed QUESTION_STAT_MIN first answers of that question through the API
+    async ({ quiz, api, voters }) => {
+      // 1. Guest starts a run; QUESTION_STAT_MIN accounts answer that question through the API
       await quiz.startRun();
       const id = await quiz.currentQuestionId();
-      for (let i = 0; i < QUESTION_STAT_MIN; i++) {
-        await api.checkAnswer(id, 0, undefined, true);
-      }
+      for (const token of voters) await api.checkAnswer(id, 0, token);
       await expect(quiz.feedback).toHaveCount(0);
       await expect(quiz.stat).toHaveCount(0);
 

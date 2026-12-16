@@ -1,5 +1,12 @@
 # Phase 2: Recall (REC-04, REC-05, REC-06)
 
+## Update 2026-12-16: the app's changes since 2026-11-22 (issue #78)
+
+Wins over everything below.
+
+- `recall-progress` (`data-value` and `data-total`) counts different cards: a card rated 1 comes back
+  and adds a bar segment, but N does not grow.
+
 ## Update 2026-11-20: redesign (app `develop`, PR #118)
 
 Wins over the text below. Rating is three buttons, `recall-rate` key `1|3|5`, digit keys 1-3;

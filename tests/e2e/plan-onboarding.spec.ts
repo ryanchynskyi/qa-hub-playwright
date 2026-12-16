@@ -60,9 +60,10 @@ test.describe('PLAN-03 onboarding and the add-date tile', () => {
       await expect(interview.onboardSum).toHaveCount(0);
       await focus.save.click();
 
-      // 2. The wizard is closed, no interview exists, the add-date tile is offered
+      // 2. The wizard is closed, no interview exists, the start checklist asks for the date
       await expect(focus.step).toHaveCount(0);
-      await expect(dashboard.addDate).toBeVisible();
+      await expect(dashboard.startStep('topics')).toHaveAttribute('data-state', 'done');
+      await expect(dashboard.startStep('date')).toHaveAttribute('data-state', 'todo');
       await expect(dashboard.root).not.toHaveAttribute('data-state', 'plan');
       expect((await api.interviews(user.token)).active).toBeNull();
       await expectFocus(authedPage, topicId, 'middle');
@@ -96,12 +97,16 @@ test.describe('PLAN-03 onboarding and the add-date tile', () => {
   test(
     'the add-date tile leads to the form and is gone after adding; never for a guest',
     { tag: ['@REQ-PLAN-03'] },
-    async ({ page, secondPage, catalog }) => {
+    async ({ page, secondPage, user, api, catalog, quiz }) => {
       // `page` stays the guest; the signed-in side is `secondPage` (same user, another context).
       const signedDash = new DashboardPage(secondPage);
       const signedInterview = new InterviewPage(secondPage);
 
-      // 1. Signed in without an interview: the tile leads to the form
+      // 1. Signed in without an interview: the tile leads to the form. A finished quiz first: the
+      // start checklist of a newcomer replaces the tile.
+      const { id, sectionId } = catalog.questions[0]!;
+      await api.checkAnswer(id, await api.correctIndex(id), user.token);
+      await api.finishQuiz(user.token, sectionId, [id]);
       await signedDash.goto();
       await expect(signedDash.addDate).toBeVisible();
       await signedDash.addDateLink.click();
@@ -116,10 +121,15 @@ test.describe('PLAN-03 onboarding and the add-date tile', () => {
       await expect(signedDash.root).toHaveAttribute('data-state', 'plan');
       await expect(signedDash.addDate).toHaveCount(0);
 
-      // 3. A guest never gets the tile
+      // 3. A guest past the start checklist (a finished quiz) never gets the tile
       const guestDash = new DashboardPage(page);
+      await quiz.goto(sectionId);
+      await quiz.startRun();
+      await quiz.answerCorrectly(api);
+      await quiz.finishRun();
       await guestDash.goto();
       await expect(guestDash.root).toBeVisible();
+      await expect(guestDash.start).toHaveCount(0);
       await expect(guestDash.addDate).toHaveCount(0);
     },
   );

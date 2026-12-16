@@ -25,10 +25,10 @@ test.describe('CRS-08 Own course progress and reset', () => {
       // 1b. Sign in and read the first Playwright article in /kb (the KB UI sends no course)
       await signIn(user);
       await kb.gotoTopic('playwright');
-      const kbArticle = await kb.firstArticleId();
-      await kb.openArticle(kbArticle);
+      // The first article counts as read when the chapter opens.
+      const [kbArticle] = await kb.articleIds();
       await expect
-        .poll(async () => (await api.progress(user.token)).articlesRead[kbArticle])
+        .poll(async () => (await api.progress(user.token)).articlesRead[kbArticle!])
         .toBeGreaterThan(0);
       expect((await api.progress(user.token)).courses).toEqual({});
 

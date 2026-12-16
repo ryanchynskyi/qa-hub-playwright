@@ -31,7 +31,7 @@ const ROUND = {
 
 test.describe('PLAN-08 «Фініш» the day before the interview (UI + server clock)', () => {
   test(
-    'the day before the interview the dashboard is in the finish state without daily tasks',
+    'the day before the interview the dashboard is in the finish state without the week blocks',
     { tag: ['@REQ-PLAN-08'] },
     async ({ api, catalog, checklist, dashboard, finish, page, serverClock, signIn, user }) => {
       // 1. Clock D0, interview D0+2, 10 cards rated 1; clock D0+1; open /dash on the same instant.
@@ -48,18 +48,13 @@ test.describe('PLAN-08 «Фініш» the day before the interview (UI + server 
       await expect(finish.note).toBeVisible();
 
       // 2. Look for the usual plan elements.
-      await expect(dashboard.days).toHaveCount(0);
+      await expect(dashboard.dateRow).toHaveCount(0);
       await expect(dashboard.planMissed).toHaveCount(0);
-      await expect(dashboard.tasks).toHaveCount(0);
+      await expect(dashboard.cta).toHaveCount(0);
       await expect(checklist.root).toHaveAttribute('data-state', 'eve');
       await expect(checklist.root).toHaveAttribute('data-value', '0');
       await expect(checklist.root).toHaveAttribute('data-total', '6');
       await expect(checklist.items).toHaveCount(6);
-      const keys = ['interview', 'when', 'finish', 'streak', 'mistakes'];
-      await expect(dashboard.tickerItems).toHaveCount(keys.length);
-      for (const [i, key] of keys.entries()) {
-        await expect(dashboard.tickerItems.nth(i)).toHaveAttribute('data-key', key);
-      }
     },
   );
 

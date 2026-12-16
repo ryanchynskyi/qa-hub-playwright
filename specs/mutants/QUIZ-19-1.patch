@@ -1,14 +1,13 @@
 Comments are visible before the verdict.
-
 diff --git a/apps/web/src/views/QuestionCard.tsx b/apps/web/src/views/QuestionCard.tsx
-index 3c14d34..d14ae38 100644
+index c27950f8..772c244a 100644
 --- a/apps/web/src/views/QuestionCard.tsx
 +++ b/apps/web/src/views/QuestionCard.tsx
-@@ -183,6 +183,7 @@ export function QuestionCard({
+@@ -201,6 +201,7 @@ export function QuestionCard({
              </div>
-           </div>
-         )}
-+        {!a && actionsExtra}
-         <div className="qz-bar" data-state={a ? 'next' : 'skip'}>
-           {!a ? (
-             showSkip && (
+           )}
+           {compact && askedTag}
++          {!a && actionsExtra}
+           <h2 className="qh" data-testid="quiz-question-text" tabIndex={-1} ref={focusHeading}>
+             <Fmt text={q.text} />
+           </h2>

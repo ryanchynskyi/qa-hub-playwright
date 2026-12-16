@@ -57,7 +57,7 @@ export interface RegisterInput extends Credentials {
   remember?: boolean;
 }
 
-/** Body of POST /me/interviews; `date` is the user's local `YYYY-MM-DD`, tomorrow … today + 7. */
+/** Body of POST /me/interviews; `date` is the user's local `YYYY-MM-DD`, tomorrow … today + 14. */
 export interface InterviewInput {
   date: string;
   level: QuestionLevel;

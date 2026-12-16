@@ -71,16 +71,12 @@ test.describe('CRS-02 Course page', () => {
   test(
     'course-chapter-lessons equals articles plus Практика, Тест and Картки that exist',
     { tag: '@REQ-CRS-02' },
-    async ({ coursePage, course }) => {
+    async ({ page, coursePage, course }) => {
       // 1. Open /course/playwright as a guest; every todo and locked row carries its step count
       await coursePage.goto();
       await expect(coursePage.chapters).toHaveCount(course.length);
       const checked = course.filter((c) => c.position > 1);
-      // the rows must hold a chapter without Практика and one without Картки, or the formula is untested
-      expect(
-        checked.some((c) => c.code.length === 0),
-        'a checked row without code',
-      ).toBe(true);
+      // a row without Картки must be among them, or that part of the formula is untested
       expect(
         checked.some((c) => c.cards.length === 0),
         'a checked row without cards',
@@ -94,6 +90,14 @@ test.describe('CRS-02 Course page', () => {
       const first = chapterAt(course, 1).id;
       await expect(coursePage.chapter(first)).toHaveAttribute('data-state', 'current');
       await expect(coursePage.lessons(first)).toHaveCount(0);
+
+      // 3. On a phone the current row has the count too, and only this chapter has no Практика
+      expect(chapterAt(course, 1).code, 'the first chapter without code').toEqual([]);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(coursePage.lessons(first)).toHaveAttribute(
+        'data-value',
+        String(lessonCount(chapterAt(course, 1))),
+      );
     },
   );
 });

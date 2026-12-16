@@ -14,11 +14,14 @@ test.describe('app smoke', { tag: ['@smoke', '@prod-safe', '@responsive'] }, () 
   );
 
   test(
-    'an unknown route redirects to the dashboard',
+    'an unknown route shows the not-found page and keeps its URL',
     { tag: ['@REQ-GEN-06'] },
-    async ({ page, dashboard }) => {
+    async ({ page, dashboard, notFound }) => {
       await page.goto('no-such-page');
-      await expect(page).toHaveURL(/\/dash\/?$/);
+      await expect(notFound.root).toBeVisible();
+      await expect(page).toHaveURL(/\/no-such-page\/?$/);
+      await expect(dashboard.root).toHaveCount(0);
+      await notFound.homeLink.click();
       await expect(dashboard.root).toBeVisible();
     },
   );

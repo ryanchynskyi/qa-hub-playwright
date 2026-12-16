@@ -1,0 +1,14 @@
+The answer share shows from the first answer, not from the fifth.
+diff --git a/apps/api/src/routes/quiz.ts b/apps/api/src/routes/quiz.ts
+index e226ca49..fbd29d7a 100644
+--- a/apps/api/src/routes/quiz.ts
++++ b/apps/api/src/routes/quiz.ts
+@@ -58,7 +58,7 @@ async function questionStat(
+         update: { answered: { increment: 1 }, correct: { increment: correct ? 1 : 0 } },
+       })
+     : await db.questionStat.findUnique({ where: { questionId } });
+-  if (!row || row.answered < QUESTION_STAT_MIN) return undefined;
++  if (!row) return undefined;
+   return { answered: row.answered, pct: Math.round((row.correct / row.answered) * 100) };
+ }
+ 

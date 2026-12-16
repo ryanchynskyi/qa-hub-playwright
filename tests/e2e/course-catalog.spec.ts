@@ -5,19 +5,22 @@ import { chapterAt, completeChapter } from '../../src/helpers/course';
 import type { SoonKey } from '../../src/pages/course-catalog-page';
 
 // The chip keys of test-ids.md "Courses", compared as a set (the DOM order differs: A2).
-const SOON_KEYS: SoonKey[] = ['cypress', 'selenium', 'typescript', 'sql', 'appium'];
+const SOON_KEYS: SoonKey[] = ['cypress', 'selenium', 'typescript', 'appium'];
+
+const COURSES = ['playwright', 'api', 'qa-fundamentals', 'sql', 'pentest'];
 
 test.describe('CRS-01 Catalog', () => {
   test(
-    'Guest catalog: two cards, not-started count line',
+    'Guest catalog: five cards, not-started count line',
     { tag: '@REQ-CRS-01' },
     async ({ courses, course }) => {
       // 1. Open /course as a guest with empty storage; N = chapters of the Playwright course
       await courses.goto();
       await expect(courses.root).toBeVisible();
-      await expect(courses.cards).toHaveCount(2);
-      await expect(courses.cards.nth(0)).toHaveAttribute('data-key', 'playwright');
-      await expect(courses.cards.nth(1)).toHaveAttribute('data-key', 'api');
+      await expect(courses.cards).toHaveCount(COURSES.length);
+      for (const [i, key] of COURSES.entries()) {
+        await expect(courses.cards.nth(i)).toHaveAttribute('data-key', key);
+      }
       await expect(courses.chapters('playwright')).toHaveAttribute(
         'data-value',
         String(course.length),
@@ -30,7 +33,7 @@ test.describe('CRS-01 Catalog', () => {
       // not started: no bar, the count line instead
       await expect(courses.bar('playwright')).toHaveCount(0);
 
-      // 2. Read the cta of both cards
+      // 2. Read the cta of the Playwright and API cards
       await expect(courses.cta('playwright')).toHaveAttribute('data-state', 'start');
       await expect(courses.cta('api')).toHaveAttribute('data-state', 'start');
       // the API card's chapter count lives in the app code: it equals its own bar total
@@ -61,7 +64,7 @@ test.describe('CRS-01 Catalog', () => {
         String(course.length),
       );
 
-      // 2. Read the cta of both cards
+      // 2. Read the cta of the Playwright and API cards
       await expect(courses.cta('playwright')).toHaveAttribute('data-state', 'continue');
       await expect(courses.cta('api')).toHaveAttribute('data-state', 'start');
       await expect(courses.progress('api')).toHaveAttribute('data-value', '0');

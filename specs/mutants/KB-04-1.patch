@@ -1,0 +1,14 @@
+A guest's second read of an article earns XP again.
+diff --git a/apps/web/src/progress/guest-store.ts b/apps/web/src/progress/guest-store.ts
+index 5ec23313..5940d5fa 100644
+--- a/apps/web/src/progress/guest-store.ts
++++ b/apps/web/src/progress/guest-store.ts
+@@ -483,7 +483,7 @@ export class GuestStore implements ProgressRepo {
+   ): Promise<ActivityResult> {
+     const s = this.withCurrentTimeZone(this.state);
+     const at = this.now();
+-    const already = articleId in s.articlesRead;
++    const already = false;
+     const inCourse = !course || !!s.courses[course]?.articlesRead[articleId];
+     return this.record(
+       {

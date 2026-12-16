@@ -11,6 +11,7 @@ export interface GuestState {
   questions: Record<string, unknown>;
   cards: Record<string, CardState>;
   stats?: { totalXp: number };
+  xpLog: { reason: string; refId?: string; amount: number }[];
 }
 
 const read = (page: Page, key: string): Promise<GuestState | null> =>

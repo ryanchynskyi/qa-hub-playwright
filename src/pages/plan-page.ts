@@ -17,9 +17,6 @@ export class PlanPage {
   readonly interview: Locator;
   /** «Хвилин на день»: `data-value` = minutes. */
   readonly minutes: Locator;
-  /** «Завдань на день»: `data-value` = the daily task count. */
-  readonly tasks: Locator;
-  readonly bonus: Locator;
   /** The round: `data-key` = date, `data-kind="cards"` on the card step. */
   readonly run: Locator;
   readonly result: Locator;
@@ -34,8 +31,6 @@ export class PlanPage {
     this.dayList = page.getByTestId('plan-day-list').getByTestId('plan-day');
     this.interview = page.getByTestId('plan-interview');
     this.minutes = page.getByTestId('plan-minutes');
-    this.tasks = page.getByTestId('plan-tasks');
-    this.bonus = page.getByTestId('plan-bonus');
     this.run = page.getByTestId('plan-run');
     this.result = page.getByTestId('plan-result');
     this.resultPercent = page.getByTestId('plan-result-percent');
@@ -48,7 +43,6 @@ export class PlanPage {
   /** `▭ N` on a regular day other than today (`data-value` = cards); the «Фініш» row has none. */
   dayCards = (date: string) => this.day(date).getByTestId('plan-day-cards');
   minutesOption = (value: 15 | 30 | 60) => byTestId(this.page, 'plan-minutes-opt', value);
-  tasksOption = (value: 3 | 4 | 5) => byTestId(this.page, 'plan-tasks-opt', value);
   /** Today's «Тест» / «Картки» rows (links); `data-state` todo/done. */
   step = (key: 'test' | 'cards') => byTestId(this.page, 'plan-step', key);
 

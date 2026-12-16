@@ -1,10 +1,9 @@
 A signed-in answer is handled as a guest answer.
-
 diff --git a/apps/api/src/routes/quiz.ts b/apps/api/src/routes/quiz.ts
-index 2dad089..112f299 100644
+index e226ca49..1dc75683 100644
 --- a/apps/api/src/routes/quiz.ts
 +++ b/apps/api/src/routes/quiz.ts
-@@ -38,7 +38,7 @@ export const quizRoutes: FastifyPluginAsync = async (app) => {
+@@ -74,7 +74,7 @@ export const quizRoutes: FastifyPluginAsync = async (app) => {
      { config: { rateLimit: { max: 120, timeWindow: '1 minute' } } },
      async (req, reply) => {
        const body = checkAnswerSchema.parse(req.body);
@@ -12,4 +11,4 @@ index 2dad089..112f299 100644
 +      const userId = (await app.optionalUser(req)) && null;
        const q = await app.db.question.findUnique({
          where: { id: body.questionId },
-         select: { correctIndex: true, explanation: true, options: true },
+         select: { correctIndex: true, explanation: true, options: true, optionNotes: true },

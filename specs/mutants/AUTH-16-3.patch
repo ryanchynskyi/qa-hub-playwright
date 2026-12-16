@@ -1,11 +1,10 @@
 Changing the password does not check the current one.
-
 diff --git a/apps/api/src/routes/account.ts b/apps/api/src/routes/account.ts
-index c8d2322..ecbd0c0 100644
+index fff88233..7477efdb 100644
 --- a/apps/api/src/routes/account.ts
 +++ b/apps/api/src/routes/account.ts
-@@ -48,7 +48,7 @@ export const accountRoutes: FastifyPluginAsync = async (app) => {
-       const body = changePasswordSchema.parse(req.body);
+@@ -49,7 +49,7 @@ export const accountRoutes: FastifyPluginAsync = async (app) => {
+       assertPasswordAllowed(body.newPassword);
        const user = await app.db.user.findUniqueOrThrow({ where: { id: userId } });
        if (user.passwordHash) {
 -        if (!body.currentPassword || !(await verify(user.passwordHash, body.currentPassword))) {

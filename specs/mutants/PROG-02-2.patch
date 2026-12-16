@@ -1,0 +1,14 @@
+A new day keeps yesterday's number of tasks, not the chosen count.
+diff --git a/apps/api/src/progress/service.ts b/apps/api/src/progress/service.ts
+index 276ae1f..4822f64 100644
+--- a/apps/api/src/progress/service.ts
++++ b/apps/api/src/progress/service.ts
+@@ -333,7 +333,7 @@ export class ProgressService {
+         tx,
+         userId,
+         now,
+-        user.dailyTaskCount,
++        current?.tasks.length ?? user.dailyTaskCount,
+         user.focusTopics,
+         this.planTaskOf(ctx),
+       );

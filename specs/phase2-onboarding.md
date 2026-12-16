@@ -1,5 +1,14 @@
 # Phase 2: onboarding (focus wizard, skip, dashboard tour)
 
+## Update 2026-12-16: the app's changes since 2026-11-22 (issue #78)
+
+Wins over everything below.
+
+- The tour and the quick start are gone: suite 3 and GEN-14 are dropped (owner decision).
+- Step 1 folds the topics: click `focus-own-toggle` before `focus-topic`. `focus-skip` is on both
+  steps.
+- `focus-summary` is gone; the saved topics show on the profile (`profile-focus-topics`).
+
 ## Update 2026-11-20: redesign (app `develop`, PR #118)
 
 Wins over the text below. The wizard has two steps: topics (`focus-topic`, `focus-next` disabled

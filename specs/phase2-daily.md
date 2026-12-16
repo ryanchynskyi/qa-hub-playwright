@@ -1,5 +1,13 @@
 # Phase 2 — Daily tasks
 
+## Update 2026-12-16: the app's changes since 2026-11-22 (issue #78)
+
+Wins over everything below.
+
+- Daily tasks have no UI since 2026-12-03 (owner decision: API only). UI scenarios 1–6 and
+  `tests/e2e/daily.spec.ts` are gone; `tests/api/daily.spec.ts` covers the rules, and
+  `tests/clock/daily-count.spec.ts` covers the next-day half of scenario 5.
+
 ## Corrections by the main session (win over the text below)
 
 Checked against $APP_DIR packages/shared/src/engine/daily-tasks.ts. Prerequisites are done, except

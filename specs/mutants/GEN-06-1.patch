@@ -1,0 +1,14 @@
+An unknown URL renders the dashboard instead of the not-found page.
+diff --git a/apps/web/src/main.tsx b/apps/web/src/main.tsx
+index dba90b78..f4bcad1a 100644
+--- a/apps/web/src/main.tsx
++++ b/apps/web/src/main.tsx
+@@ -183,7 +183,7 @@ const routes: RouteObject[] = [
+           { path: 'admin', lazy: views.admin },
+           { path: 'projects', lazy: views.projects },
+           // An unknown address says so (the old silent jump to /dash hid typos and dead links).
+-          { path: '*', lazy: views.notFound },
++          { path: '*', lazy: views.dash },
+         ],
+       },
+     ],
