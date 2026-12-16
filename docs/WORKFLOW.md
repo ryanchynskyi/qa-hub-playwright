@@ -293,7 +293,8 @@ Umami під Playwright не шле нічого двічі: апка вимик
 ## 4. Агенти: як фреймворк росте
 
 Згенеровані `npx playwright init-agents --loop=claude`. Працюють через MCP-сервер
-`playwright-test` (`.mcp.json`), який дає їм браузер і раннер тестів.
+`playwright-test` (`.mcp.json`), який дає їм браузер і раннер тестів. Браузер працює у фоні
+(`--headless`); щоб побачити кроки агента, прибери прапорець.
 Planner і generator стартують з seed лише з `project: "desktop"`: без нього MCP бере перший
 проєкт конфігу (`api`), а там seed немає ("seed test not found", агент лишається без браузера).
 Для телефонного макета — `project: "phone"`: seed має тег `@responsive`, бо tablet і phone
