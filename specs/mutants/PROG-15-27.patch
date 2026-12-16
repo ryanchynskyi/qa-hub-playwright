@@ -1,0 +1,14 @@
+A focus does not narrow the readiness number.
+diff --git a/apps/web/src/views/Dashboard.tsx b/apps/web/src/views/Dashboard.tsx
+index 9aad6cc8..c8690384 100644
+--- a/apps/web/src/views/Dashboard.tsx
++++ b/apps/web/src/views/Dashboard.tsx
+@@ -97,7 +97,7 @@ export function Dashboard() {
+     const skills = topicSkills(scoped, progress, now).sort(
+       (a, b) => Number(b.tested) - Number(a.tested) || a.skill - b.skill,
+     );
+-    const readiness = readinessScore(skills);
++    const readiness = readinessScore(topicSkills(catalog, progress, now));
+     let questions = 0;
+     let correct = 0;
+     let answered = 0;

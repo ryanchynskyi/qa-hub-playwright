@@ -1,7 +1,7 @@
 import { expect, test } from '../../src/fixtures';
 import { localDate } from '../../src/helpers/data';
 import { interviewOver } from '../../src/helpers/interview';
-import { singleSectionTopics } from '../../src/helpers/runs';
+import { finishRun, singleSectionTopics } from '../../src/helpers/runs';
 
 // spec: specs/phase2-dashboard.md
 // seed: tests/seed.spec.ts
@@ -13,6 +13,7 @@ test.describe('GEN-17 start checklist', () => {
     async ({ dashboard }) => {
       // 1. As a guest on the default seed open /dash
       await dashboard.goto();
+      await expect(dashboard.title).toBeVisible();
       await expect(dashboard.start).toHaveAttribute('data-value', '0');
       await expect(dashboard.startCount).toHaveText(/0\D+3/);
 
@@ -46,7 +47,7 @@ test.describe('GEN-17 start checklist', () => {
   );
 
   test(
-    'an account newcomer sees the checklist, no add-date tile, and the quiz step starts a quiz',
+    'an account newcomer sees the checklist, no add-date tile, and the quiz step opens the section picker',
     { tag: ['@REQ-GEN-17'] },
     async ({ authedPage, catalog, dashboard, quiz }) => {
       // 1. A fresh account opens /dash
@@ -148,17 +149,23 @@ test.describe('GEN-17 start checklist', () => {
       const { topicId } = singleSectionTopics(catalog)[0]!;
       await interviewOver(api, user.token, catalog, topicId);
       const { questionIds } = await api.startPlanDay(user.token, today);
-      for (const id of questionIds) await api.checkAnswer(id, 0, user.token);
+      for (const id of questionIds) {
+        await api.checkAnswer(id, await api.correctIndex(id), user.token);
+      }
       await signIn(user);
       await dashboard.goto();
       await expect(dashboard.start).toHaveAttribute('data-value', '1');
       await expect(dashboard.cta).toHaveAttribute('data-state', 'plan');
 
-      // 2. Finish the day and reload
+      // 2. Finish the day and reload: its answers fill the statistics
       await api.finishPlanDay(user.token, today);
       await dashboard.goto();
       await expect(dashboard.readiness).toBeVisible();
       await expect(dashboard.start).toHaveCount(0);
+      await expect(dashboard.accuracy).toHaveAttribute('data-value', '100');
+      await expect(dashboard.practiceDays).toHaveAttribute('data-value', '1');
+      await expect(dashboard.topics).toHaveAttribute('data-value', '1');
+      expect(await dashboard.topicTable()).toEqual([[topicId, 100, false]]);
       await expect(dashboard.day(today)).toHaveAttribute('data-state', 'done');
       await expect(dashboard.cta).toHaveAttribute('data-state', 'weak');
     },
@@ -206,6 +213,25 @@ test.describe('GEN-17 start checklist', () => {
         await expect(authedPage).toHaveURL(/\/dash\?focus=edit$/);
         await expect(focus.setup).toBeInViewport({ ratio: 1 });
         await expect(focus.heading).toBeFocused();
+      },
+    );
+
+    test(
+      'after the first quiz the focus setup sits below the title and the action, which is on the first screen',
+      { tag: ['@REQ-GEN-17', '@responsive'] },
+      async ({ signIn, user, api, catalog, dashboard, focus }) => {
+        const { sectionId } = singleSectionTopics(catalog)[0]!;
+        await finishRun(api, user.token, sectionId, { right: 3, wrong: 2 });
+        await signIn(user);
+        await dashboard.goto();
+        await expect(dashboard.readiness).toBeVisible();
+        await expect(focus.setup).toBeVisible();
+        await expect(dashboard.ctaGo).toBeInViewport({ ratio: 1 });
+        const titleBox = await dashboard.title.boundingBox();
+        const ctaBox = await dashboard.cta.boundingBox();
+        const setupBox = await focus.setup.boundingBox();
+        expect(ctaBox!.y).toBeGreaterThan(titleBox!.y);
+        expect(setupBox!.y).toBeGreaterThanOrEqual(ctaBox!.y + ctaBox!.height);
       },
     );
   });

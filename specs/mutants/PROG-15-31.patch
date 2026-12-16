@@ -1,0 +1,14 @@
+The focus ignores its level.
+diff --git a/apps/web/src/views/Dashboard.tsx b/apps/web/src/views/Dashboard.tsx
+index 9aad6cc8..bf5fe852 100644
+--- a/apps/web/src/views/Dashboard.tsx
++++ b/apps/web/src/views/Dashboard.tsx
+@@ -92,7 +92,7 @@ export function Dashboard() {
+   const view = useMemo(() => {
+     if (!catalog) return null;
+     // With a focus on, every number below counts only the focus topics and level.
+-    const scoped = focus ? focusCatalog(catalog, focus) : catalog;
++    const scoped = focus ? focusCatalog(catalog, { ...focus, level: 'senior' }) : catalog;
+     // Weakest first, like a failing test report; untested topics (no signal yet) go last.
+     const skills = topicSkills(scoped, progress, now).sort(
+       (a, b) => Number(b.tested) - Number(a.tested) || a.skill - b.skill,

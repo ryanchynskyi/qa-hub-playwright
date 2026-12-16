@@ -48,8 +48,12 @@ These win over the rest of the plan. Checked against the app at `320dde4e`.
   delete is `/quiz/<that section>?quick=1`.
 - 3.4: `breakApi` before `dashboard.goto()`; with `authedPage` the plan was already asked once, which
   a full load forgets.
-- 3.5 is dropped: the plan query never goes stale (`staleTime: Infinity`), so going back home sends
-  no request. It moves to Ideas, with the `/plan` minutes change of DASH-052.
+- 3.5 stays: the plan query is stale at once, so every visit of the home asks again. The assertion
+  comes on the visit after the failed one, when the failure is already known. New 3.6 (DASH-052):
+  60 minutes picked on `/plan` change the number of questions in the action of the home.
+- New 2.15 (DASH-043, DASH-047): the exact readiness number, over all topics and in a focus. 1.6 also
+  reads the statistics a plan day fills (DASH-050); new 1.9 is the order of DASH-054 after the
+  checklist, on every layout.
 - No API tests: `tests/api/plan.spec.ts`, `import.spec.ts` and `quiz-progress.spec.ts` own those
   endpoints.
 

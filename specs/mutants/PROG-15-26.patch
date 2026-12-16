@@ -1,0 +1,14 @@
+The readiness block always shows 0.
+diff --git a/apps/web/src/views/Dashboard.tsx b/apps/web/src/views/Dashboard.tsx
+index 9aad6cc8..8982902d 100644
+--- a/apps/web/src/views/Dashboard.tsx
++++ b/apps/web/src/views/Dashboard.tsx
+@@ -129,7 +129,7 @@ export function Dashboard() {
+     shouldPromptStreak(currentStreak(stats, today, restDates(player)), dayDone);
+   // With a plan the number is the server's (the interview's level), not the focus formula.
+   const planned = plan && !short ? plan : null;
+-  const number = planned ? planned.readiness.value : Math.round(view.readiness * 100);
++  const number = planned ? planned.readiness.value : 0;
+   const noticeOn =
+     !!planned?.missed &&
+     !planned.todayOverride &&

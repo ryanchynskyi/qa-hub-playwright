@@ -1,11 +1,17 @@
 import type { ApiClient } from '../../src/api/client';
 import {
+  Hardest,
   HARDEST_MAX_ROWS,
   HARDEST_MIN_ANSWERS,
   HARDEST_MIN_PAGE_ROWS,
 } from '../../src/api/schemas';
 import { expect, test } from '../../src/fixtures';
-import { answerAs, listedQuestions, overfillHardest } from '../../src/helpers/hardest';
+import {
+  answerAs,
+  listedQuestions,
+  overfillHardest,
+  OWN_QUESTIONS,
+} from '../../src/helpers/hardest';
 
 // The statistics are global and outlive the accounts, so a test looks only at its own questions.
 // Nobody's right answers keep them at 0 %, the top of the list, which holds at most 100 rows.
@@ -20,8 +26,12 @@ test.describe('GET /stats/hardest', { tag: ['@REQ-QUIZ-21'] }, () => {
     crowd,
   }) => {
     // Not from the ends of the catalog: the other tests here answer those questions.
-    // shortcut: a random question is untouched almost always; stack:reset if it is not
-    const ids = listedQuestions(catalog).slice(HARDEST_MAX_ROWS + 1, -HARDEST_MIN_PAGE_ROWS);
+    // shortcut: a random question is untouched almost always, and each run leaves one more at 7 %
+    // (the list holds 100); stack:reset if it fails after many runs
+    const ids = listedQuestions(catalog).slice(
+      HARDEST_MAX_ROWS + 1,
+      -(HARDEST_MIN_PAGE_ROWS + OWN_QUESTIONS),
+    );
     const id = ids[Math.floor(Math.random() * ids.length)]!;
     await answerAs(api, crowd.slice(0, HARDEST_MIN_ANSWERS - 1), id, 2);
     expect(await rowsOf(api, [id])).toEqual([]);
@@ -49,13 +59,15 @@ test.describe('GET /stats/hardest', { tag: ['@REQ-QUIZ-21'] }, () => {
     await answerAs(api, crowd.slice(0, HARDEST_MIN_ANSWERS), fewer);
     const rows = await rowsOf(api, [fewer, more, easier]);
     expect(rows.map((row) => row.questionId)).toEqual([more, fewer, easier]);
-    expect(rows.map((row) => row.correctPct)).toEqual([0, 0, 32]);
+    // A parallel copy of this test may be half-way through its answers to `easier`.
+    expect(rows.slice(0, 2).map((row) => row.correctPct)).toEqual([0, 0]);
+    expect(rows[2]!.correctPct).toBeGreaterThan(0);
   });
 
   test('a «find the bug» question is never listed', async ({ api, catalog, crowd }) => {
     const review = catalog.sections.find((section) => section.codeReview)!.id;
     const bug = catalog.questions.find((q) => q.sectionId === review)!.id;
-    const listed = listedQuestions(catalog).at(-4)!;
+    const listed = listedQuestions(catalog).at(-OWN_QUESTIONS)!;
     await answerAs(api, crowd, bug);
     await answerAs(api, crowd, listed);
     expect((await rowsOf(api, [bug, listed])).map((row) => row.questionId)).toEqual([listed]);
@@ -69,8 +81,11 @@ test.describe('GET /stats/hardest', { tag: ['@REQ-QUIZ-21'] }, () => {
   });
 
   test('anyone may read it, and it is cached for an hour', async ({ api }) => {
+    const before = Date.now();
     const res = await api.raw.get('stats/hardest');
     expect(res.status()).toBe(200);
+    const { updatedAt } = Hardest.parse(await res.json());
+    expect(Date.parse(updatedAt)).toBeGreaterThanOrEqual(before);
     expect(res.headers()['cache-control']).toBe('public, max-age=3600');
   });
 });

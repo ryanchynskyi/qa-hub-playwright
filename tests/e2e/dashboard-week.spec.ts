@@ -31,6 +31,7 @@ test.describe('PROG-15 the week on the home', () => {
       // 2. The tiles show the numbers and lead to /stats
       await expect(dashboard.accuracy).toHaveText(/53\s?%/);
       await expect(dashboard.accuracy).toHaveAttribute('href', '/stats');
+      await expect(dashboard.practiceDays).toHaveText(/3\D+7/);
       await expect(dashboard.practiceDays).toHaveAttribute('href', '/stats');
     },
   );
@@ -134,6 +135,8 @@ test.describe('PROG-15 the week on the home', () => {
         [topic(catalog, 5).topicId, 69, false],
         [topic(catalog, 2).topicId, 60, true],
       ]);
+      // The row shows its own percent, not the week's (74)
+      await expect(dashboard.topicRows.first()).toContainText(/80\s?%/);
     },
   );
 
@@ -200,6 +203,7 @@ test.describe('PROG-15 the week on the home', () => {
         [first.topicId, 50, true],
       ]);
       await expect(dashboard.cta).toHaveAttribute('data-state', 'weak');
+      await expect(dashboard.cta).toContainText(second.name);
       await expect(dashboard.ctaGo).toHaveAttribute('href', `/quiz/${second.id}?quick=1`);
 
       // 2. The action opens the quiz of the second section
@@ -378,12 +382,48 @@ test.describe('PROG-15 the week on the home', () => {
       expect(await dashboard.topicTable()).toEqual([[strong.topicId, 80, false]]);
       await expect(dashboard.ctaGo).toHaveAttribute('href', `/quiz/${strong.sectionId}?quick=1`);
 
-      // 3. The why-panel lists the focus topic only, over fewer questions than the catalog has
+      // 3. The why-panel lists the focus topic only
       await whyPanel.show();
       await expect(whyPanel.topics).toHaveCount(1);
       await expect(whyPanel.topics.first()).toHaveAttribute('data-key', strong.topicId);
-      const total = Number(await whyPanel.total.getAttribute('data-value'));
-      expect(total).toBeLessThan(catalog.questions.length);
+    },
+  );
+
+  test(
+    'the readiness number averages all topics; a focus counts only its topic up to its level',
+    { tag: ['@REQ-PROG-15'] },
+    async ({ signIn, user, api, catalog, dashboard, focus, whyPanel }) => {
+      const questionsOf = (id: string) => catalog.questions.filter((q) => q.sectionId === id);
+      // A small topic needs fewer answers for a number above 0 over the whole catalog. Of the first
+      // ones: the focus setup folds the topics after the tenth.
+      const { topicId, sectionId } = singleSectionTopics(catalog)
+        .slice(0, 6)
+        .sort((a, b) => questionsOf(a.sectionId).length - questionsOf(b.sectionId).length)[0]!;
+      const all = questionsOf(sectionId);
+      const upToMiddle = all.filter((q) => q.level !== 'senior');
+      const right = Math.ceil(all.length * 0.6);
+      const answered = (await api.questions(sectionId)).slice(0, right).map((q) => q.id);
+      const rightUpToMiddle = upToMiddle.filter((q) => answered.includes(q.id)).length;
+
+      // 1. Only right answers. Half of a topic is the quiz, half is Recall (nothing rated here)
+      await finishRun(api, user.token, sectionId, { right, wrong: 0 });
+      await signIn(user);
+      await dashboard.goto();
+      const overAll = Math.round((50 * right) / all.length / catalog.topics.length);
+      expect(overAll).toBeGreaterThan(0);
+      await expect(dashboard.readiness).toHaveAttribute('data-value', String(overAll));
+      await expect(dashboard.readinessNumber).toHaveText(String(overAll));
+
+      // 2. A focus on that topic, level middle: the number and the panel count only its questions
+      await focus.setupOpen.click();
+      await focus.toLevelStep(topicId);
+      await focus.level('middle').click();
+      await focus.save.click();
+      const inFocus = String(Math.round((50 * rightUpToMiddle) / upToMiddle.length));
+      await expect(dashboard.readinessNumber).toHaveText(inFocus);
+      await whyPanel.show();
+      await expect(whyPanel.root).toHaveAttribute('data-value', inFocus);
+      await expect(whyPanel.total).toHaveAttribute('data-value', String(upToMiddle.length));
     },
   );
 });

@@ -22,7 +22,8 @@ test.describe('/questions/hardest', { tag: ['@REQ-QUIZ-21'] }, () => {
     await expect(hardest.updated).toHaveAttribute('data-value', updatedAt.slice(0, 10));
     expect(await hardest.items()).toEqual(items);
 
-    const { questionId, correctPct } = items[0]!;
+    const { questionId, correctPct, answered } = items[0]!;
+    await expect(hardest.answers(questionId)).toContainText(String(answered));
     await expect(hardest.pct(questionId)).toHaveText(new RegExp(`^${correctPct}\\s?%`));
     const { sectionId } = catalog.questions.find((q) => q.id === questionId)!;
     const { topicId } = catalog.sections.find((section) => section.id === sectionId)!;
@@ -50,8 +51,7 @@ test.describe('/questions/hardest', { tag: ['@REQ-QUIZ-21'] }, () => {
   });
 
   test('the question hub links to the page', async ({ page, hardest }) => {
-    await page.goto('questions');
-    await hardest.hubLink.click();
+    await hardest.openFromHub();
     await expect(page).toHaveURL(/\/questions\/hardest$/);
     await expect(hardest.root).toHaveAttribute('data-state', 'list');
   });

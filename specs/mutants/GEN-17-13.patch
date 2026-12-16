@@ -1,0 +1,15 @@
+A finished plan day leaves the statistics empty.
+diff --git a/apps/api/src/progress/service.ts b/apps/api/src/progress/service.ts
+index 276ae1f2..40a6736a 100644
+--- a/apps/api/src/progress/service.ts
++++ b/apps/api/src/progress/service.ts
+@@ -1204,9 +1204,6 @@ export class ProgressService {
+           create: { userId, sectionId, week, answered: s.n, correct: s.y },
+           update: { answered: { increment: s.n }, correct: { increment: s.y } },
+         });
+-        await tx.quizAttempt.create({
+-          data: { userId, sectionId, answered: s.n, correct: s.y, at: new Date(now) },
+-        });
+         await this.trimAttempts(tx, userId, sectionId);
+       }
+ 

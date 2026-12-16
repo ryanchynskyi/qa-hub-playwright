@@ -14,6 +14,7 @@ export class DashboardPage {
   readonly startSteps: Locator;
   /** The readiness block; with `accuracy`, `practiceDays` and `topics` it is the statistics. */
   readonly readiness: Locator;
+  readonly readinessNumber: Locator;
   /** Quiz accuracy of the last 7 local days; `data-value` is empty (text «—») without answers. */
   readonly accuracy: Locator;
   /** Distinct days with practice in the last 7. */
@@ -52,6 +53,7 @@ export class DashboardPage {
     this.startCount = page.getByTestId('dash-start-count');
     this.startSteps = page.getByTestId('dash-start-step');
     this.readiness = page.getByTestId('dash-ready');
+    this.readinessNumber = page.getByTestId('dash-readiness');
     this.accuracy = page.getByTestId('dash-acc');
     this.practiceDays = page.getByTestId('dash-days');
     this.topics = page.getByTestId('dash-topics');

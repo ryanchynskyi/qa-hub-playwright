@@ -55,6 +55,12 @@ export class HardestPage {
     return Hardest.parse(await response.json());
   }
 
+  /** Opens the page from the question hub, `/questions`. */
+  async openFromHub(): Promise<void> {
+    await this.page.goto('questions');
+    await this.hubLink.click();
+  }
+
   /**
    * From now on this page gets only the first `count` rows of the real list: the statistics are
    * shared and only grow, so a short list cannot be arranged through the API.

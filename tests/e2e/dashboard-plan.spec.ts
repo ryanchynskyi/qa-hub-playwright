@@ -1,7 +1,7 @@
 import { expect, test } from '../../src/fixtures';
 import { localDate } from '../../src/helpers/data';
 import { interviewOver } from '../../src/helpers/interview';
-import { breakApi } from '../../src/helpers/network';
+import { breakApi, recordApiRequests } from '../../src/helpers/network';
 import { finishRun, importRuns, singleSectionTopics } from '../../src/helpers/runs';
 
 // spec: specs/phase2-dashboard.md
@@ -129,6 +129,67 @@ test.describe('PLAN-14 the plan on the home', () => {
       await expect(dashboard.dateRow).toBeFocused();
       await expect(dashboard.planError).toHaveCount(0);
       await expect(dashboard.cta).toHaveAttribute('data-state', 'plan');
+    },
+  );
+
+  test(
+    'a failed refresh keeps the last plan and shows no error',
+    { tag: ['@REQ-PLAN-14'] },
+    async ({ page, signIn, user, api, catalog, dashboard, shell }) => {
+      // 1. The home has loaded the plan; from now on the plan request fails
+      const { topicId, sectionId } = singleSectionTopics(catalog)[0]!;
+      await finishRun(api, user.token, sectionId, { right: 2, wrong: 3 });
+      await interviewOver(api, user.token, catalog, topicId);
+      await signIn(user);
+      await dashboard.goto();
+      await expect(dashboard.dateRow).toBeVisible();
+      await breakApi(page, 'me/plan', 500);
+      const sent = recordApiRequests(page, 'me/plan');
+
+      // 2. Away and back: the home asks again, and once more after the failure
+      await shell.open('profile');
+      await shell.open('dash');
+      await expect.poll(() => sent.length).toBeGreaterThanOrEqual(2);
+
+      // 3. The next visit starts with the failure already known
+      await shell.open('profile');
+      await shell.open('dash');
+      await expect(dashboard.dateRow).toBeVisible();
+      await expect(dashboard.cta).toHaveAttribute('data-state', 'plan');
+      await expect(dashboard.planError).toHaveCount(0);
+    },
+  );
+
+  test(
+    'changing the minutes on /plan resizes the plan action on the home',
+    { tag: ['@REQ-PLAN-14'] },
+    async ({ page, signIn, user, api, catalog, dashboard, plan, shell }) => {
+      const { topicId, sectionId } = singleSectionTopics(catalog)[0]!;
+      /** The action names today's questions as a number of its own. */
+      const questionsToday = async () =>
+        new RegExp(`(^|\\D)${(await api.plan(user.token)).days[0]!.size}(\\D|$)`);
+
+      // 1. 15 minutes a day
+      await finishRun(api, user.token, sectionId, { right: 2, wrong: 3 });
+      await interviewOver(api, user.token, catalog, topicId);
+      await signIn(user);
+      await dashboard.goto();
+      const before = await questionsToday();
+      await expect(dashboard.cta).toContainText(before);
+
+      // 2. 60 minutes on /plan, opened from the home
+      await dashboard.dateRow.click();
+      await expect(page).toHaveURL(/\/plan$/);
+      await plan.minutesOption(60).click();
+      await expect(plan.minutes).toHaveAttribute('data-value', '60');
+
+      // 3. Home through the navigation
+      await shell.open('dash');
+      const after = await questionsToday();
+      expect(after).not.toEqual(before);
+      await expect(dashboard.cta).toContainText(after);
+      await expect(dashboard.cta).not.toContainText(before);
+      await expect(dashboard.ctaGo).toHaveAttribute('href', `/plan/day?d=${localDate(0)}`);
     },
   );
 });
