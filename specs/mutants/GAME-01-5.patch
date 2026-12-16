@@ -1,14 +1,14 @@
-The English site opens the games hub.
+The English hub has Ukrainian card texts.
 diff --git a/apps/web/src/views/Games.tsx b/apps/web/src/views/Games.tsx
-index cd682ce3..2b52bc4d 100644
+index bd92aace..c60f8844 100644
 --- a/apps/web/src/views/Games.tsx
 +++ b/apps/web/src/views/Games.tsx
-@@ -93,7 +93,7 @@ export function Games() {
-   const t = useT();
-   const lang = useLang();
-   const h = t.game.hub;
--  if (lang === 'en') return <Navigate to="/dash" replace />;
-+  if (false) return <Navigate to="/dash" replace />;
-   const s = t.sqlEntry.game;
-   const keys: Key[] = ['bughunt', 'codereview', 'sql'];
-   const to: Record<Key, string> = { bughunt: '/bug', codereview: '/pr', sql: '/sql' };
+@@ -124,7 +124,7 @@ export function Games() {
+               <div className="hd">
+                 <span className="bh-kicker">{kicker[k]}</span>
+                 <h2>{title[k]}</h2>
+-                <p>{text[k]}</p>
++                <p>{text[k]} українською</p>
+               </div>
+               <Link
+                 to={to[k]}

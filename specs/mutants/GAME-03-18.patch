@@ -1,0 +1,14 @@
+The English code review keeps a progress of its own.
+diff --git a/apps/web/src/lib/codereview.ts b/apps/web/src/lib/codereview.ts
+index ee2d9b9c..042eb7f6 100644
+--- a/apps/web/src/lib/codereview.ts
++++ b/apps/web/src/lib/codereview.ts
+@@ -4,7 +4,7 @@ import { useLang } from '../i18n';
+ import { parseLevelRows, withLevelRun, type LevelProgress } from './level-progress';
+ import { createStore } from './stores';
+ 
+-const KEY = 'qa-hub-codereview-v1';
++const KEY = window.location.pathname.startsWith('/en') ? 'qa-hub-codereview-en' : 'qa-hub-codereview-v1';
+ 
+ /** Same shape as the bug hunt's, without a daily run. */
+ export interface CodeProgress {

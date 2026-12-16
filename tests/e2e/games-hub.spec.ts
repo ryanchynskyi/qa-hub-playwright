@@ -1,6 +1,7 @@
 // spec: specs/phase2-games.md
 // seed: tests/seed.spec.ts
 import { expect, test } from '../../src/fixtures';
+import { CYRILLIC } from '../../src/helpers/data';
 
 const KEYS = ['bughunt', 'codereview', 'sql'];
 
@@ -116,25 +117,53 @@ test.describe('Games hub', () => {
     test.use({ lang: 'en' });
 
     test(
-      'the English site has no games section',
+      'the rail entry opens the English hub, and each card its game in English',
       { tag: ['@REQ-GAME-01'] },
-      async ({ page, shell }) => {
-        // 1. Open /en/dash on desktop
+      async ({ page, games, shell, bugHunt, codeReview, sql }) => {
+        // 1. Open /en/dash on desktop and click nav-games
         await page.goto('en/dash');
-        await expect(shell.link('leaderboard')).toBeVisible();
-        await expect(shell.link('games')).toHaveCount(0);
+        await expect(shell.link('games')).toBeVisible();
+        await shell.open('games');
+        await expect(page).toHaveURL(/\/en\/games$/);
+        await expect.poll(async () => (await games.cardBoxes()).map((c) => c.key)).toEqual(KEYS);
+        await expect(games.root).not.toHaveText(CYRILLIC);
 
-        // 2. Open /en/games
+        // 2. Click games-open[data-key=bughunt]
+        await games.openLink('bughunt').click();
+        await expect(page).toHaveURL(/\/en\/bug$/);
+        await expect(bugHunt.list).toBeVisible();
+        await expect(bugHunt.list).not.toHaveText(CYRILLIC);
+
+        // 3. Open /en/games again and click games-open[data-key=codereview]
         await page.goto('en/games');
-        await expect(page).toHaveURL(/\/en\/dash$/);
+        await games.openLink('codereview').click();
+        await expect(page).toHaveURL(/\/en\/pr$/);
+        await expect(codeReview.list).toBeVisible();
+        await expect(codeReview.list).not.toHaveText(CYRILLIC);
 
-        // 3. Open /en/bug/signup-form
+        // 4. Open /en/games again and click games-open[data-key=sql]
+        await page.goto('en/games');
+        await games.openLink('sql').click();
+        await expect(page).toHaveURL(/\/en\/sql$/);
+        await expect(sql.list).toBeVisible();
+      },
+    );
+
+    test(
+      'a level opens by its English URL on an English brief',
+      { tag: ['@REQ-GAME-01'] },
+      async ({ page, bugHunt, codeReview }) => {
+        // 1. Open /en/bug/signup-form
         await page.goto('en/bug/signup-form');
-        await expect(page).toHaveURL(/\/en\/dash$/);
+        await expect(bugHunt.brief).toBeVisible();
+        await expect(bugHunt.brief).not.toHaveText(CYRILLIC);
+        await expect(page).toHaveURL(/\/en\/bug\/signup-form$/);
 
-        // 4. Open /en/pr/1
+        // 2. Open /en/pr/1
         await page.goto('en/pr/1');
-        await expect(page).toHaveURL(/\/en\/dash$/);
+        await expect(codeReview.brief).toBeVisible();
+        await expect(codeReview.brief).not.toHaveText(CYRILLIC);
+        await expect(page).toHaveURL(/\/en\/pr\/1$/);
       },
     );
 
@@ -142,14 +171,16 @@ test.describe('Games hub', () => {
       test.use({ device: 'phone', viewport: { width: 390, height: 800 } });
 
       test(
-        'the English «More» sheet has no games entry',
+        'the English hub is reached from the «More» sheet',
         { tag: ['@REQ-GAME-01'] },
-        async ({ page, shell }) => {
-          // 1. Open /en/dash and the «More» sheet
+        async ({ page, games, shell }) => {
+          // 1. Open /en/dash, then the «More» sheet, and click nav-games in it
           await page.goto('en/dash');
           await shell.openMoreSheet();
-          await expect(shell.link('leaderboard')).toBeVisible();
-          await expect(shell.link('games')).toHaveCount(0);
+          await expect(shell.link('games')).toBeVisible();
+          await shell.link('games').click();
+          await expect(page).toHaveURL(/\/en\/games$/);
+          await expect(games.root).toBeVisible();
         },
       );
     });
