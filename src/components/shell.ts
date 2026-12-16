@@ -9,7 +9,13 @@ const MAIN_LINKS = ['dash', 'quiz', 'recall', 'kb'] as const;
 /** The rail (desktop and tablet) keeps these in its "Ще" popover (`rail-pop`). */
 const RAIL_MORE: readonly string[] = ['bug', 'feedback'];
 export type NavTarget =
-  (typeof MAIN_LINKS)[number] | 'courses' | 'leaderboard' | 'profile' | 'bug' | 'feedback';
+  | (typeof MAIN_LINKS)[number]
+  | 'courses'
+  | 'games'
+  | 'leaderboard'
+  | 'profile'
+  | 'bug'
+  | 'feedback';
 
 /**
  * The app shell around every page: navigation, level/XP, language switch, account row.
@@ -32,6 +38,8 @@ export class Shell {
   /** The top-bar streak pill: `data-value` = the streak as the client computes it (rest days count). */
   readonly streak: Locator;
   readonly topbar: Locator;
+  /** «Вигляд» button; full-screen pages have neither it nor the rail. */
+  readonly a11yFab: Locator;
   /** `xp-total`: an account's XP in the top bar; guests have none. */
   readonly xpTotal: Locator;
 
@@ -49,6 +57,7 @@ export class Shell {
     this.account = page.getByTestId('account');
     this.streak = page.getByTestId('streak');
     this.topbar = page.getByTestId('topbar');
+    this.a11yFab = page.getByTestId('a11y-fab');
     this.xpTotal = page.getByTestId('xp-total');
   }
 

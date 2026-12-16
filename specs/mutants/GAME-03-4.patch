@@ -1,0 +1,14 @@
+The ↓ of the dock does nothing.
+diff --git a/apps/web/src/views/CodePlay.tsx b/apps/web/src/views/CodePlay.tsx
+index cf36cec2..ca1ac8d5 100644
+--- a/apps/web/src/views/CodePlay.tsx
++++ b/apps/web/src/views/CodePlay.tsx
+@@ -448,7 +448,7 @@ export function CodePlay({
+                   className="st"
+                   aria-label={t.dock.down}
+                   data-testid="cr-extend-down"
+-                  onClick={() => extend(1)}
++                  onClick={() => {}}
+                 >
+                   ↓
+                 </button>

@@ -1,0 +1,14 @@
+The English rail has a games entry.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index edfc55c5..41885eb0 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -689,7 +689,7 @@ function Sidebar({
+         <div className="rgrp">
+           <p className="grp">{t.menu.groupCommunity}</p>
+           <SideLink v={leaders} />
+-          {lang === 'uk' && (
++          {true && (
+             <SideLink
+               v={{ to: '/games', key: 'games', label: t.game.menuGames, short: t.game.menuGames }}
+               tag={gamesSeen ? undefined : t.game.menuNew}

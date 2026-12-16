@@ -16,6 +16,7 @@ import {
   ChatBans,
   CheckResult,
   CommentCreated,
+  type CourseRecord,
   type CourseSlug,
   Comments,
   DailyCount,
@@ -79,6 +80,8 @@ export interface ImportPayload {
   articlesRead: Record<string, number>;
   /** Finished runs per section: time (ms), answers, correct ones. Past dates are kept. */
   attempts: Record<string, { at: number; n: number; y: number }[]>;
+  /** Course records as they are, with the client's times. */
+  courses?: Partial<Record<CourseSlug, CourseRecord>>;
 }
 
 /**

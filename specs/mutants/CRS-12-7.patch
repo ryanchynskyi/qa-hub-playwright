@@ -1,0 +1,13 @@
+The card shows no progress.
+diff --git a/apps/web/src/lib/continue-course.ts b/apps/web/src/lib/continue-course.ts
+index c09ca08d..49d8e08a 100644
+--- a/apps/web/src/lib/continue-course.ts
++++ b/apps/web/src/lib/continue-course.ts
+@@ -63,6 +63,6 @@ export function continueInfo(
+     chapterTitle: next.chapter.title,
+     total: summary.total,
+     doneChapters: summary.doneChapters,
+-    pct: summary.pct,
++    pct: 0,
+   };
+ }

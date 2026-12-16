@@ -232,7 +232,7 @@ export const CourseSlug = z.enum(['playwright', 'api']);
 export type CourseSlug = z.infer<typeof CourseSlug>;
 
 /** One course's own record: only steps done inside the course (scoped writes). */
-const CourseRecord = z.object({
+export const CourseRecord = z.object({
   questions: z.record(
     z.string(),
     z.object({ lastResult: z.union([z.literal(0), z.literal(1)]), skipped: z.boolean() }),
@@ -241,6 +241,7 @@ const CourseRecord = z.object({
   cards: z.record(z.string(), z.number()),
   articlesRead: z.record(z.string(), z.number()),
 });
+export type CourseRecord = z.infer<typeof CourseRecord>;
 
 /** GET /me/progress: only the parts tests read; zod drops the rest. */
 export const Progress = z.object({

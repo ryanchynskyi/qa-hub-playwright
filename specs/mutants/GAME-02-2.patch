@@ -1,0 +1,14 @@
+A console row cannot be reported.
+diff --git a/apps/web/src/views/BugPlay.tsx b/apps/web/src/views/BugPlay.tsx
+index 9981007f..9b6e0a90 100644
+--- a/apps/web/src/views/BugPlay.tsx
++++ b/apps/web/src/views/BugPlay.tsx
+@@ -453,7 +453,7 @@ export function BugPlay({
+                     className={`bh-crow lv-${r.level}`}
+                     data-testid="bughunt-console-row"
+                     data-key={r.id}
+-                    onClick={() => tap({ id: r.id, label: b.target.console(i + 1) })}
++                    onClick={() => {}}
+                   >
+                     <span className="ic" aria-hidden>
+                       {r.level === 'error' ? '✕' : r.level === 'warn' ? '⚠' : ''}

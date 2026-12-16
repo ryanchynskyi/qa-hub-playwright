@@ -1,0 +1,14 @@
+A chapter with one article has a switcher.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 39705434..ab3a3fa5 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -975,7 +975,7 @@ function ChapterView({
+           )}
+         </p>
+       </div>
+-      {data.articles.length > 1 && (
++      {data.articles.length > 0 && (
+         <div className="kbsw" role="group" aria-label={t.kb.articlesLabel} data-testid="kb-switch">
+           {data.articles.map((a, i) => (
+             <button

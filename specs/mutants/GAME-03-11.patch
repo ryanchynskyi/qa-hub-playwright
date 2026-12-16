@@ -1,0 +1,14 @@
+A false report keeps the combo.
+diff --git a/packages/shared/src/code-review-engine.ts b/packages/shared/src/code-review-engine.ts
+index 4ea22e73..d972f890 100644
+--- a/packages/shared/src/code-review-engine.ts
++++ b/packages/shared/src/code-review-engine.ts
+@@ -85,7 +85,7 @@ export function reportCode(
+     state: {
+       ...state,
+       falseReports: state.falseReports + 1,
+-      combo: false,
++      combo: state.combo,
+       score: state.score + v.points,
+     },
+     outcome: { type: 'false', points: v.points },

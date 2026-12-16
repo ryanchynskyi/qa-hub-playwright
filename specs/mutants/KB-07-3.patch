@@ -1,0 +1,14 @@
+«Усі» counts every article as read.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 39705434..cf078e74 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -998,7 +998,7 @@ function ChapterView({
+             data-testid="kb-toggle-all"
+             aria-pressed={showAll}
+             aria-label={`${t.kb.allShort}: ${showAll ? t.kb.collapseAll : t.kb.expandAll}`}
+-            onClick={() => setShowAll(!showAll)}
++            onClick={() => { setShowAll(!showAll); data.articles.forEach((a) => markRead(a.id)); }}
+           >
+             {t.kb.allShort}
+           </button>

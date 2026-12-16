@@ -1,0 +1,13 @@
+«Почати заново» does not drop the saved run.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..5fd72916 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -353,7 +353,6 @@ function SectionView({ idx, section }: { idx: CatalogIndex; section: CatalogSect
+                     className="btn ghost"
+                     data-testid="quiz-resume-discard"
+                     onClick={() => {
+-                      clearSavedRun(section.id);
+                       setSaved(null);
+                     }}
+                   >

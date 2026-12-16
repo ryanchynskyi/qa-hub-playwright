@@ -80,3 +80,25 @@ export async function removeSqlEngine(
   await page.context().route(url, handler);
   return () => page.context().unroute(url, handler);
 }
+
+/**
+ * Relabels the levels of a section for this page: the last `count` questions are junior, the rest
+ * senior. The real response passes through, only `level` changes: no section of today's content has
+ * fewer than 10 junior questions. Returns the ids that became junior, known once the page has asked.
+ */
+export async function onlyJunior(
+  page: Page,
+  sectionId: string,
+  count: number,
+): Promise<() => string[]> {
+  let junior: string[] = [];
+  await page.route(`${env.apiURL}sections/${sectionId}/questions*`, async (route) => {
+    const response = await route.fetch();
+    const questions = (await response.json()) as { id: string; level: string }[];
+    const from = questions.length - count;
+    junior = questions.slice(from).map((q) => q.id);
+    const json = questions.map((q, i) => ({ ...q, level: i < from ? 'senior' : 'junior' }));
+    await route.fulfill({ response, json });
+  });
+  return () => junior;
+}

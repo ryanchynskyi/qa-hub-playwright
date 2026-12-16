@@ -1,0 +1,14 @@
+The English site opens the code review.
+diff --git a/apps/web/src/views/CodeReview.tsx b/apps/web/src/views/CodeReview.tsx
+index eb41439c..78bda922 100644
+--- a/apps/web/src/views/CodeReview.tsx
++++ b/apps/web/src/views/CodeReview.tsx
+@@ -26,7 +26,7 @@ const CloseIcon = () => (
+ 
+ /** v1 is Ukrainian only: the English site has no game routes. */
+ function UkOnly({ children }: { children: ReactNode }) {
+-  return useLang() === 'en' ? <Navigate to="/dash" replace /> : children;
++  return false ? <Navigate to="/dash" replace /> : children;
+ }
+ 
+ /** Full-screen frame of the non-play screens: kicker, × and the page. */

@@ -1,0 +1,14 @@
+Three columns start one pixel later.
+diff --git a/apps/web/src/styles/app-codereview.css b/apps/web/src/styles/app-codereview.css
+index 3f5d26cf..05df59df 100644
+--- a/apps/web/src/styles/app-codereview.css
++++ b/apps/web/src/styles/app-codereview.css
+@@ -856,7 +856,7 @@
+ }
+ /* 901-1099: the cards stay one under another, as wide rows (three columns would be too narrow next
+    to the rail, and two would leave the third alone); from 1100 three columns */
+-@media (min-width: 1100px) {
++@media (min-width: 1101px) {
+   .dsh-games {
+     display: grid;
+     grid-template-columns: repeat(3, minmax(0, 1fr));

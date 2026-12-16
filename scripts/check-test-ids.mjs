@@ -24,8 +24,9 @@ if (!process.env.APP_DIR || !existsSync(catalogFile)) {
 }
 
 // An id is documented as a backticked name: in the first column of a table, in the notes of its
-// parent's row (`interview-delete` names `interview-delete-confirm`), or in a paragraph, unless that
-// paragraph or its section is about removed ids.
+// parent's row (`interview-delete` names `interview-delete-confirm`), or in a paragraph, up to its
+// first sentence about a removal («… The old game was removed» at the end drops nothing before it);
+// a section about removed ids counts for nothing.
 const ID = /`([a-z][a-z0-9-]*)`/g;
 const REMOVED = /removed|retired|no longer|gone|not on the home/i;
 const ids = (text) => [...text.matchAll(ID)].map((match) => match[1]);
@@ -43,9 +44,11 @@ for (const block of readFileSync(catalogFile, 'utf8').split(/\r?\n\s*\r?\n/)) {
     for (const id of own) catalog.add(id);
     for (const id of ids(line)) if (own.some((o) => id.startsWith(`${o}-`))) catalog.add(id);
   }
-  if (!REMOVED.test(`${heading}\n${prose.join('\n')}`)) {
-    for (const id of ids(prose.join('\n'))) catalog.add(id);
-  }
+  if (REMOVED.test(heading)) continue;
+  const sentences = prose.join('\n').split(/(?<=\.)\s+/);
+  const removal = sentences.findIndex((sentence) => REMOVED.test(sentence));
+  const current = removal < 0 ? sentences : sentences.slice(0, removal);
+  for (const id of ids(current.join(' '))) catalog.add(id);
 }
 
 // shortcut: literal ids only (getByTestId('x'), byTestId(scope, 'x'), data-testid="x"), comments

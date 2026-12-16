@@ -1,0 +1,14 @@
+A finished newest course hides the card.
+diff --git a/apps/web/src/views/ContinueCourse.tsx b/apps/web/src/views/ContinueCourse.tsx
+index 3f0db490..865b04ec 100644
+--- a/apps/web/src/views/ContinueCourse.tsx
++++ b/apps/web/src/views/ContinueCourse.tsx
+@@ -27,7 +27,7 @@ function Pick({ defs }: { defs: CourseDef[] }) {
+   // The course loads after the dashboard: hold the card's room so the blocks below don't jump.
+   if (!course) return error ? null : <div className="wk-cc wk-cc-wait" aria-hidden />;
+   const info = continueInfo(course, progress, guest, def);
+-  if (!info) return rest.length ? <Pick key={rest[0]!.slug} defs={rest} /> : null;
++  if (!info) return null;
+   const name = courseInfo(t.course, def.slug).catalogName;
+   return (
+     <section

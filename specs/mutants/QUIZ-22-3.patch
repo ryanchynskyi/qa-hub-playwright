@@ -1,0 +1,14 @@
+A run without answers is offered.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..e4ec51bd 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -328,7 +328,7 @@ function SectionView({ idx, section }: { idx: CatalogIndex; section: CatalogSect
+           />
+         ) : (
+           <>
+-            {saved && answeredCount(saved) > 0 && (
++            {saved && (
+               <div
+                 className="qz-resume"
+                 role="group"

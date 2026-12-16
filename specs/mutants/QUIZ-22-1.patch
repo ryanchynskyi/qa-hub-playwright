@@ -1,0 +1,14 @@
+A resumed run starts from the first question.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..60fc1a70 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -200,7 +200,7 @@ function SectionView({ idx, section }: { idx: CatalogIndex; section: CatalogSect
+       ...s,
+       run: {
+         ids,
+-        i: all ? ids.length : n,
++        i: all ? ids.length : 0,
+         res,
+         order: all ? [] : optionOrder(byId.get(ids[n]!)!),
+         answer: null,

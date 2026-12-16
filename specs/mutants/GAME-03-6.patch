@@ -1,0 +1,14 @@
+A hint always names the first problem.
+diff --git a/packages/shared/src/hunt-core.ts b/packages/shared/src/hunt-core.ts
+index 949da13a..e80529e5 100644
+--- a/packages/shared/src/hunt-core.ts
++++ b/packages/shared/src/hunt-core.ts
+@@ -53,7 +53,7 @@ export function firstUnfound<I extends { id: string }>(
+   items: readonly I[],
+   foundIds: readonly string[],
+ ): I | undefined {
+-  return items.find((i) => !foundIds.includes(i.id));
++  return foundIds.length < items.length ? items[0] : undefined;
+ }
+ 
+ /** Time bonus: only when everything is found. */

@@ -1,0 +1,14 @@
+A timed-out PR is saved as cleared.
+diff --git a/apps/web/src/views/CodeReview.tsx b/apps/web/src/views/CodeReview.tsx
+index eb41439c..1073eabd 100644
+--- a/apps/web/src/views/CodeReview.tsx
++++ b/apps/web/src/views/CodeReview.tsx
+@@ -172,7 +172,7 @@ function LevelFlow({ level, levels }: { level: CodeLevel; levels: CodeLevel[] })
+     const found = e.result.foundIds.length;
+     recordCodeLevel(level.id, {
+       score: e.result.score,
+-      allFound: found === level.issues.length,
++      allFound: true,
+       secondsUsed: e.secondsUsed,
+     });
+     track('codereview_finish', {

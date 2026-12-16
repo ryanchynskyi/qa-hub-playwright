@@ -1,0 +1,9 @@
+The quick run has 5 questions.
+diff --git a/apps/web/src/lib/quick-run.ts b/apps/web/src/lib/quick-run.ts
+index 069f7f47..2676fdfe 100644
+--- a/apps/web/src/lib/quick-run.ts
++++ b/apps/web/src/lib/quick-run.ts
+@@ -1,2 +1,2 @@
+ /** Questions in one quick run; the quiz reads `?quick=1` and starts this many at once. */
+-export const QUICK_COUNT = 10;
++export const QUICK_COUNT = 5;

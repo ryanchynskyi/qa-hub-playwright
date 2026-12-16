@@ -1,0 +1,14 @@
+The final score may be negative.
+diff --git a/packages/shared/src/code-review-engine.ts b/packages/shared/src/code-review-engine.ts
+index 4ea22e73..b5bf30bf 100644
+--- a/packages/shared/src/code-review-engine.ts
++++ b/packages/shared/src/code-review-engine.ts
+@@ -128,7 +128,7 @@ export function finishCodeRun(
+   const all = missed.length === 0;
+   const timeBonus = huntTimeBonus(all, secondsLeft);
+   return {
+-    score: Math.max(0, state.score + timeBonus),
++    score: state.score + timeBonus,
+     timeBonus,
+     foundIds,
+     missed,
