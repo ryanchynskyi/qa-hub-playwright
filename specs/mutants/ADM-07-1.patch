@@ -1,0 +1,14 @@
+An unknown or missing tab opens the inbox.
+diff --git a/apps/web/src/views/Admin.tsx b/apps/web/src/views/Admin.tsx
+index 1fea9d72..7f33ad7c 100644
+--- a/apps/web/src/views/Admin.tsx
++++ b/apps/web/src/views/Admin.tsx
+@@ -32,7 +32,7 @@ import { useInbox } from './admin/useInbox';
+ 
+ export { isInternalPath, percent, shortDate } from './admin/util';
+ 
+-const parseTab = (v: string | null): AdminTab => ADMIN_TABS.find((x) => x === v) ?? 'overview';
++const parseTab = (v: string | null): AdminTab => ADMIN_TABS.find((x) => x === v) ?? 'inbox';
+ const parseDays = (v: string | null): AdminPeriod =>
+   ADMIN_PERIODS.find((d) => String(d) === v) ?? 30;
+ const parseType = (v: string | null): InboxType => INBOX_TYPES.find((x) => x === v) ?? 'all';

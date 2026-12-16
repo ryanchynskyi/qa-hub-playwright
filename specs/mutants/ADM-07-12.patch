@@ -1,0 +1,14 @@
+Choosing a period does nothing.
+diff --git a/apps/web/src/views/Admin.tsx b/apps/web/src/views/Admin.tsx
+index 1fea9d72..7b2a7d33 100644
+--- a/apps/web/src/views/Admin.tsx
++++ b/apps/web/src/views/Admin.tsx
+@@ -97,7 +97,7 @@ export function Admin() {
+       days={days}
+       type={parseType(params.get('type'))}
+       onTab={(tab) => setParam({ tab: tab === 'overview' ? null : tab, type: null })}
+-      onDays={(d) => setParam({ days: d === 30 ? null : String(d) }, true)}
++      onDays={() => {}}
+       onType={(ty) => setParam({ type: ty === 'all' ? null : ty }, true)}
+     />
+   );

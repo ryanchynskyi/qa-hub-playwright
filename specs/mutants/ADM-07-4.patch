@@ -1,0 +1,14 @@
+An unsupported period falls back to 7 days.
+diff --git a/apps/web/src/views/Admin.tsx b/apps/web/src/views/Admin.tsx
+index 1fea9d72..de43c122 100644
+--- a/apps/web/src/views/Admin.tsx
++++ b/apps/web/src/views/Admin.tsx
+@@ -34,7 +34,7 @@ export { isInternalPath, percent, shortDate } from './admin/util';
+ 
+ const parseTab = (v: string | null): AdminTab => ADMIN_TABS.find((x) => x === v) ?? 'overview';
+ const parseDays = (v: string | null): AdminPeriod =>
+-  ADMIN_PERIODS.find((d) => String(d) === v) ?? 30;
++  ADMIN_PERIODS.find((d) => String(d) === v) ?? 7;
+ const parseType = (v: string | null): InboxType => INBOX_TYPES.find((x) => x === v) ?? 'all';
+ 
+ /** Owner dashboard (`/admin`, linked from the menu for admins only). The API answers 403 to everyone else. */

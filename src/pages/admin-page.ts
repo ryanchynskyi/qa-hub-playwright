@@ -1,10 +1,15 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { AdminBugReports } from '../api/schemas';
 import { byTestId } from '../helpers/locators';
+import { recordUrls } from '../helpers/network';
+
+export type AdminTabKey = 'overview' | 'courses' | 'analytics' | 'inbox' | 'content' | 'bans';
+export type AdminPeriod = 7 | 30 | 90;
 
 /**
- * `/admin`, the Інбокс tab: lists and counters are shared with parallel tests, so tests find their
- * own row. A row's body (toggle, reply form, images) exists only while it is expanded: `expand`.
+ * `/admin`: the tabs, the period and the Інбокс tab. The inbox lists and counters are shared
+ * with parallel tests, so tests find their own row. A row's body (toggle, reply form, images) exists
+ * only while it is expanded: `expand`.
  */
 export class AdminPage {
   readonly root: Locator;
@@ -19,6 +24,23 @@ export class AdminPage {
   /** Inbox counter cards. */
   readonly bugsCard: Locator;
   readonly feedbackCard: Locator;
+  /** The active tab's content, `data-key` = the tab. */
+  readonly panel: Locator;
+  /** Desktop: one button per period. Phone: the select. The other one is hidden by CSS. */
+  readonly periodButtons: Locator;
+  readonly periodSelect: Locator;
+  readonly search: Locator;
+  /** `open` (default) | `done` | `all`. */
+  readonly status: Locator;
+  readonly inboxRows: Locator;
+  readonly inboxEmpty: Locator;
+  /** Closes the ticked rows: tick only the test's own ones. */
+  readonly closeSelected: Locator;
+  /** Actions of the expanded row; one row is open at a time. */
+  readonly feedbackToggle: Locator;
+  readonly commentContext: Locator;
+  readonly commentDelete: Locator;
+  readonly commentBan: Locator;
 
   constructor(readonly page: Page) {
     this.root = page.getByTestId('admin');
@@ -31,6 +53,126 @@ export class AdminPage {
     this.kpis = page.getByTestId('admin-kpis');
     this.bugsCard = page.getByTestId('admin-bugs');
     this.feedbackCard = page.getByTestId('admin-feedback');
+    this.panel = page.getByTestId('admin-panel');
+    this.periodButtons = page.getByTestId('admin-period');
+    this.periodSelect = page.getByTestId('admin-period-select');
+    this.search = page.getByTestId('admin-inbox-search');
+    this.status = page.getByTestId('admin-inbox-status');
+    this.inboxRows = page.getByTestId('admin-inbox-item');
+    this.inboxEmpty = page.getByTestId('admin-inbox-empty');
+    this.closeSelected = page.getByTestId('admin-inbox-close-selected');
+    this.feedbackToggle = page.getByTestId('admin-feedback-toggle');
+    this.commentContext = page.getByTestId('admin-comment-context');
+    this.commentDelete = page.getByTestId('admin-comment-delete');
+    this.commentBan = page.getByTestId('admin-comment-ban');
+  }
+
+  /** Opens `/admin` with this query (`?tab=inbox`); the tab itself is for the test to assert. */
+  async open(query = ''): Promise<void> {
+    await this.page.goto(`admin${query}`);
+    await expect(this.root).toBeVisible();
+  }
+
+  tab(key: AdminTabKey): Locator {
+    return byTestId(this.page, 'admin-tab', key);
+  }
+
+  period(days: AdminPeriod): Locator {
+    return this.page.locator(`[data-testid="admin-period"][data-value="${days}"]`);
+  }
+
+  /**
+   * A block only this tab has: the panel's `data-key` names the tab, not what is drawn in it. Курси
+   * has none of its own (the table is also on Огляд, a course funnel on Аналітика), but has both.
+   */
+  tabContent(key: AdminTabKey): Locator {
+    return {
+      overview: this.kpis,
+      courses: this.panel
+        .filter({ has: this.page.getByTestId('admin-courses') })
+        .filter({ has: this.page.locator('[data-testid="admin-funnel"][data-key^="course-"]') }),
+      analytics: byTestId(this.page, 'admin-funnel', 'recall'),
+      inbox: this.page.getByTestId('admin-inbox'),
+      content: this.page.getByTestId('admin-content'),
+      bans: this.page.getByTestId('admin-chat-bans'),
+    }[key];
+  }
+
+  /** Reads the `days` of every stats request the page has sent since this call, in their order. */
+  recordPeriods(): () => (string | null)[] {
+    const urls = recordUrls(this.page, '/admin/stats');
+    return () => urls.map((url) => new URL(url).searchParams.get('days'));
+  }
+
+  /** Sideways scroll of the tab strip, and how far the page itself overflows the screen. */
+  async tabStrip(): Promise<{ overflow: number; scrollLeft: number; pageOverflow: number }> {
+    return this.tab('overview').evaluate((tab) => {
+      const strip = tab.parentElement!;
+      const page = document.documentElement;
+      return {
+        overflow: strip.scrollWidth - strip.clientWidth,
+        scrollLeft: strip.scrollLeft,
+        pageOverflow: page.scrollWidth - page.clientWidth,
+      };
+    });
+  }
+
+  /** A finger or a trackpad moves the strip; a click would scroll it even with `overflow: hidden`. */
+  async swipeTabs(): Promise<void> {
+    await this.tab('overview').hover();
+    await this.page.mouse.wheel(200, 0);
+  }
+
+  /** Opens the inbox narrowed to the rows with `marker`; the status stays at its default, `open`. */
+  async openInbox(marker: string): Promise<void> {
+    await this.open('?tab=inbox');
+    await this.search.fill(marker);
+  }
+
+  /**
+   * From now on this page gets only the rows whose text has `marker`, out of the real lists. The
+   * chips count every loaded row (the search does not narrow them), and parallel tests write rows.
+   */
+  async scopeInboxTo(marker: string): Promise<void> {
+    const lists = /\/admin\/(bug-reports|feedback|comments|asked)(\?|$)/;
+    await this.page.route(lists, async (route) => {
+      if (route.request().method() !== 'GET') return route.fallback();
+      const response = await route.fetch();
+      const list = (await response.json()) as { items: { text: string }[]; nextCursor?: unknown };
+      const items = list.items.filter((item) => item.text.includes(marker));
+      const next = 'nextCursor' in list ? { nextCursor: null } : {};
+      await route.fulfill({ response, json: { ...list, ...next, items } });
+    });
+  }
+
+  /**
+   * One inbox row. Bug and comment ids are both numbers, so the kind is part of the key. `item` is
+   * the row with its expanded body; a comment's has no test id.
+   */
+  row(kind: 'bug' | 'feedback' | 'comment', id: number | string) {
+    const head = this.page.locator(
+      `[data-testid="admin-inbox-item"][data-value="${kind}"][data-key="${id}"]`,
+    );
+    return {
+      head,
+      item: this.page.locator('li').filter({ has: head }),
+      toggle: head.getByTestId('admin-inbox-toggle'),
+      select: head.getByTestId('admin-inbox-select'),
+    };
+  }
+
+  /** `kind:id` of the shown rows, in their order. */
+  rowKeys(): Promise<string[]> {
+    return this.inboxRows.evaluateAll((rows) =>
+      rows.map((row) => `${row.getAttribute('data-value')}:${row.getAttribute('data-key')}`),
+    );
+  }
+
+  /** The counts on the chips, in the order all, bug, feedback, comment, asked. */
+  chipCounts(): Promise<number[]> {
+    return this.page
+      .getByTestId('admin-inbox-filter')
+      .evaluateAll((chips) => chips.map((chip) => Number(chip.getAttribute('data-value'))));
   }
 
   /**

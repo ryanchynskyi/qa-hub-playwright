@@ -1,0 +1,14 @@
+Delete and ban act on the first click.
+diff --git a/apps/web/src/views/admin/Inbox.tsx b/apps/web/src/views/admin/Inbox.tsx
+index 708b0227..5532be14 100644
+--- a/apps/web/src/views/admin/Inbox.tsx
++++ b/apps/web/src/views/admin/Inbox.tsx
+@@ -294,7 +294,7 @@ function ConfirmButton({
+       data-state={state}
+       disabled={disabled || state === 'busy'}
+       onClick={() => {
+-        if (state === 'idle') return setState('confirm');
++        
+         setState('busy');
+         void onConfirm().finally(() => setState('idle'));
+       }}

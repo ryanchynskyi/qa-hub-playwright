@@ -16,3 +16,5 @@
 - [Use the named member](use-the-named-member.md) — a locator or helper from src/ is used as declared there: the page-object member, the module import
 - [A no-op looks the same](no-op-looks-the-same.md) — an expect must fail when the action did nothing: exact value, switched state, a setup where the difference shows
 - [Signed-in needs sign-in](signed-in-needs-sign-in.md) — `user` only creates the account; take `signIn(user)` or `authedPage`
+- [Every member gets a value](every-member-gets-a-value.md) — each tab, kind or breakdown line is asserted by its own value, not by the container or one example
+- [A wait is not proof](wait-is-not-proof.md) — record the requests and `expect.poll` the list; a bare `waitForRequest` dies by timeout

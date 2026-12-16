@@ -1,0 +1,14 @@
+The period ignores ?days= in the URL.
+diff --git a/apps/web/src/views/Admin.tsx b/apps/web/src/views/Admin.tsx
+index 1fea9d72..09ff1f81 100644
+--- a/apps/web/src/views/Admin.tsx
++++ b/apps/web/src/views/Admin.tsx
+@@ -42,7 +42,7 @@ export function Admin() {
+   const { state } = useAuth();
+   const t = useT();
+   const [params, setParams] = useSearchParams();
+-  const days = parseDays(params.get('days'));
++  const days = parseDays(null);
+   const signedIn = state.status === 'user';
+   const stats = useQuery({
+     queryKey: ['admin-stats', signedIn ? state.user.id : null, days],

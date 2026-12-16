@@ -1,0 +1,14 @@
+The status select does not narrow the list.
+diff --git a/apps/web/src/views/admin/Inbox.tsx b/apps/web/src/views/admin/Inbox.tsx
+index 708b0227..512d4bbf 100644
+--- a/apps/web/src/views/admin/Inbox.tsx
++++ b/apps/web/src/views/admin/Inbox.tsx
+@@ -676,7 +676,7 @@ export function InboxTab({
+   const [cap, setCap] = useState(ROW_CAP);
+   const key = (e: InboxEntry) => `${e.kind}:${e.id}`;
+ 
+-  const byStatus = entries.filter((e) => status === 'all' || e.status === status);
++  const byStatus = entries.filter(() => true);
+   const count = (k: InboxType) => byStatus.filter((e) => k === 'all' || e.kind === k).length;
+   const shown = byStatus
+     .filter((e) => type === 'all' || e.kind === type)

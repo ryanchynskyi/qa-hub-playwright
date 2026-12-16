@@ -1,0 +1,14 @@
+The chip counts ignore the status.
+diff --git a/apps/web/src/views/admin/Inbox.tsx b/apps/web/src/views/admin/Inbox.tsx
+index 708b0227..18577172 100644
+--- a/apps/web/src/views/admin/Inbox.tsx
++++ b/apps/web/src/views/admin/Inbox.tsx
+@@ -677,7 +677,7 @@ export function InboxTab({
+   const key = (e: InboxEntry) => `${e.kind}:${e.id}`;
+ 
+   const byStatus = entries.filter((e) => status === 'all' || e.status === status);
+-  const count = (k: InboxType) => byStatus.filter((e) => k === 'all' || e.kind === k).length;
++  const count = (k: InboxType) => entries.filter((e) => k === 'all' || e.kind === k).length;
+   const shown = byStatus
+     .filter((e) => type === 'all' || e.kind === type)
+     .filter((e) => matches(e, q, t));

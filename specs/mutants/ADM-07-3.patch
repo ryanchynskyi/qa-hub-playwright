@@ -1,0 +1,14 @@
+The statistics are always asked for 30 days.
+diff --git a/apps/web/src/views/Admin.tsx b/apps/web/src/views/Admin.tsx
+index 1fea9d72..28eef5ce 100644
+--- a/apps/web/src/views/Admin.tsx
++++ b/apps/web/src/views/Admin.tsx
+@@ -46,7 +46,7 @@ export function Admin() {
+   const signedIn = state.status === 'user';
+   const stats = useQuery({
+     queryKey: ['admin-stats', signedIn ? state.user.id : null, days],
+-    queryFn: () => api.adminStats(days),
++    queryFn: () => api.adminStats(30),
+     enabled: signedIn,
+     placeholderData: keepPreviousData,
+     retry: false,

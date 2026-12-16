@@ -1,0 +1,14 @@
+The search is case-sensitive.
+diff --git a/apps/web/src/views/admin/Inbox.tsx b/apps/web/src/views/admin/Inbox.tsx
+index 708b0227..c42a147f 100644
+--- a/apps/web/src/views/admin/Inbox.tsx
++++ b/apps/web/src/views/admin/Inbox.tsx
+@@ -106,7 +106,7 @@ function entryAuthor(e: InboxEntry, t: Messages): string {
+ 
+ /** Text, route and author, lowercased, for the search box. */
+ export function matches(e: InboxEntry, q: string, t: Messages): boolean {
+-  const needle = q.trim().toLowerCase();
++  const needle = q.trim();
+   if (!needle) return true;
+   return [entryText(e, t), entryRoute(e, t), entryAuthor(e, t)].some((s) =>
+     s.toLowerCase().includes(needle),

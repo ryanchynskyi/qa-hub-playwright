@@ -1,0 +1,15 @@
+No period select on a phone.
+diff --git a/apps/web/src/styles/app-admin.css b/apps/web/src/styles/app-admin.css
+index 5cde46a7..81691de6 100644
+--- a/apps/web/src/styles/app-admin.css
++++ b/apps/web/src/styles/app-admin.css
+@@ -664,9 +664,6 @@ figure.adm-card {
+   .adm-seg {
+     display: none;
+   }
+-  .adm-periodselect {
+-    display: inline-flex;
+-  }
+   .adm-tabs {
+     margin: 0 calc(var(--s4) * -1);
+     padding: 0 var(--s4);

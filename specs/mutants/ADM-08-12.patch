@@ -1,0 +1,14 @@
+The second click on ban sends nothing.
+diff --git a/apps/web/src/views/admin/useInbox.ts b/apps/web/src/views/admin/useInbox.ts
+index 83fb621f..04dc3dfe 100644
+--- a/apps/web/src/views/admin/useInbox.ts
++++ b/apps/web/src/views/admin/useInbox.ts
+@@ -75,7 +75,7 @@ export function useInbox(userId: string) {
+       );
+     },
+     onBanComment: async (id) => {
+-      await api.chatBan(Number(id));
++      
+       await Promise.all([refresh('admin-comments'), refresh('admin-chat-bans')]);
+     },
+   };
