@@ -464,3 +464,24 @@ export const PlanUpdate = z.object({
   }),
 });
 export type PlanUpdate = z.infer<typeof PlanUpdate>;
+
+/** POST /sql/check. `SqlSolution` comes only with the right answer or a reveal. */
+const SqlSolution = z.object({
+  answer: z.number(),
+  solution: z.string().min(1),
+  explanation: z.string().min(1),
+  mistakes: z.array(z.object({ answer: z.number(), label: z.string().min(1) })),
+});
+/** `note` is null for a number that matches no known mistake. */
+export const SqlCheck = z.discriminatedUnion('result', [
+  SqlSolution.extend({ result: z.literal('correct') }),
+  SqlSolution.extend({ result: z.literal('revealed') }),
+  z.object({
+    result: z.literal('wrong'),
+    note: z.string().min(1).nullable(),
+    hint: z.string().min(1),
+    show: z.object({ label: z.string().min(1), sql: z.string().min(1) }).nullable(),
+  }),
+]);
+export type SqlCheck = z.infer<typeof SqlCheck>;
+export type SqlRevealed = Extract<SqlCheck, { result: 'revealed' }>;

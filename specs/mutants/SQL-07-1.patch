@@ -1,0 +1,14 @@
+A wrong SQL answer comes back with the right number.
+diff --git a/apps/api/src/routes/sql.ts b/apps/api/src/routes/sql.ts
+index c0abb3a..71c83d4 100644
+--- a/apps/api/src/routes/sql.ts
++++ b/apps/api/src/routes/sql.ts
+@@ -44,7 +44,7 @@ export const sqlRoutes: FastifyPluginAsync = async (app) => {
+       const hintSource = mistake ?? task.fallback;
+       const show = hintSource.show;
+       return {
+-        result: 'wrong',
++        result: 'wrong', ...{ answer: task.answer },
+         note: mistake ? mistake.note[lang] : null,
+         hint: hintSource.hint[lang],
+         show: show ? { label: show.label[lang], sql: show.sql } : null,

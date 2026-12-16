@@ -1,0 +1,14 @@
+Text that is not a number is a wrong answer, not a 400.
+diff --git a/apps/api/src/routes/sql.ts b/apps/api/src/routes/sql.ts
+index c0abb3a..6f57835 100644
+--- a/apps/api/src/routes/sql.ts
++++ b/apps/api/src/routes/sql.ts
+@@ -38,7 +38,7 @@ export const sqlRoutes: FastifyPluginAsync = async (app) => {
+       const lang = body.lang;
+       if ('reveal' in body) return { result: 'revealed', ...solution(task, lang) };
+       const n = parseSqlAnswer(body.answer);
+-      if (n === null) throw new HttpError(400, 'invalid_answer', 'Answer is not a number');
++      if (n === null && body.answer === '') throw new HttpError(400, 'invalid_answer', 'Answer is not a number');
+       if (n === task.answer) return { result: 'correct', ...solution(task, lang) };
+       const mistake = task.mistakes.find((m) => m.answer === n);
+       const hintSource = mistake ?? task.fallback;
