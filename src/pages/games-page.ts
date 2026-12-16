@@ -11,7 +11,6 @@ export class GamesPage {
     this.cards = page.getByTestId('games-card');
   }
 
-  card = (key: 'bughunt' | 'codereview' | 'sql') => byTestId(this.page, 'games-card', key);
   openLink = (key: 'bughunt' | 'codereview' | 'sql') => byTestId(this.page, 'games-open', key);
 
   async goto(): Promise<void> {

@@ -30,8 +30,9 @@ export class CodeReviewPage {
   readonly hint: Locator;
   /** «+ Коментар» under the selected lines, desktop only. */
   readonly comment: Locator;
-  /** The phone's dock: `data-value` = `<from>-<to>`, a button to add the next line, and «Це проблема». */
+  /** The phone's dock: `data-value` = `<from>-<to>`, buttons to add the line above or below, and «Це проблема». */
   readonly dockLines: Locator;
+  readonly extendUp: Locator;
   readonly extendDown: Locator;
   readonly dockReport: Locator;
   readonly sheet: Locator;
@@ -51,8 +52,6 @@ export class CodeReviewPage {
   readonly result: Locator;
   readonly resultFound: Locator;
   readonly resultScore: Locator;
-  readonly retry: Locator;
-  readonly back: Locator;
 
   constructor(readonly page: Page) {
     this.list = page.getByTestId('cr-list');
@@ -69,6 +68,7 @@ export class CodeReviewPage {
     this.hint = page.getByTestId('cr-hint');
     this.comment = page.getByTestId('cr-comment');
     this.dockLines = page.getByTestId('cr-dock-lines');
+    this.extendUp = page.getByTestId('cr-extend-up');
     this.extendDown = page.getByTestId('cr-extend-down');
     this.dockReport = page.getByTestId('cr-report');
     this.sheet = page.getByTestId('cr-sheet');
@@ -85,8 +85,6 @@ export class CodeReviewPage {
     this.result = page.getByTestId('cr-result');
     this.resultFound = page.getByTestId('cr-result-found');
     this.resultScore = page.getByTestId('cr-result-score');
-    this.retry = page.getByTestId('cr-retry');
-    this.back = page.getByTestId('cr-back');
   }
 
   level = (id: string) => byTestId(this.page, 'cr-level', id);
@@ -139,6 +137,24 @@ export class CodeReviewPage {
     await this.openFile(file);
     await this.lineNumber(file, n).click();
     await expect(this.line(file, n)).toHaveAttribute('data-state', 'selected');
+  }
+
+  /** The problem's card stands between line `n` of the open file and the next line. */
+  async expectCardUnderLine(issueId: string, file: string, n: number): Promise<void> {
+    await expect
+      .poll(async () => {
+        const [line, card, next] = await Promise.all(
+          [this.line(file, n), this.card(issueId), this.line(file, n + 1)].map((l) =>
+            l.boundingBox(),
+          ),
+        );
+        if (!line || !card || !next) return null;
+        return {
+          belowLine: card.y >= line.y + line.height,
+          aboveNext: next.y >= card.y + card.height,
+        };
+      })
+      .toEqual({ belowLine: true, aboveNext: true });
   }
 
   /** Fills and sends the open sheet. */

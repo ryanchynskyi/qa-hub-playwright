@@ -51,6 +51,7 @@ export class BugHuntPage {
     this.list = page.getByTestId('bughunt-list');
     this.progress = page.getByTestId('bughunt-progress');
     this.brief = page.getByTestId('bughunt-brief');
+    // The lines of the spec have no test id of their own.
     this.briefSpecLines = page.getByTestId('bughunt-brief-spec').getByRole('listitem');
     this.start = page.getByTestId('bughunt-start');
     this.play = page.getByTestId('bughunt-play');

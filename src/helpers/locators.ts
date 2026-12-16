@@ -12,6 +12,10 @@ export function byTestId(scope: Page | Locator, id: string, key?: string | numbe
   return scope.locator(`[data-testid="${id}"][data-key="${key}"]`);
 }
 
+/** The attribute of every item, in DOM order. */
+export const attrs = (items: Locator, name: 'data-key' | 'data-value'): Promise<string[]> =>
+  items.evaluateAll((els, attr) => els.map((el) => el.getAttribute(attr)!), name);
+
 /**
  * Reads a number from a data attribute (`data-value` by default, or `data-total`). The app puts
  * raw numbers there so tests never parse localised text like "усього 42 XP".

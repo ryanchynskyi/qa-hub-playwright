@@ -1,11 +1,8 @@
 // spec: specs/phase2-games.md
 // seed: tests/seed.spec.ts
-import type { Locator } from '@playwright/test';
 import { expect, test } from '../../src/fixtures';
 import { cleanLine, wrongKind, wrongSeverity } from '../../src/helpers/games';
-
-const keys = (items: Locator): Promise<string[]> =>
-  items.evaluateAll((els) => els.map((el) => el.getAttribute('data-key')!));
+import { attrs } from '../../src/helpers/locators';
 
 test.describe("«Рев'ю PR»", () => {
   test(
@@ -16,7 +13,10 @@ test.describe("«Рев'ю PR»", () => {
       const level = await codeReview.openBrief();
       await expect(codeReview.briefFiles).toHaveAttribute('data-value', String(level.files.length));
       for (const { path } of level.files) await expect(codeReview.briefFile(path)).toBeVisible();
-      await expect(codeReview.briefCount).toHaveAttribute('data-value', String(level.issues.length));
+      await expect(codeReview.briefCount).toHaveAttribute(
+        'data-value',
+        String(level.issues.length),
+      );
 
       // 2. Read the brief
       for (const { title } of level.issues) await expect(codeReview.brief).not.toContainText(title);
@@ -57,12 +57,17 @@ test.describe("«Рев'ю PR»", () => {
       await expect(codeReview.card(first.id)).toContainText(first.explain);
       await expect(codeReview.cardDiff(first.id)).toBeVisible();
       await expect(codeReview.cardKb(first.id)).toHaveAttribute('href', first.kb!.href);
+      await codeReview.expectCardUnderLine(first.id, first.file, Math.max(...first.lines));
 
       // 4. Report I2 on its file and first line with I2.kind and wrongSeverity(I2)
       const second = level.issues[1]!;
       await codeReview.report(second.file, second.lines[0]!, second.kind, wrongSeverity(second));
       await expect(codeReview.score).toHaveAttribute('data-value', '325');
       await expect(codeReview.found).toHaveAttribute('data-value', '2');
+      // I1 is fixed by deleting its line, so only I2 shows the «+» lines of the diff
+      expect(second.fix, 'I2 has a fix').not.toBe('');
+      for (const text of second.fix.split('\n'))
+        await expect(codeReview.cardDiff(second.id)).toContainText(text.trim());
     },
   );
 
@@ -99,26 +104,33 @@ test.describe("«Рев'ю PR»", () => {
     test.use({ device: 'phone', viewport: { width: 390, height: 800 } });
 
     test(
-      'on a phone the dock widens the range down to the planted line',
+      'on a phone the dock widens the range up, and down to the planted line',
       { tag: ['@REQ-GAME-03'] },
       async ({ codeReview }) => {
-        // 1. Start PR 1; click the clean line above I1
+        // 1. Start PR 1; click the line below I1, then cr-extend-up
         const level = await codeReview.startLevel();
         const issue = level.issues[0]!;
         const n = issue.lines[0]!;
+        expect(issue.file, 'I1 is in the file open first').toBe(level.files[0]!.path);
+        await expect(codeReview.play).toHaveAttribute('data-state', 'phone');
+        await codeReview.line(issue.file, n + 1).click();
+        await expect(codeReview.dockLines).toHaveAttribute('data-value', `${n + 1}-${n + 1}`);
+        await codeReview.extendUp.click();
+        await expect(codeReview.dockLines).toHaveAttribute('data-value', `${n}-${n + 1}`);
+
+        // 2. Click the clean line above I1
         expect(
           level.issues.some((i) => i.file === issue.file && i.lines.includes(n - 1)),
           'the line above I1 is in no problem',
         ).toBe(false);
-        await expect(codeReview.play).toHaveAttribute('data-state', 'phone');
         await codeReview.line(issue.file, n - 1).click();
         await expect(codeReview.dockLines).toHaveAttribute('data-value', `${n - 1}-${n - 1}`);
 
-        // 2. Click cr-extend-down
+        // 3. Click cr-extend-down
         await codeReview.extendDown.click();
         await expect(codeReview.dockLines).toHaveAttribute('data-value', `${n - 1}-${n}`);
 
-        // 3. Click cr-report, pick I1.kind and I1.severity, click cr-submit
+        // 4. Click cr-report, pick I1.kind and I1.severity, click cr-submit
         await codeReview.dockReport.click();
         await codeReview.send(issue.kind, issue.severity);
         await expect(codeReview.score).toHaveAttribute('data-value', '125');
@@ -142,7 +154,10 @@ test.describe("«Рев'ю PR»", () => {
       await codeReview.selectLine(issue.file, issue.lines[0]!);
       await codeReview.comment.click();
       await expect(codeReview.sheet).toBeVisible();
-      await codeReview.send(wrongKind(issue, await keys(codeReview.kinds)), issue.severity);
+      await codeReview.send(
+        wrongKind(issue, await attrs(codeReview.kinds, 'data-key')),
+        issue.severity,
+      );
       await expect(codeReview.score).toHaveAttribute('data-value', '100');
       await expect(codeReview.toast).toHaveAttribute('data-state', 'false');
       await expect(codeReview.found).toHaveAttribute('data-value', '1');
@@ -213,9 +228,14 @@ test.describe("«Рев'ю PR»", () => {
       const [first, ...rest] = level.issues.map((i) => i.id);
       await expect(codeReview.result).toHaveAttribute('data-state', 'time');
       await expect(codeReview.resultFound).toHaveAttribute('data-value', '1');
-      await expect.poll(() => keys(codeReview.issues('found'))).toEqual([first]);
-      await expect.poll(() => keys(codeReview.issues('missed'))).toEqual(rest);
+      await expect.poll(() => attrs(codeReview.issues('found'), 'data-key')).toEqual([first]);
+      await expect.poll(() => attrs(codeReview.issues('missed'), 'data-key')).toEqual(rest);
       await expect(codeReview.resultScore).toHaveAttribute('data-value', '0');
+      await expect(codeReview.breakdown('found')).toContainText('+100');
+      await expect(codeReview.breakdown('severity')).toContainText('+25');
+      await expect(codeReview.breakdown('hints')).toContainText('−150');
+      // no `completedAt`: a timed-out PR is not cleared
+      await expect.poll(async () => (await codeReview.saved())?.[level.id]).toEqual({ best: 0 });
     },
   );
 
@@ -244,6 +264,9 @@ test.describe("«Рев'ю PR»", () => {
         'data-value',
         String(125 + 225 * last + 180),
       );
+      await expect(codeReview.breakdown('found')).toContainText(`+${100 * (last + 1)}`);
+      await expect(codeReview.breakdown('combo')).toContainText(`+${100 * last}`);
+      await expect(codeReview.breakdown('severity')).toContainText(`+${25 * (last + 1)}`);
       await expect(codeReview.breakdown('time')).toContainText('+180');
     },
   );

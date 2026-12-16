@@ -8,7 +8,7 @@ test.describe('Games hub', () => {
   test(
     'each hub card leads to its game',
     { tag: ['@REQ-GAME-01'] },
-    async ({ page, games, bugHunt, codeReview }) => {
+    async ({ page, games, bugHunt, codeReview, sql }) => {
       // 1. Fresh guest. Open /games
       await games.goto();
       await expect.poll(async () => (await games.cardBoxes()).map((c) => c.key)).toEqual(KEYS);
@@ -28,6 +28,7 @@ test.describe('Games hub', () => {
       await games.goto();
       await games.openLink('sql').click();
       await expect(page).toHaveURL(/\/sql$/);
+      await expect(sql.list).toBeVisible();
     },
   );
 
@@ -136,5 +137,21 @@ test.describe('Games hub', () => {
         await expect(page).toHaveURL(/\/en\/dash$/);
       },
     );
+
+    test.describe('on a phone', () => {
+      test.use({ device: 'phone', viewport: { width: 390, height: 800 } });
+
+      test(
+        'the English «More» sheet has no games entry',
+        { tag: ['@REQ-GAME-01'] },
+        async ({ page, shell }) => {
+          // 1. Open /en/dash and the «More» sheet
+          await page.goto('en/dash');
+          await shell.openMoreSheet();
+          await expect(shell.link('leaderboard')).toBeVisible();
+          await expect(shell.link('games')).toHaveCount(0);
+        },
+      );
+    });
   });
 });

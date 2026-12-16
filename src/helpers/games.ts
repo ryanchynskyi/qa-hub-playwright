@@ -42,6 +42,8 @@ const CodeLevel = z.object({
       lines: z.array(z.number()).min(1),
       title: z.string(),
       explain: z.string(),
+      /** The corrected lines; empty means «delete the reported ones». */
+      fix: z.string(),
       kb: z.object({ href: z.string() }).optional(),
     }),
   ),

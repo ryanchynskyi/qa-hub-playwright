@@ -1,13 +1,10 @@
 // spec: specs/phase2-games.md
 // seed: tests/seed.spec.ts
-import type { Locator } from '@playwright/test';
 import { expect, test } from '../../src/fixtures';
 import { wrongKind, wrongSeverity } from '../../src/helpers/games';
+import { attrs } from '../../src/helpers/locators';
 
 const ID = 'signup-form';
-
-const attrs = (items: Locator, name: 'data-key' | 'data-value'): Promise<string[]> =>
-  items.evaluateAll((els, attr) => els.map((el) => el.getAttribute(attr)!), name);
 
 /** A whole number in a text, not a part of a longer one. */
 const number = (n: number) => new RegExp(`(?<!\\d)${n}(?!\\d)`);
@@ -20,7 +17,7 @@ test.describe('«Знайди баг»', () => {
       // 1. Hard-load /bug/signup-form; take L = the level with n === 1
       const level = await bugHunt.openBrief();
       expect(level.id).toBe(ID);
-      await expect(bugHunt.briefSpecLines).toHaveCount(level.spec.length);
+      await expect(bugHunt.briefSpecLines).toHaveText(level.spec);
 
       // 2. Read the brief
       await expect(bugHunt.brief).toContainText(number(level.bugs.length));
@@ -218,8 +215,9 @@ test.describe('«Знайди баг»', () => {
 
       // 4. Read the score and the breakdown
       await expect(bugHunt.resultScore).toHaveAttribute('data-value', '0');
-      await expect(bugHunt.breakdown('found')).toBeVisible();
-      await expect(bugHunt.breakdown('hints')).toBeVisible();
+      await expect(bugHunt.breakdown('found')).toContainText('+100');
+      await expect(bugHunt.breakdown('severity')).toContainText('+25');
+      await expect(bugHunt.breakdown('hints')).toContainText('−150');
     },
   );
 
@@ -245,6 +243,9 @@ test.describe('«Знайди баг»', () => {
       await expect(bugHunt.foundBugs).toHaveCount(3);
       await expect(bugHunt.missedBugs).toHaveCount(0);
       await expect(bugHunt.resultScore).toHaveAttribute('data-value', '695');
+      await expect(bugHunt.breakdown('found')).toContainText('+300');
+      await expect(bugHunt.breakdown('combo')).toContainText('+200');
+      await expect(bugHunt.breakdown('severity')).toContainText('+75');
       await expect(bugHunt.breakdown('time')).toContainText('+120');
     },
   );
