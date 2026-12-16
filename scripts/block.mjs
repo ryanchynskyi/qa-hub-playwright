@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * Runs a Playwright agent on a phase-2 block in its own git worktree (COVERAGE.md, track II-3).
+ * Runs a Playwright agent on a phase block in its own git worktree (COVERAGE.md, track II-3).
  * Subagents of one session share one MCP server: one browser, one root, files land in the main
  * repo. A separate `claude -p` per worktree gets a server of its own, rooted in that worktree.
  *
  *   node scripts/block.mjs <block> <planner|generator|healer> <brief-file>
  *   node scripts/block.mjs --remove <block>
  *
- * The worktree is ../qa-hub-wt/<block> on branch phase2-<block>, from origin/main. The log goes to
+ * The worktree is ../qa-hub-wt/<block> on branch phase3-<block>, from origin/main. The log goes to
  * .stack/blocks/<brief file name>.log, so two agents with their own briefs can share a block. The local stack must be running; blocks share it.
  * Env (also read from .env): APP_DIR - the app clone; CLAUDE_BIN - the claude executable, by default
  * `claude` from PATH, or the one bundled with the VS Code extension.
@@ -104,7 +104,7 @@ if (!first || !['planner', 'generator', 'healer'].includes(second) || !briefFile
 if (!process.env.APP_DIR) fail('set APP_DIR in .env to the app clone');
 
 const dir = resolve(root, '../qa-hub-wt', first);
-if (!existsSync(dir)) createWorktree(dir, `phase2-${first}`);
+if (!existsSync(dir)) createWorktree(dir, `phase3-${first}`);
 
 const agent = `playwright-test-${second}`;
 const logDir = resolve(root, '.stack/blocks');
