@@ -1,0 +1,14 @@
+A run answered to the end does not open the results.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..7a340750 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -206,7 +206,7 @@ function SectionView({ idx, section }: { idx: CatalogIndex; section: CatalogSect
+         answer: null,
+         pending: false,
+         error: null,
+-        done: all,
++        done: false,
+         bonus: 0,
+         checks: {},
+         startedAt: saved.startedAt,

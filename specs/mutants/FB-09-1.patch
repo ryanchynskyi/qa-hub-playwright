@@ -1,0 +1,14 @@
+The quick run does not put junior questions first.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..f2af8d7e 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -250,7 +250,7 @@ function SectionView({ idx, section }: { idx: CatalogIndex; section: CatalogSect
+     const ids = pickIds(questions, progress.questions);
+     const junior = new Set(questions.filter((q) => q.level === 'junior').map((q) => q.id));
+     start(
+-      [...ids.filter((id) => junior.has(id)), ...ids.filter((id) => !junior.has(id))].slice(
++      [...ids].slice(
+         0,
+         QUICK_COUNT,
+       ),

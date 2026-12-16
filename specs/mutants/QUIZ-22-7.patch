@@ -1,0 +1,14 @@
+The saved run forgets the verdicts.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..07945500 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -193,7 +193,7 @@ function SectionView({ idx, section }: { idx: CatalogIndex; section: CatalogSect
+     const res = Object.fromEntries(
+       ids.filter((id) => saved.res[id]).map((id) => [id, saved.res[id]!]),
+     );
+-    const n = answeredCount({ ids, res, startedAt: saved.startedAt });
++    const n = answeredCount({ ids, res, startedAt: saved.startedAt }); for (const k in res) res[k] = 'y';
+     const all = n >= ids.length;
+     setSaved(null);
+     update((s) => ({

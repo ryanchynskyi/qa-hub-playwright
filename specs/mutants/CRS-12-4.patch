@@ -1,0 +1,15 @@
+The card comes after the add-date block.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+index 5837a8ca..eb89cfeb 100644
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -408,8 +408,8 @@ export function WeekHome({
+         </section>
+       </div>
+       {asked}
+-      {children}
+       {addDate}
++      {children}
+     </>
+   );
+ }

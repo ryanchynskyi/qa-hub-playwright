@@ -1,0 +1,14 @@
+A newcomer's home starts the quick run.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+index 5837a8ca..1fb47178 100644
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -127,7 +127,7 @@ export function WeekHome({
+   const start = isNewcomer(attempts, planned?.days);
+   const startTopic = focus ? (skills[0]?.topicId ?? null) : null;
+   const startSection = startTopic ? (idx.sectionsByTopic.get(startTopic)?.[0] ?? null) : null;
+-  const startTo = startSection ? `/quiz/${startSection}?quick=1` : '/quiz?pick=1';
++  const startTo = startSection ? `/quiz/${startSection}?quick=1` : '/quiz/sql?quick=1';
+   const startTopicName = startTopic ? (idx.topicName.get(startTopic) ?? '') : '';
+   const steps = [
+     { key: 'quiz', done: false, to: startTo, title: w.stepQuiz, sub: w.stepQuizSub },

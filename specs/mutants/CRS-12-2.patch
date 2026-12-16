@@ -1,0 +1,14 @@
+The first course of the list wins, not the newest.
+diff --git a/apps/web/src/lib/continue-course.ts b/apps/web/src/lib/continue-course.ts
+index c09ca08d..06203a10 100644
+--- a/apps/web/src/lib/continue-course.ts
++++ b/apps/web/src/lib/continue-course.ts
+@@ -27,7 +27,7 @@ export function continueCandidates(
+     if (!answered && !stamps.length) return [];
+     return [{ def, order, at: stamps.length ? Math.max(...stamps) : 0 }];
+   });
+-  return ranked.sort((a, b) => b.at - a.at || a.order - b.order).map((r) => r.def);
++  return ranked.sort((a, b) => a.order - b.order).map((r) => r.def);
+ }
+ 
+ export interface ContinueInfo {

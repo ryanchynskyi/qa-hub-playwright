@@ -1,0 +1,14 @@
+A guest is offered a locked chapter.
+diff --git a/packages/shared/src/course.ts b/packages/shared/src/course.ts
+index 0a88a899..364e4d2b 100644
+--- a/packages/shared/src/course.ts
++++ b/packages/shared/src/course.ts
+@@ -232,7 +232,7 @@ export type ChapterStatus = 'done' | 'current' | 'todo' | 'locked';
+ 
+ /** Guests may use the first COURSE_GUEST_CHAPTERS chapters only. */
+ export const chapterLocked = (c: CourseChapter, guest: boolean): boolean =>
+-  guest && c.position > COURSE_GUEST_CHAPTERS;
++  guest && c.position > COURSE_GUEST_CHAPTERS + 1;
+ 
+ /** Done / locked / the first unfinished open chapter is current / the rest todo. */
+ export function chapterStatuses(

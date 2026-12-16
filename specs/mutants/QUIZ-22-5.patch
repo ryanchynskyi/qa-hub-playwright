@@ -1,0 +1,14 @@
+A finished run stays saved.
+diff --git a/apps/web/src/lib/quiz-resume.ts b/apps/web/src/lib/quiz-resume.ts
+index dff19f9b..07d891f1 100644
+--- a/apps/web/src/lib/quiz-resume.ts
++++ b/apps/web/src/lib/quiz-resume.ts
+@@ -37,7 +37,7 @@ export function persistRun(sectionId: string, run: RunLike | null): void {
+   const s = store();
+   if (!s) return;
+   try {
+-    if (!run || run.done || !run.ids.length || !run.startedAt) s.removeItem(KEY + sectionId);
++    if (!run || !run.ids.length || !run.startedAt) s.removeItem(KEY + sectionId);
+     else
+       s.setItem(
+         KEY + sectionId,

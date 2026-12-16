@@ -1,0 +1,13 @@
+?quick=1 stays in the URL.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..72f5275d 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -245,7 +245,6 @@ function SectionView({ idx, section }: { idx: CatalogIndex; section: CatalogSect
+   const quick = params.get('quick');
+   useEffect(() => {
+     if (!quick || !questions) return;
+-    setParams({}, { replace: true });
+     if (session.run && !session.run.done) return;
+     const ids = pickIds(questions, progress.questions);
+     const junior = new Set(questions.filter((q) => q.level === 'junior').map((q) => q.id));

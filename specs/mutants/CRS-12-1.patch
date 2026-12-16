@@ -1,0 +1,14 @@
+The card always names chapter 1.
+diff --git a/apps/web/src/lib/continue-course.ts b/apps/web/src/lib/continue-course.ts
+index c09ca08d..346cff20 100644
+--- a/apps/web/src/lib/continue-course.ts
++++ b/apps/web/src/lib/continue-course.ts
+@@ -59,7 +59,7 @@ export function continueInfo(
+   return {
+     slug: def.slug,
+     to: stepHref(next.chapter.id, next.step, def.base),
+-    position: next.chapter.position,
++    position: 1,
+     chapterTitle: next.chapter.title,
+     total: summary.total,
+     doneChapters: summary.doneChapters,
