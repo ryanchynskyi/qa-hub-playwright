@@ -280,6 +280,12 @@ export type Progress = z.infer<typeof Progress>;
 /** Comments: only the fields tests read; zod drops the rest. */
 export const Comments = z.object({ items: z.array(z.object({ text: z.string() })) });
 export type Comments = z.infer<typeof Comments>;
+export const CommentCreated = z.object({ id: z.number().int() });
+export type CommentCreated = z.infer<typeof CommentCreated>;
+
+/** GET /admin/chat/bans */
+export const ChatBans = z.array(z.object({ userId: z.string(), email: z.string() }));
+export type ChatBans = z.infer<typeof ChatBans>;
 
 /** Bug reports and feedback ($APP_DIR packages/shared/src/bug-report.ts, community.ts). */
 const UploadStatus = z.enum(['open', 'done']);

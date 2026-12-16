@@ -13,7 +13,9 @@ import {
   AuthResponse,
   BugReportCreated,
   Catalog,
+  ChatBans,
   CheckResult,
+  CommentCreated,
   type CourseSlug,
   Comments,
   DailyCount,
@@ -257,13 +259,21 @@ export class ApiClient {
     await expectStatus(res, 204);
   }
 
-  sendBugReport(text: string, token?: string): Promise<z.infer<typeof BugReportCreated>> {
-    const data = { ...UPLOAD_CONTEXT, text };
+  sendBugReport(
+    text: string,
+    token?: string,
+    route: string = UPLOAD_CONTEXT.route,
+  ): Promise<z.infer<typeof BugReportCreated>> {
+    const data = { ...UPLOAD_CONTEXT, text, route };
     return this.postJson('bug-reports', data, BugReportCreated, token, 201);
   }
 
-  sendFeedback(rating: number, token?: string): Promise<z.infer<typeof FeedbackCreated>> {
-    const data = { ...UPLOAD_CONTEXT, rating };
+  sendFeedback(
+    rating: number,
+    token?: string,
+    text?: string,
+  ): Promise<z.infer<typeof FeedbackCreated>> {
+    const data = { ...UPLOAD_CONTEXT, rating, text };
     return this.postJson('feedback', data, FeedbackCreated, token, 201);
   }
 
@@ -306,12 +316,19 @@ export class ApiClient {
   }
 
   /** Comments target a question (or another `targetType`) by id. */
-  async postComment(token: string, targetId: string, text: string): Promise<void> {
-    const res = await this.raw.post('comments', {
-      data: { targetType: 'question', targetId, text },
-      headers: bearer(token),
-    });
-    await expectStatus(res, 201);
+  postComment(token: string, targetId: string, text: string): Promise<CommentCreated> {
+    const data = { targetType: 'question', targetId, text };
+    return this.postJson('comments', data, CommentCreated, token, 201);
+  }
+
+  /** Accounts banned from commenting. */
+  chatBans(adminToken: string): Promise<ChatBans> {
+    return this.getJson('admin/chat/bans', ChatBans, adminToken);
+  }
+
+  async updateDisplayName(token: string, displayName: string): Promise<void> {
+    const res = await this.raw.patch('me', { data: { displayName }, headers: bearer(token) });
+    await expectStatus(res, 200);
   }
 
   async comments(targetId: string): Promise<Comments['items']> {
