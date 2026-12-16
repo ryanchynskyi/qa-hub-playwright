@@ -1,0 +1,14 @@
+The search skips the text.
+diff --git a/apps/web/src/views/admin/Inbox.tsx b/apps/web/src/views/admin/Inbox.tsx
+index 708b0227..bcbaf3e4 100644
+--- a/apps/web/src/views/admin/Inbox.tsx
++++ b/apps/web/src/views/admin/Inbox.tsx
+@@ -108,7 +108,7 @@ function entryAuthor(e: InboxEntry, t: Messages): string {
+ export function matches(e: InboxEntry, q: string, t: Messages): boolean {
+   const needle = q.trim().toLowerCase();
+   if (!needle) return true;
+-  return [entryText(e, t), entryRoute(e, t), entryAuthor(e, t)].some((s) =>
++  return [entryRoute(e, t), entryAuthor(e, t)].some((s) =>
+     s.toLowerCase().includes(needle),
+   );
+ }

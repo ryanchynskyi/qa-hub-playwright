@@ -1,0 +1,13 @@
+An expanded comment has no text.
+diff --git a/apps/web/src/views/admin/Inbox.tsx b/apps/web/src/views/admin/Inbox.tsx
+index 708b0227..f7c3781b 100644
+--- a/apps/web/src/views/admin/Inbox.tsx
++++ b/apps/web/src/views/admin/Inbox.tsx
+@@ -453,7 +453,6 @@ export function InboxBody({
+   const c = e.item;
+   return (
+     <div className="bugrep">
+-      <p className="txt">{c.text}</p>
+       <div className="fbactions">
+         <Link className="btn" to={contextHref} data-testid="admin-comment-context">
+           {t.admin.inboxOpenContext}

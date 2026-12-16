@@ -22,6 +22,7 @@ test.describe('Admin tabs and period', () => {
         await admin.open(`?tab=${key}`);
         await expect(admin.panel).toHaveAttribute('data-key', key);
         await expect(admin.tab(key)).toHaveAttribute('data-state', 'active');
+        await expect(admin.tabContent(key)).toBeVisible();
       }
 
       // 3. Open an unknown tab
@@ -63,9 +64,9 @@ test.describe('Admin tabs and period', () => {
       await expect(admin.period(30)).toHaveAttribute('aria-pressed', 'true');
 
       // 2. Click 7 days
-      const week = admin.statsRequest(7);
+      const asked = admin.recordPeriods();
       await admin.period(7).click();
-      await week;
+      await expect.poll(asked).toEqual(['7']);
       await expect(admin.page).toHaveURL(
         (url) => url.searchParams.get('days') === '7' && url.searchParams.get('tab') === 'courses',
       );
@@ -73,16 +74,14 @@ test.describe('Admin tabs and period', () => {
       await expect(admin.period(30)).toHaveAttribute('data-state', 'idle');
 
       // 3. Click 90 days
-      const quarter = admin.statsRequest(90);
       await admin.period(90).click();
-      await quarter;
+      await expect.poll(asked).toEqual(['7', '90']);
       await expect(admin.page).toHaveURL((url) => url.searchParams.get('days') === '90');
       await expect(admin.period(90)).toHaveAttribute('data-state', 'active');
 
       // 4. Click 30 days: the default is expressed by the absence of the param
-      const month = admin.statsRequest(30);
       await admin.period(30).click();
-      await month;
+      await expect.poll(asked).toEqual(['7', '90', '30']);
       await expect(admin.page).toHaveURL(
         (url) => !url.searchParams.has('days') && url.searchParams.get('tab') === 'courses',
       );
@@ -95,15 +94,14 @@ test.describe('Admin tabs and period', () => {
     { tag: ['@REQ-ADM-07'] },
     async ({ admin }) => {
       // 1. Open with ?days=90
-      const quarter = admin.statsRequest(90);
+      const asked = admin.recordPeriods();
       await admin.open('?days=90');
-      await quarter;
+      await expect.poll(asked).toEqual(['90']);
       await expect(admin.period(90)).toHaveAttribute('data-state', 'active');
 
       // 2. Open with ?days=14
-      const month = admin.statsRequest(30);
       await admin.open('?days=14');
-      await month;
+      await expect.poll(asked).toEqual(['90', '30']);
       await expect(admin.period(30)).toHaveAttribute('data-state', 'active');
     },
   );
@@ -123,9 +121,9 @@ test.describe('Admin tabs and period', () => {
         await expect(admin.periodButtons.filter({ visible: true })).toHaveCount(0);
 
         // 2. Select 7 days
-        const week = admin.statsRequest(7);
+        const asked = admin.recordPeriods();
         await admin.periodSelect.selectOption('7');
-        await week;
+        await expect.poll(asked).toEqual(['7']);
         await expect(admin.page).toHaveURL((url) => url.searchParams.get('days') === '7');
         await expect(admin.periodSelect).toHaveValue('7');
       },
@@ -139,13 +137,16 @@ test.describe('Admin tabs and period', () => {
         await admin.open();
         await expect(admin.panel).toHaveAttribute('data-key', 'overview');
         await expect.poll(async () => (await admin.tabStrip()).overflow).toBeGreaterThan(0);
-        expect(await admin.tabStrip()).toMatchObject({ scrollLeft: 0, pageOverflow: 0 });
+        await expect.poll(() => admin.tabStrip()).toMatchObject({ scrollLeft: 0, pageOverflow: 0 });
 
-        // 2. Click the last tab: the strip scrolls, the page still does not overflow
+        // 2. Swipe the strip: it scrolls
+        await admin.swipeTabs();
+        await expect.poll(async () => (await admin.tabStrip()).scrollLeft).toBeGreaterThan(0);
+
+        // 3. Click the last tab: it opens, the page still does not overflow
         await admin.tab('bans').click();
         await expect(admin.panel).toHaveAttribute('data-key', 'bans');
-        await expect.poll(async () => (await admin.tabStrip()).scrollLeft).toBeGreaterThan(0);
-        expect((await admin.tabStrip()).pageOverflow).toBe(0);
+        await expect.poll(async () => (await admin.tabStrip()).pageOverflow).toBe(0);
       },
     );
   });

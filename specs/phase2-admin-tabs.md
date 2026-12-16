@@ -13,9 +13,17 @@ These win over the rest of the plan. Checked against the app at `320dde4e`.
   `postComment` returns `{ id }`, a number.
 - `rowKeys()` and `chipCounts()` read once: always `expect.poll(() => admin.rowKeys()).toEqual([...])`.
 - Tags go into `tag`, never into the title: `{ tag: ['@REQ-ADM-07'] }`.
-- `statsRequest(days)`: start it before the click, `await` it after; that wait is the proof, no extra
-  `expect` on the URL of the request.
-- 1.1: the six tabs are a constant list in the spec; assert `panel` and `tab` in the loop, no `if`.
+- No `statsRequest(days)`: a bare wait dies by timeout, and a mutant killed by a timeout counts as
+  `error`. Start `const asked = admin.recordPeriods()` before the click and prove the request with
+  `await expect.poll(asked).toEqual(['7', '90', '30'])`.
+- 1.1: the six tabs are a constant list in the spec; assert `panel`, `tab` and `tabContent` (a block
+  only that tab has) in the loop, no `if`.
+- 1.6: `swipeTabs()` proves the scroll before the click on `bans`: Playwright's own scroll into view
+  also works on `overflow-x: hidden`.
+- 2.5: the bug, the feedback and the comment all have the second line; `row().item` is the row with
+  its body.
+- 2.9, 2.10: after the first click load the inbox again and expect `idle`, then click twice; one API
+  read right after the click is a race.
 - 2.8: without bug H. Whether a ticked row hidden by the search must be closed is a question for the
   app's owner, so no test fixes today's answer. Three rows: the ticked bug, the ticked feedback and
   the unticked bug U; after the click only U is left, and under `all` the two are `done`, U `open`.

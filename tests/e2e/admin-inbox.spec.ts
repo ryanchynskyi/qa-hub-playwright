@@ -110,37 +110,40 @@ test.describe('Admin inbox', () => {
     'a row expands to its body and the actions of its kind',
     { tag: ['@REQ-ADM-08'] },
     async ({ api, admin, user, catalog }) => {
-      // 1. Create a two-line bug, a feedback and a comment; every row starts collapsed
+      // 1. Create a two-line bug, feedback and comment; every row starts collapsed, one line shown
       const marker = uniqueText('inbox');
       const second = uniqueText('body');
-      const bug = await api.sendBugReport(`${marker}\n${second}`);
-      const feedback = await api.sendFeedback(4, undefined, marker);
-      const comment = await api.postComment(user.token, catalog.questions[0]!.id, marker);
+      const text = `${marker}\n${second}`;
+      const bug = await api.sendBugReport(text);
+      const feedback = await api.sendFeedback(4, undefined, text);
+      const comment = await api.postComment(user.token, catalog.questions[0]!.id, text);
       await admin.openInbox(marker);
       const bugRow = admin.row('bug', bug.id);
       const feedbackRow = admin.row('feedback', feedback.id);
       const commentRow = admin.row('comment', comment.id);
       await expect(admin.inboxRows).toHaveCount(3);
-      await expect(admin.bug(bug.id)).toContainText(marker);
-      await expect(admin.bug(bug.id)).not.toContainText(second);
-      await expect(bugRow.toggle).toHaveAttribute('aria-expanded', 'false');
-      await expect(feedbackRow.toggle).toHaveAttribute('aria-expanded', 'false');
-      await expect(commentRow.toggle).toHaveAttribute('aria-expanded', 'false');
+      for (const row of [bugRow, feedbackRow, commentRow]) {
+        await expect(row.item).toContainText(marker);
+        await expect(row.item).not.toContainText(second);
+        await expect(row.toggle).toHaveAttribute('aria-expanded', 'false');
+      }
 
       // 2. Expand the bug
       await bugRow.toggle.click();
       await expect(bugRow.toggle).toHaveAttribute('aria-expanded', 'true');
-      await expect(admin.bug(bug.id)).toContainText(second);
+      await expect(bugRow.item).toContainText(second);
       await expect(admin.bugToggle(bug.id)).toBeVisible();
 
       // 3. Expand the feedback: the bug collapses
       await feedbackRow.toggle.click();
+      await expect(feedbackRow.item).toContainText(second);
       await expect(admin.feedbackToggle).toBeVisible();
       await expect(bugRow.toggle).toHaveAttribute('aria-expanded', 'false');
       await expect(admin.bugToggle(bug.id)).toHaveCount(0);
 
       // 4. Expand the comment
       await commentRow.toggle.click();
+      await expect(commentRow.item).toContainText(second);
       await expect(admin.commentContext).toBeVisible();
       await expect(admin.commentDelete).toBeVisible();
       await expect(admin.commentDelete).toHaveAttribute('data-state', 'idle');
@@ -163,7 +166,9 @@ test.describe('Admin inbox', () => {
       const bug = await api.sendBugReport(`${marker} alpha`);
       const feedback = await api.sendFeedback(4, undefined, `${marker} bravo`);
       await admin.openInbox(marker);
-      await expect.poll(() => admin.rowKeys()).toEqual([`feedback:${feedback.id}`, `bug:${bug.id}`]);
+      await expect
+        .poll(() => admin.rowKeys())
+        .toEqual([`feedback:${feedback.id}`, `bug:${bug.id}`]);
 
       // 2. Search for the bug's text in upper case
       await admin.search.fill(`${marker} alpha`.toUpperCase());
@@ -197,7 +202,7 @@ test.describe('Admin inbox', () => {
   );
 
   test(
-    '«Закрити вибрані» closes the ticked bug and feedback that are shown, nothing else',
+    '«Закрити вибрані» closes the ticked bug and feedback, nothing else',
     { tag: ['@REQ-ADM-08'] },
     async ({ api, admin }) => {
       // 1. Create a bug and a feedback to tick and a bug U that is never ticked
@@ -246,9 +251,16 @@ test.describe('Admin inbox', () => {
       await admin.commentDelete.click();
       await expect(admin.commentDelete).toHaveAttribute('data-state', 'confirm');
       expect(await texts()).toContain(marker);
-      await expect(row.head).toBeVisible();
 
-      // 3. Click delete again: the comment is gone from the list and from the API
+      // 3. Load the inbox again: the comment is still there, so the first click sent nothing
+      await admin.openInbox(marker);
+      await expect(row.head).toBeVisible();
+      await row.toggle.click();
+      await expect(admin.commentDelete).toHaveAttribute('data-state', 'idle');
+
+      // 4. Click delete twice: the comment is gone from the list and from the API
+      await admin.commentDelete.click();
+      await expect(admin.commentDelete).toHaveAttribute('data-state', 'confirm');
       await admin.commentDelete.click();
       await expect(row.head).toHaveCount(0);
       await expect.poll(texts).not.toContain(marker);
@@ -264,7 +276,8 @@ test.describe('Admin inbox', () => {
       const comment = await api.postComment(user.token, catalog.questions[0]!.id, marker);
       const bannedEmails = async () => (await api.chatBans(adminToken)).map((ban) => ban.email);
       await admin.openInbox(marker);
-      await admin.row('comment', comment.id).toggle.click();
+      const row = admin.row('comment', comment.id);
+      await row.toggle.click();
       await expect(admin.commentBan).toHaveAttribute('data-state', 'idle');
 
       // 2. Click ban once: it only asks for confirmation
@@ -272,7 +285,14 @@ test.describe('Admin inbox', () => {
       await expect(admin.commentBan).toHaveAttribute('data-state', 'confirm');
       expect(await bannedEmails()).not.toContain(user.email);
 
-      // 3. Click ban again: the author is banned
+      // 3. Load the inbox again: the author is not banned, so the first click sent nothing
+      await admin.openInbox(marker);
+      await row.toggle.click();
+      await expect(admin.commentBan).toHaveAttribute('data-state', 'idle');
+
+      // 4. Click ban twice: the author is banned
+      await admin.commentBan.click();
+      await expect(admin.commentBan).toHaveAttribute('data-state', 'confirm');
       await admin.commentBan.click();
       await expect(admin.commentBan).toHaveAttribute('data-state', 'done');
       await expect.poll(bannedEmails).toContain(user.email);

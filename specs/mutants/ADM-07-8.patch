@@ -1,0 +1,14 @@
+The courses tab shows the analytics.
+diff --git a/apps/web/src/views/Admin.tsx b/apps/web/src/views/Admin.tsx
+index 1fea9d72..0df1ed46 100644
+--- a/apps/web/src/views/Admin.tsx
++++ b/apps/web/src/views/Admin.tsx
+@@ -214,7 +214,7 @@ function AdminApp({
+       </OverviewTab>
+     );
+   } else if (tab === 'courses') {
+-    panel = <CoursesTab stats={stats} t={t} names={names} />;
++    panel = <AnalyticsTab stats={stats} t={t} sectionNames={sectionNames} names={names} />;
+   } else if (tab === 'analytics') {
+     panel = (
+       <AnalyticsTab

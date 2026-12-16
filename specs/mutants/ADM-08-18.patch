@@ -1,0 +1,17 @@
+Ban asks to confirm, but the first click already bans.
+diff --git a/apps/web/src/views/admin/Inbox.tsx b/apps/web/src/views/admin/Inbox.tsx
+index 708b0227..61cd193d 100644
+--- a/apps/web/src/views/admin/Inbox.tsx
++++ b/apps/web/src/views/admin/Inbox.tsx
+@@ -294,7 +294,10 @@ function ConfirmButton({
+       data-state={state}
+       disabled={disabled || state === 'busy'}
+       onClick={() => {
+-        if (state === 'idle') return setState('confirm');
++        if (state === 'idle') {
++          if (testId === 'admin-comment-ban') void onConfirm();
++          return setState('confirm');
++        }
+         setState('busy');
+         void onConfirm().finally(() => setState('idle'));
+       }}

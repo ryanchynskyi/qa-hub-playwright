@@ -1,0 +1,15 @@
+The period buttons stay on a phone.
+diff --git a/apps/web/src/styles/app-admin.css b/apps/web/src/styles/app-admin.css
+index 5cde46a7..556719e5 100644
+--- a/apps/web/src/styles/app-admin.css
++++ b/apps/web/src/styles/app-admin.css
+@@ -661,9 +661,6 @@ figure.adm-card {
+   .adm-head .note {
+     display: none;
+   }
+-  .adm-seg {
+-    display: none;
+-  }
+   .adm-periodselect {
+     display: inline-flex;
+   }

@@ -1,6 +1,7 @@
-import { expect, type Locator, type Page, type Request } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { AdminBugReports } from '../api/schemas';
 import { byTestId } from '../helpers/locators';
+import { recordUrls } from '../helpers/network';
 
 export type AdminTabKey = 'overview' | 'courses' | 'analytics' | 'inbox' | 'content' | 'bans';
 export type AdminPeriod = 7 | 30 | 90;
@@ -80,9 +81,27 @@ export class AdminPage {
     return this.page.locator(`[data-testid="admin-period"][data-value="${days}"]`);
   }
 
-  /** The next stats request for this period; call it before the click or the goto. */
-  statsRequest(days: AdminPeriod): Promise<Request> {
-    return this.page.waitForRequest((req) => req.url().endsWith(`/admin/stats?days=${days}`));
+  /**
+   * A block only this tab has: the panel's `data-key` names the tab, not what is drawn in it. Курси
+   * has none of its own (the table is also on Огляд, a course funnel on Аналітика), but has both.
+   */
+  tabContent(key: AdminTabKey): Locator {
+    return {
+      overview: this.kpis,
+      courses: this.panel
+        .filter({ has: this.page.getByTestId('admin-courses') })
+        .filter({ has: this.page.locator('[data-testid="admin-funnel"][data-key^="course-"]') }),
+      analytics: byTestId(this.page, 'admin-funnel', 'recall'),
+      inbox: this.page.getByTestId('admin-inbox'),
+      content: this.page.getByTestId('admin-content'),
+      bans: this.page.getByTestId('admin-chat-bans'),
+    }[key];
+  }
+
+  /** Reads the `days` of every stats request the page has sent since this call, in their order. */
+  recordPeriods(): () => (string | null)[] {
+    const urls = recordUrls(this.page, '/admin/stats');
+    return () => urls.map((url) => new URL(url).searchParams.get('days'));
   }
 
   /** Sideways scroll of the tab strip, and how far the page itself overflows the screen. */
@@ -96,6 +115,12 @@ export class AdminPage {
         pageOverflow: page.scrollWidth - page.clientWidth,
       };
     });
+  }
+
+  /** A finger or a trackpad moves the strip; a click would scroll it even with `overflow: hidden`. */
+  async swipeTabs(): Promise<void> {
+    await this.tab('overview').hover();
+    await this.page.mouse.wheel(200, 0);
   }
 
   /** Opens the inbox narrowed to the rows with `marker`; the status stays at its default, `open`. */
@@ -120,13 +145,17 @@ export class AdminPage {
     });
   }
 
-  /** One inbox row. Bug and comment ids are both numbers, so the kind is part of the key. */
+  /**
+   * One inbox row. Bug and comment ids are both numbers, so the kind is part of the key. `item` is
+   * the row with its expanded body; a comment's has no test id.
+   */
   row(kind: 'bug' | 'feedback' | 'comment', id: number | string) {
     const head = this.page.locator(
       `[data-testid="admin-inbox-item"][data-value="${kind}"][data-key="${id}"]`,
     );
     return {
       head,
+      item: this.page.locator('li').filter({ has: head }),
       toggle: head.getByTestId('admin-inbox-toggle'),
       select: head.getByTestId('admin-inbox-select'),
     };
