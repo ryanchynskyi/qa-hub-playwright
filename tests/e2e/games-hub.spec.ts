@@ -66,8 +66,10 @@ test.describe('Games hub', () => {
         await expect(shell.tabbar).toBeVisible();
         await expect(shell.link('games')).toBeHidden();
 
-        // 2. shell.open('games') (opens nav-more, then clicks nav-games)
-        await shell.open('games');
+        // 2. Open the «Ще» sheet and click nav-games in it
+        await shell.openMoreSheet();
+        await expect(shell.link('games')).toBeVisible();
+        await shell.link('games').click();
         await expect(page).toHaveURL(/\/games$/);
         await expect(games.root).toBeVisible();
       },
