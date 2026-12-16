@@ -1,0 +1,14 @@
+A timed-out run marks the level as done.
+diff --git a/apps/web/src/lib/level-progress.ts b/apps/web/src/lib/level-progress.ts
+index 03aa5aa9..72f87a9e 100644
+--- a/apps/web/src/lib/level-progress.ts
++++ b/apps/web/src/lib/level-progress.ts
+@@ -37,7 +37,7 @@ export function withLevelRun(
+   const old = levels[id];
+   const next: LevelProgress = {
+     best: Math.max(old?.best ?? 0, run.score),
+-    ...(old?.completedAt || run.allFound ? { completedAt: old?.completedAt ?? run.at } : {}),
++    ...(old?.completedAt || run.score > 0 ? { completedAt: old?.completedAt ?? run.at } : {}),
+   };
+   const time = run.allFound ? Math.min(old?.bestTime ?? Infinity, run.secondsUsed) : old?.bestTime;
+   if (time !== undefined && Number.isFinite(time)) next.bestTime = time;

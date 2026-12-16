@@ -1,0 +1,13 @@
+The progress is not saved.
+diff --git a/apps/web/src/lib/bughunt.ts b/apps/web/src/lib/bughunt.ts
+index 4f754e2b..edb7f01e 100644
+--- a/apps/web/src/lib/bughunt.ts
++++ b/apps/web/src/lib/bughunt.ts
+@@ -79,7 +79,6 @@ export const useBugProgress = store.use;
+ 
+ function save(next: BugProgress) {
+   try {
+-    localStorage.setItem(KEY, JSON.stringify(next));
+   } catch {
+     // Still shown for this visit.
+   }

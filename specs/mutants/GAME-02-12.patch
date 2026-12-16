@@ -1,0 +1,14 @@
+× leaves the level without asking.
+diff --git a/apps/web/src/views/BugPlay.tsx b/apps/web/src/views/BugPlay.tsx
+index 9981007f..3c22eef1 100644
+--- a/apps/web/src/views/BugPlay.tsx
++++ b/apps/web/src/views/BugPlay.tsx
+@@ -261,7 +261,7 @@ export function BugPlay({
+       className="bh-x"
+       aria-label={b.bar.close}
+       data-testid="bughunt-close"
+-      onClick={() => setConfirm(true)}
++      onClick={onExit}
+     >
+       <svg
+         width="18"

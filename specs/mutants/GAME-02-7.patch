@@ -1,0 +1,14 @@
+The timer is low already at 20 s.
+diff --git a/apps/web/src/views/BugPlay.tsx b/apps/web/src/views/BugPlay.tsx
+index 9981007f..268448e4 100644
+--- a/apps/web/src/views/BugPlay.tsx
++++ b/apps/web/src/views/BugPlay.tsx
+@@ -250,7 +250,7 @@ export function BugPlay({
+       aria-label={b.bar.timer(left)}
+       data-testid="bughunt-timer"
+       data-value={left}
+-      data-state={left < 20 ? 'low' : 'ok'}
++      data-state={left <= 20 ? 'low' : 'ok'}
+     >
+       {mmss(left)}
+     </span>

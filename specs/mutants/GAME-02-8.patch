@@ -1,0 +1,14 @@
+The final score may be negative.
+diff --git a/packages/shared/src/bug-hunt-engine.ts b/packages/shared/src/bug-hunt-engine.ts
+index 754f04d7..95e6a9eb 100644
+--- a/packages/shared/src/bug-hunt-engine.ts
++++ b/packages/shared/src/bug-hunt-engine.ts
+@@ -112,7 +112,7 @@ export function finishBugRun(level: BugLevel, state: BugRunState, secondsLeft: n
+   const all = missed.length === 0;
+   const timeBonus = huntTimeBonus(all, secondsLeft);
+   return {
+-    score: Math.max(0, state.score + timeBonus),
++    score: state.score + timeBonus,
+     timeBonus,
+     foundIds,
+     missed,
