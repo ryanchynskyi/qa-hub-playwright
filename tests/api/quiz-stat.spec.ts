@@ -4,6 +4,8 @@ import { expect, test } from '../../src/fixtures';
 
 // The stat is global and cumulative, and the server counts an answerer once per question and day:
 // an account by its id, a guest by the IP, which every local test shares. Not prod-safe: it writes.
+// shortcut: a random question keeps parallel tests off each other's aggregate; a collision is
+// possible but rare, move to a per-test question pool if these ever flake.
 test.describe('POST /quiz/check: correct-answer share', () => {
   /**
    * A random question nobody has answered before, after one correct answer of each voter; `counts`

@@ -225,12 +225,16 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
       email: uniqueEmail('pw-voter'),
       password: DEFAULT_PASSWORD,
     }));
-    const tokens: string[] = [];
-    for (const account of accounts) {
-      tokens.push((await api.register({ ...account, displayName: 'PW Voter' })).accessToken);
+    try {
+      const tokens: string[] = [];
+      for (const account of accounts) {
+        tokens.push((await api.register({ ...account, displayName: 'PW Voter' })).accessToken);
+      }
+      await use(tokens);
+    } finally {
+      // All at once: a failed register or delete must not leave the other accounts behind.
+      await Promise.all(accounts.map((account) => deleteAccountIfExists(api, account)));
     }
-    await use(tokens);
-    for (const [i, { email }] of accounts.entries()) await api.deleteAccount(tokens[i]!, email);
   },
 
   otherPage: async ({ browser, lang, visitor, otherUser }, use) => {

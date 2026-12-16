@@ -1,5 +1,14 @@
 # Phase 2, plan block: interview and preparation plan (part 1, no server clock)
 
+## Update 2026-12-16: the app's changes since 2026-11-22 (issue #78)
+
+Wins over everything below.
+
+- Interview dates go from tomorrow to today + 14 (was + 7).
+- The dashboard has no ticker, no «Як працює план» and no tasks per day: 4.3 and 4.5 are dropped, 4.1
+  checks the days and the main action (`dash-cta` `plan`).
+- 3.4: while the start checklist shows, its `date` step leads to the form, not `dash-add-date`.
+
 ## Application Overview
 
 ## Overview

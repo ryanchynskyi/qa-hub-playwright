@@ -1,4 +1,4 @@
-An article of an unknown chapter redirects to the dashboard instead of the not-found page.
+Практика and Тест of an unknown chapter redirect to the dashboard instead of the not-found page.
 diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
 index 07fbcf38..a3ed69e7 100644
 --- a/apps/web/src/views/CourseStep.tsx

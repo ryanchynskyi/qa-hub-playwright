@@ -114,7 +114,7 @@ test.describe('PLAN-11 «Як пройшла?», move, history, profile tiles (U
       await expect(askCard.root).toHaveAttribute('data-state', 'late');
       await expect(askCard.root).toHaveAttribute('data-value', day(1));
 
-      // 3. Clock D0+9 (day 8): no card, no ticker item; the history keeps the row without a result.
+      // 3. Clock D0+9 (day 8): no card; the history keeps the row without a result.
       await serverClock(noon(9));
       await signIn(user);
       await page.clock.setSystemTime(noon(9));

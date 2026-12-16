@@ -1,4 +1,4 @@
-A new visitor gets the focus wizard instead of the guest home (it opens without a finished first run).
+The guest home opens full screen, without the shell (as if the first run were finished).
 diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
 index edfc55c5..841bbca9 100644
 --- a/apps/web/src/Layout.tsx

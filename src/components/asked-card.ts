@@ -24,8 +24,6 @@ export class AskedCard {
   readonly thanks: Locator;
   /** `data-value` = marks + own questions saved; absent when nothing is marked. */
   readonly thanksCount: Locator;
-  /** «Повтори їхні розділи»: `data-key` = section id. */
-  readonly sections: Locator;
   readonly sheet: Locator;
   /** Stored own questions (history sheet): `data-value` = count. */
   readonly stored: Locator;
@@ -43,7 +41,6 @@ export class AskedCard {
     this.error = page.getByTestId('asked-error');
     this.thanks = page.getByTestId('asked-thanks');
     this.thanksCount = page.getByTestId('asked-thanks-count');
-    this.sections = page.getByTestId('asked-section');
     this.sheet = page.getByTestId('asked-sheet');
     this.stored = page.getByTestId('asked-stored');
   }

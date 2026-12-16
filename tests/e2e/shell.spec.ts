@@ -11,10 +11,14 @@ test.describe('shell navigation', { tag: ['@responsive', '@prod-safe'] }, () => 
   test(
     'main links open their pages and mark themselves active',
     { tag: ['@REQ-GEN-01'] },
-    async ({ shell, quiz, kb }) => {
+    async ({ shell, quiz, recall, kb }) => {
       await shell.open('quiz');
       await expect(quiz.root).toBeVisible();
       await shell.expectActive('quiz');
+
+      await shell.open('recall');
+      await expect(recall.start).toBeVisible();
+      await shell.expectActive('recall');
 
       await shell.open('kb');
       await expect(kb.home).toBeVisible();
@@ -28,7 +32,10 @@ test.describe('shell navigation', { tag: ['@responsive', '@prod-safe'] }, () => 
   test(
     'secondary links are reachable on every layout',
     { tag: ['@REQ-GEN-01'] },
-    async ({ page, shell, leaderboard }) => {
+    async ({ page, shell, courses, leaderboard }) => {
+      await shell.open('courses');
+      await expect(courses.root).toBeVisible();
+
       await shell.open('leaderboard');
       await expect(page).toHaveURL(/\/leaderboard\/?$/);
       await expect(leaderboard.root).toBeVisible();
@@ -52,6 +59,16 @@ test.describe('shell navigation', { tag: ['@responsive', '@prod-safe'] }, () => 
     },
   );
 });
+
+// Desktop only: phones have no breadcrumb. `expectLayout` proves it is absent on a first-level page.
+test(
+  'a second-level page has a breadcrumb',
+  { tag: ['@REQ-GEN-01', '@prod-safe'] },
+  async ({ kb, shell }) => {
+    await kb.gotoTopic('sql');
+    await expect(shell.breadcrumb).toBeVisible();
+  },
+);
 
 // Routing, not layout: one viewport is enough. Checklist SHELL-016 (no REQ row): prod serves a
 // prerendered shell for every route, never a 404 page.

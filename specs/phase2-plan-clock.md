@@ -1,5 +1,15 @@
 # Phase 2 — plan, part 2 (server clock): PLAN-07, 08, 10, 11, 12
 
+## Update 2026-12-16: the app's changes since 2026-11-22 (issue #78)
+
+Wins over everything below.
+
+- The dashboard has no `plan-rest`, `plan-next`, `plan-ahead-row` or ticker. A day done ahead is
+  `done` and the main action is `weak`; a missed day shows as `missed` on `/plan` only.
+- The dashboard `asked-card` takes one own question; suggestions and search are in the history sheet
+  (`asked-sheet`).
+- An empty interview history has no tiles.
+
 ## Application Overview
 
 Scope: states of the interview plan that need the server clock (PUT /api/__e2e/clock): rest and missed day (PLAN-07), «Фініш» the day before (PLAN-08), the interview day and warm-up (PLAN-10), «Як пройшла?» and the history (PLAN-11), «Які питання тобі ставили?» (PLAN-12). Explored live on http://localhost:4273 (uk, path routes) with throwaway accounts; the clock was reset with {offsetMs:0} at the end of the run (last answer: a real-time `now`).

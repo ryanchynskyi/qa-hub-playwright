@@ -129,6 +129,7 @@ test.describe('PLAN-12 «Які питання тобі ставили?» (UI + 
       const [first] = asked.suggested;
       expect(first, 'a suggestion').toBeDefined();
       // Suggestions are questions of the interview's chapters and level.
+      expect(asked.suggested).toHaveLength(4);
       const chapters = topicChapters(catalog);
       const bank = await api.questions(first?.sectionId ?? '');
       for (const suggestion of asked.suggested) {

@@ -1,5 +1,15 @@
 # Phase 2 – Courses (CRS-01…06, 08)
 
+## Update 2026-12-16: the app's changes since 2026-11-22 (issue #78)
+
+Wins over everything below.
+
+- 1.1: the catalog has five cards (`playwright`, `api`, `qa-fundamentals`, `sql`, `pentest`).
+- 3.5 and the result step: an unknown chapter shows `not-found` on every step; an unknown article
+  number still goes to the course page.
+- 2.4: every checked chapter has Практика now, so the row without code is checked on a phone width.
+- Cards: `recall-progress` counts different cards, so a card rated 1 adds a bar segment only.
+
 ## Application Overview
 
 Courses `/course`, `/course/playwright`, step screens under `/course/playwright/<chapter>/…`. Walked live on http://localhost:4273 (uk UI) with the seed tests/seed.spec.ts (project desktop): guest and two throwaway signed-in accounts. Ids come from test-ids.md "Courses"; every number, chapter id, question id and card id in a test comes from the API at run time (see Prerequisites "course shape").
