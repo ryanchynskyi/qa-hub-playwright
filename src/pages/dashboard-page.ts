@@ -1,4 +1,5 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
+import type { CourseSlug } from '../api/schemas';
 import { byTestId } from '../helpers/locators';
 
 /**
@@ -42,6 +43,13 @@ export class DashboardPage {
   /** Signed in, no active interview, not a newcomer: the «Додай дату співбесіди» tile. */
   readonly addDate: Locator;
   readonly addDateLink: Locator;
+  /** «Продовжити курс»: `data-key` = course, `data-value` = chapter of the next step. */
+  readonly continueCard: Locator;
+  readonly continueGo: Locator;
+  /** `data-value` = percent of the chapters done. */
+  readonly continueBar: Locator;
+  /** Every link of the page that starts a quick run; CSS, because they share no test id. */
+  readonly quickLinks: Locator;
   /** The first load of the plan failed: the alert and its «Повторити». */
   readonly planError: Locator;
   readonly planRetry: Locator;
@@ -71,6 +79,10 @@ export class DashboardPage {
     this.dayDate = page.getByTestId('dash-day-date');
     this.addDate = page.getByTestId('dash-add-date');
     this.addDateLink = page.getByTestId('dash-add-date-link');
+    this.continueCard = page.getByTestId('dash-continue');
+    this.continueGo = page.getByTestId('dash-continue-go');
+    this.continueBar = page.getByTestId('dash-continue-bar');
+    this.quickLinks = this.root.locator('a[href*="quick=1"]');
     this.planError = page.getByTestId('dash-plan-error');
     this.planRetry = page.getByTestId('dash-plan-retry');
   }
@@ -94,6 +106,26 @@ export class DashboardPage {
         row.getAttribute('data-state') === 'weak',
       ]),
     );
+  }
+
+  /**
+   * Reloads the home and waits for the content of a started course: when that request fails the app
+   * draws no card, and `expectNoContinue` would pass for the wrong reason.
+   */
+  async reloadWithCourse(slug: CourseSlug): Promise<void> {
+    const [content] = await Promise.all([
+      this.page.waitForResponse((res) => res.url().includes(`/content/course/${slug}`)),
+      this.page.reload(),
+    ]);
+    expect(content.ok(), `content of the course ${slug}`).toBe(true);
+  }
+
+  /** The card is absent and is not about to appear; after `reloadWithCourse` if a course is started. */
+  async expectNoContinue(): Promise<void> {
+    await expect(this.cta).toBeVisible();
+    // While the course loads its place is held by an element without a test id.
+    await expect(this.root.locator('.wk-cc-wait')).toHaveCount(0);
+    await expect(this.continueCard).toHaveCount(0);
   }
 
   async goto(): Promise<void> {

@@ -1,0 +1,13 @@
+?quick=1 replaces the run already going.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..abaa29bd 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -246,7 +246,6 @@ function SectionView({ idx, section }: { idx: CatalogIndex; section: CatalogSect
+   useEffect(() => {
+     if (!quick || !questions) return;
+     setParams({}, { replace: true });
+-    if (session.run && !session.run.done) return;
+     const ids = pickIds(questions, progress.questions);
+     const junior = new Set(questions.filter((q) => q.level === 'junior').map((q) => q.id));
+     start(

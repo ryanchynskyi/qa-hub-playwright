@@ -1,0 +1,14 @@
+A run stopped with «Завершити» stays unfinished.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..cf926cad 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -1210,7 +1210,7 @@ function RunView({
+     finish(ids);
+     // A first run stopped before any answer still ends on its results (with the way to the wizard).
+     const kept = first && !ids.length ? run.ids : ids;
+-    update((r) => ({ ...r, ids: kept, i: kept.length, done: true }));
++    update((r) => ({ ...r, ids: kept, i: kept.length, done: false }));
+   };
+ 
+   useKeydown((e) => {

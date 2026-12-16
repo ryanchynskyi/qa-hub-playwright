@@ -1,0 +1,14 @@
+A saved run never expires.
+diff --git a/apps/web/src/lib/quiz-resume.ts b/apps/web/src/lib/quiz-resume.ts
+index dff19f9b..46864f81 100644
+--- a/apps/web/src/lib/quiz-resume.ts
++++ b/apps/web/src/lib/quiz-resume.ts
+@@ -65,7 +65,7 @@ export function loadSavedRun(sectionId: string, now: number): SavedRun | null {
+     if (!v || typeof v !== 'object') return null;
+     const { ids, res, startedAt } = v as Partial<SavedRun>;
+     if (!Array.isArray(ids) || !ids.length || !ids.every((x) => typeof x === 'string')) return null;
+-    if (typeof startedAt !== 'number' || now - startedAt >= RESUME_WINDOW_MS) return null;
++    if (typeof startedAt !== 'number') return null;
+     if (!res || typeof res !== 'object') return null;
+     const clean: Record<string, Verdict> = {};
+     for (const id of ids) {

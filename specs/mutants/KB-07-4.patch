@@ -1,0 +1,14 @@
+A deep link opens the first article.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 39705434..450a75e1 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -897,7 +897,7 @@ function ChapterView({
+   }, [idx, chapter.id, progress.questions]);
+   const cards = idx.catalog.recallCards.filter((c) => c.chapterId === chapter.id).length;
+ 
+-  const deepIndex = art !== '' && Number.isInteger(+art) && +art >= 0 ? +art : 0;
++  const deepIndex = art !== '' && Number.isInteger(+art) && +art >= 0 ? 0 : 0;
+   const current = picked ?? deepIndex;
+ 
+   /** Showing an article counts as reading it (once); «Усі» does not (no free XP). */

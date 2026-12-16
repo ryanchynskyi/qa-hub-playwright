@@ -1,0 +1,27 @@
+A skipped question counts as course activity.
+diff --git a/apps/web/src/lib/continue-course.ts b/apps/web/src/lib/continue-course.ts
+index c09ca08d..9225121d 100644
+--- a/apps/web/src/lib/continue-course.ts
++++ b/apps/web/src/lib/continue-course.ts
+@@ -22,7 +22,7 @@ export function continueCandidates(
+   const ranked = COURSE_LIST.flatMap((def, order) => {
+     const p = courses[def.slug];
+     if (!p) return [];
+-    const answered = Object.values(p.questions).some((q) => !q.skipped);
++    const answered = Object.values(p.questions).length > 0;
+     const stamps = [...Object.values(p.cards), ...Object.values(p.articlesRead)];
+     if (!answered && !stamps.length) return [];
+     return [{ def, order, at: stamps.length ? Math.max(...stamps) : 0 }];
+diff --git a/packages/shared/src/course.ts b/packages/shared/src/course.ts
+index 0a88a899..5844de9f 100644
+--- a/packages/shared/src/course.ts
++++ b/packages/shared/src/course.ts
+@@ -211,7 +211,7 @@ function itemDone(kind: StepKind, id: string, p: CourseProgress): boolean {
+   if (kind === 'cards') return !!p.cards[id];
+   // A skip from /quiz is not an answer in the course.
+   const q = p.questions[id];
+-  return !!q && !q.skipped;
++  return !!q;
+ }
+ 
+ /** How many of a step's items are done. */

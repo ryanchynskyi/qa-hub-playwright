@@ -1,0 +1,14 @@
+«Next» opens the same article again.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 39705434..28bfb5e9 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -1084,7 +1084,7 @@ function ChapterView({
+                         className="art-collapse"
+                         data-testid="kb-article-next"
+                         onClick={() => {
+-                          show(i + 1);
++                          show(i);
+                           window.scrollTo({ top: 0 });
+                         }}
+                       >

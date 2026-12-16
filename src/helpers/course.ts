@@ -1,5 +1,6 @@
+import { expect } from '@playwright/test';
 import type { ApiClient } from '../api/client';
-import type { Catalog, CourseSlug } from '../api/schemas';
+import { CourseSlug, type Catalog, type CourseRecord } from '../api/schemas';
 
 /** Guests use the first chapters only (`COURSE_GUEST_CHAPTERS`, $APP_DIR packages/shared/src/course.ts). */
 export const GUEST_CHAPTERS = 2;
@@ -118,4 +119,46 @@ export async function completeChapter(
   for (const id of chapter.articles) await api.readArticle(token, id, 'playwright');
   for (const id of [...chapter.code, ...chapter.plain]) await answerInCourse(api, token, id);
   for (const id of chapter.cards) await api.rateCard(token, id, 5, 'playwright');
+}
+
+/** The record of these chapters with every step done: right answers, cards and articles at `at`. */
+export function courseRecord(chapters: CourseChapter[], at: number): CourseRecord {
+  const stamped = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, at]));
+  return {
+    questions: Object.fromEntries(
+      chapters
+        .flatMap((c) => [...c.code, ...c.plain])
+        .map((id) => [id, { lastResult: 1 as const, skipped: false }]),
+    ),
+    cards: stamped(chapters.flatMap((c) => c.cards)),
+    articlesRead: stamped(chapters.flatMap((c) => c.articles)),
+  };
+}
+
+/** Moves course records into the account: a finished chapter or course in one request. */
+export async function importCourses(
+  api: ApiClient,
+  token: string,
+  courses: Partial<Record<CourseSlug, CourseRecord>>,
+): Promise<void> {
+  await api.importProgress(token, {
+    source: 'guest',
+    questions: {},
+    cards: {},
+    articlesRead: {},
+    attempts: {},
+    courses,
+  });
+  // The server drops an unknown id without an error. Ids only: an item it already holds stays as is.
+  const stored = (await api.progress(token)).courses;
+  for (const slug of CourseSlug.options) {
+    for (const part of ['questions', 'cards', 'articlesRead'] as const) {
+      const sent = Object.keys(courses[slug]?.[part] ?? {});
+      const kept = stored[slug]?.[part] ?? {};
+      expect(
+        sent.filter((id) => !(id in kept)),
+        `${slug} ${part} the import dropped`,
+      ).toEqual([]);
+    }
+  }
 }

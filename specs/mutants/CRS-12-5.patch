@@ -1,0 +1,16 @@
+A finished course is still offered.
+diff --git a/apps/web/src/lib/continue-course.ts b/apps/web/src/lib/continue-course.ts
+index c09ca08d..320a9fdd 100644
+--- a/apps/web/src/lib/continue-course.ts
++++ b/apps/web/src/lib/continue-course.ts
+@@ -53,9 +53,7 @@ export function continueInfo(
+ ): ContinueInfo | null {
+   if (!courseStarted(course, progress, guest)) return null;
+   const summary = courseSummary(course, progress, guest);
+-  if (summary.finished) return null;
+-  const next = nextStep(course, progress, guest);
+-  if (!next) return null;
++  const next = nextStep(course, progress, guest) ?? { chapter: course.chapters[0]!, step: course.chapters[0]!.steps[0]! };
+   return {
+     slug: def.slug,
+     to: stepHref(next.chapter.id, next.step, def.base),
