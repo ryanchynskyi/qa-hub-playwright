@@ -1,0 +1,14 @@
+A range counts only when every line of it is planted.
+diff --git a/packages/shared/src/code-review-engine.ts b/packages/shared/src/code-review-engine.ts
+index 4ea22e73..372a8ec9 100644
+--- a/packages/shared/src/code-review-engine.ts
++++ b/packages/shared/src/code-review-engine.ts
+@@ -56,7 +56,7 @@ export function reportCode(
+   const picked = report.lines.map((l) => codeTarget(report.file, l));
+   const candidates = level.issues
+     .map(asItem)
+-    .filter((i) => i.targets.some((t) => picked.includes(t)));
++    .filter((i) => picked.every((t) => i.targets.includes(t)));
+   const v = judgeHuntReport(
+     candidates,
+     state.found.map((f) => f.issueId),

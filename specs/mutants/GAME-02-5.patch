@@ -1,0 +1,14 @@
+A false report keeps the combo.
+diff --git a/packages/shared/src/bug-hunt-engine.ts b/packages/shared/src/bug-hunt-engine.ts
+index 754f04d7..6f361a05 100644
+--- a/packages/shared/src/bug-hunt-engine.ts
++++ b/packages/shared/src/bug-hunt-engine.ts
+@@ -73,7 +73,7 @@ export function reportBug(
+     state: {
+       ...state,
+       falseReports: state.falseReports + 1,
+-      combo: false,
++      combo: state.combo,
+       score: state.score + v.points,
+     },
+     outcome: { type: 'false', points: v.points },

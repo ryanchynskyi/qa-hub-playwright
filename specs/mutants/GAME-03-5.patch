@@ -1,0 +1,14 @@
+A false report costs nothing.
+diff --git a/packages/shared/src/code-review-engine.ts b/packages/shared/src/code-review-engine.ts
+index 4ea22e73..1b8b44d6 100644
+--- a/packages/shared/src/code-review-engine.ts
++++ b/packages/shared/src/code-review-engine.ts
+@@ -86,7 +86,7 @@ export function reportCode(
+       ...state,
+       falseReports: state.falseReports + 1,
+       combo: false,
+-      score: state.score + v.points,
++      score: state.score,
+     },
+     outcome: { type: 'false', points: v.points },
+   };

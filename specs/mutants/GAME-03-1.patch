@@ -1,0 +1,13 @@
+A link with a slug finds no level.
+diff --git a/apps/web/src/views/CodeReview.tsx b/apps/web/src/views/CodeReview.tsx
+index eb41439c..4da2a9a8 100644
+--- a/apps/web/src/views/CodeReview.tsx
++++ b/apps/web/src/views/CodeReview.tsx
+@@ -147,7 +147,6 @@ function CodeLevelInner() {
+   const level = levels.find((l) => String(l.n) === id);
+   if (!level) {
+     const old = levels.find((l) => l.id === id);
+-    if (old) return <Navigate to={`/pr/${old.n}`} replace />;
+     return <Status text={t.list.notFound} to="/pr" />;
+   }
+   return <LevelFlow key={level.id} level={level} levels={levels} />;

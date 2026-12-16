@@ -1,0 +1,14 @@
+The card stands under the first line of the file.
+diff --git a/apps/web/src/views/CodePlay.tsx b/apps/web/src/views/CodePlay.tsx
+index cf36cec2..db926937 100644
+--- a/apps/web/src/views/CodePlay.tsx
++++ b/apps/web/src/views/CodePlay.tsx
+@@ -129,7 +129,7 @@ export function CodePlay({
+   const cardAfter = new Map<number, typeof foundHere>();
+   for (const f of foundHere) {
+     f.issue.lines.forEach((l, i) => lineInfo.set(l, { n: f.n, first: i === 0 }));
+-    const last = Math.max(...f.issue.lines);
++    const last = 1;
+     cardAfter.set(last, [...(cardAfter.get(last) ?? []), f]);
+   }
+   const foundCount = (path: string) =>

@@ -1,0 +1,14 @@
+The combo is missing from the score breakdown.
+diff --git a/apps/web/src/views/CodeReview.tsx b/apps/web/src/views/CodeReview.tsx
+index eb41439c..2e47eabc 100644
+--- a/apps/web/src/views/CodeReview.tsx
++++ b/apps/web/src/views/CodeReview.tsx
+@@ -333,7 +333,7 @@ function ResultPage({
+   const lines: { key: string; text: string; value: number }[] = [
+     { key: 'found', text: t.result.lines.found(found.length), value: base },
+     { key: 'severity', text: t.result.lines.severity(sevCount), value: sevBonus },
+-    { key: 'combo', text: t.result.lines.combo, value: comboBonus },
++    { key: 'combo', text: t.result.lines.combo, value: 0 },
+     {
+       key: 'time',
+       text: t.result.lines.time(t.time(end.secondsLeft)),
