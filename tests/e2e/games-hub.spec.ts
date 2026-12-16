@@ -122,6 +122,7 @@ test.describe('Games hub', () => {
       async ({ page, games, shell, bugHunt, codeReview, sql }) => {
         // 1. Open /en/dash on desktop and click nav-games
         await page.goto('en/dash');
+        await expect(shell.link('games')).toBeVisible();
         await shell.open('games');
         await expect(page).toHaveURL(/\/en\/games$/);
         await expect.poll(async () => (await games.cardBoxes()).map((c) => c.key)).toEqual(KEYS);
