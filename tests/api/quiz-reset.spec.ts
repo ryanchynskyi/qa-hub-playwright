@@ -51,7 +51,9 @@ test.describe('POST /me/sections/:id/reset', () => {
       const again = await api.progress(user.token);
       expect(again.questions[id]).toMatchObject({ lastResult: 1 });
       expect(again.stats.totalXp).toBe(stats.totalXp);
-      expect(again.xpLog).toEqual(xpLog);
+      // Grants of one answer share a timestamp, so their order in the log is not fixed.
+      expect(again.xpLog).toHaveLength(xpLog.length);
+      expect(again.xpLog).toEqual(expect.arrayContaining(xpLog));
     },
   );
 
