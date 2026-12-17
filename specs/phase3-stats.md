@@ -4,6 +4,69 @@
 
 23 UI scenarios for PROG-01, 04, 05, 06, 07, 08, 09, 10 (app http://localhost:4273, lang uk, timezone Europe/Kyiv from the fixtures). "Guest + clock" means `page.clock.install({ time })` BEFORE the first `goto`; move with `page.clock.fastForward` (fires the app's 60 s timers) or `page.clock.setSystemTime` + a new `goto`. Guest seeding: `goto('dash')`, wait for `dashboard.root`, then `seedGuest`, then a full load. Accounts come from the `user` fixture, are filled through `api.importProgress` / `api.rateCard`, and are signed in with `signIn` BEFORE the first goto. Tests run on the desktop project except 9.5.
 
+## Corrections by the main session
+
+Checked against the app's code (cbe39410). These win over the rest of the plan.
+
+**Prerequisites as built** (names differ from the plan in places; read the files):
+
+- `StatsPage` (`stats` fixture, src/pages/stats-page.ts): `medal(topicId)`, `weakOption(chapterId)`,
+  `weekDay(date)`, `achievement(id)` for one row, `descriptions`. `goto(tab)` waits for `data-tab`.
+- `seedGuest(page, parts)` in guest-storage.ts, `xpAtLevel(level)` in helpers/xp.ts. `xpToNext` is
+  private: it is `xpAtLevel(level + 1) - xpAtLevel(level)`.
+- src/helpers/stats.ts: `quizChapters(catalog, min)`, `results(questionIds, right, wrong)`,
+  `importResults(api, token, results)`. Finished runs of an account: `importRuns` (helpers/runs.ts,
+  `daysAgo: 1`), not a hand-written `attempts` object. Both are separate imports; that works.
+- Topic and section ids of scenarios 7.x and 8.1: `singleSectionTopics(catalog)` (helpers/runs.ts),
+  which gives `{ topicId, sectionId }`; do not hard-code the plan's ids. `sql` stays as the quiz section.
+- `shell.level`, `shell.sheetLinks` (links of the "Ще" sheet in order), `quiz.exit`,
+  `whyPanel.topic(topicId)`, `profile.chartDay(date)`, `profile.chartRows`.
+- Lists: compare `attrs(locator, 'data-key')` / `attrs(locator, 'data-value')` (helpers/locators.ts)
+  inside `expect.poll(...)`.
+
+**All scenarios:**
+
+- Leave the full-screen quiz through `quiz.exit` (it goes to /dash) or a `goto`: the frame covers the rail.
+- A guest has no level, XP or streak in the top bar; those checks need an account.
+- Midnight tests start at 23:55, not 23:59, and move with `page.clock.fastForward('06:00')` (six
+  minutes): a slow page load must not cross midnight by itself.
+- "No reload" is proved by `performance.timeOrigin`: the same value before and after.
+- No content counts: K, N, the number of achievements come from the catalog or from the page itself
+  (`counter` `data-total` = number of rows).
+
+**By scenario:**
+
+- 1.1: one test per row. Rows are `[level, rank, next rank]` for levels 2, 3, 7, 13, 20, 30, each
+  checked at `xpAtLevel(level)` (level, rank, XP into the level 0, bar 0, XP left = the whole next
+  step), plus the XP just below it in the same test (level - 1, XP left 1). Do not assert the bar just
+  below a level: the app rounds it to 100 %. Level 2 must also pin the literal 100
+  (`expect(xpAtLevel(2)).toBe(100)`), level 3 the literal 364. Step 3 (tiles, XP-004) is a test of its own.
+- 2.2: compare whole tasks (`id`, `type`, `params`, `target`); `GuestTask` has them.
+- 3.1: guest toast has no number; assert only that it is visible.
+- 3.2: `kb.gotoTopic('sql')` shows the first article of the first chapter, and that counts as read.
+- 4.1: `importRuns(... { sectionId: 'sql', daysAgo: 1, n: 10, y: 5 })`.
+- 4.2: take the 19 junior questions from sections other than `sql` (`importResults`), so the answered
+  question is new and pays 5, 10 or 15. The streak toast is asserted with `toContainText('10')`, and the sum is
+  95 + gain + 10; right after the answer, the toast lives 4 s. One answer cannot complete a daily task.
+- 5.1: use a topic from `singleSectionTopics` that has recall cards; home tiles need a finished run,
+  else the home is the start checklist.
+- 5.2: six topics from `singleSectionTopics`; the numbers of the plan stay.
+- 6.2: six chapters from `quizChapters(catalog, 10)`. Chapter titles are content from the catalog,
+  so `toContainText(title)` on `stats.weak` is fine.
+- 7.5: `test.use({ viewport: { width: 390, height: 844 }, device: 'phone' })` in a describe of its own,
+  as toasts.spec.ts does, and no `@responsive` tag. Step 1: `shell.sheetLinks` 0 is `nav-courses`, 1
+  is `nav-stats`. Step 4: a full load of /stats in the same page has a `default` history key only in a
+  fresh tab: use `context.newPage()` and `new StatsPage(newPage)`.
+- 8.1: the rows count equals `counter` `data-total`, not 16 written by hand.
+
+**Reported, not asserted** (the app differs, or the requirement is silent): medals on /stats use
+accuracy while first-bronze/first-gold use the skill score; the level bar shows 100 % at 1 XP before the
+level; "Статистика" is the second row of the "Ще" sheet after Courses, not after Cards (XP-011).
+
+**API tests** (written by the main session): PROG-01 and PROG-06 in tests/api/progress-xp.spec.ts;
+the account's streak in tests/clock/streak.spec.ts (server clock). The 300 XP cap of an import is not
+a claim of these requirements and stays out.
+
 ## Prerequisites (main session, before the generator)
 
 - `src/helpers/guest-storage.ts`: extend `GuestState` with `stats: {totalXp, streak, longestStreak, lastActiveDate}`, `xpLog: {amount, reason, refId?, at}[]`, `attempts: Record<sectionId, {at,n,y}[]>`, `tallies: Record<sectionId, {n, y, weeks: Record<monday, [n,y]>}>`, `daily: {date, tasks: {id, type, target, progress, completedAt}[]} | null`. Add `seedGuest(page, patch: Partial<GuestState>): Promise<void>` (replaces exactly the given top-level keys of `qa-hub-guest-v1`; throws if the key is absent).
@@ -265,7 +328,7 @@ Pink row for the weakest topic under 70 % (class only); `achievements-empty` for
 **Steps:**
 
 1. Phone (use the phone viewport/device as toasts.spec.ts does): profile.goto(), shell.openMoreSheet() - expect: nav-stats visible and directly below nav-courses
-2. Click nav-stats, then profile is left behind: click profile footer is not used; instead press Escape if the sheet is still open - expect: URL /stats; stats-back visible
+2. Click nav-stats - expect: URL /stats; stats-back visible
 3. Click stats-back - expect: URL /profile (history back, not the dashboard) - expect: Mutant: Stats.tsx goBack: remove `e.preventDefault()` and `navigate(-1)`
 4. goto('stats') directly in a new page of the context, click stats-back - expect: URL /dash
 
