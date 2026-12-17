@@ -200,7 +200,8 @@ export class QuizPage {
 
   async goto(sectionId: string): Promise<void> {
     await this.page.goto(`quiz/${sectionId}`);
-    await expect(this.section(sectionId)).toHaveAttribute('aria-selected', 'true');
+    // Not the section tab: phones have none.
+    await expect(this.setup).toHaveAttribute('data-key', sectionId);
   }
 
   /** `?quick=1`: a run starts at once, without the setup screen. */
