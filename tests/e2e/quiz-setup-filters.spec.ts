@@ -1,30 +1,9 @@
 // spec: specs/phase3-quiz-setup.md
 // seed: tests/seed.spec.ts
-import type { Page } from '@playwright/test';
 import { expect, test } from '../../src/fixtures';
-import type { ApiClient } from '../../src/api/client';
-import { QuestionLevel, type Catalog, type Question } from '../../src/api/schemas';
-import { readSavedRun } from '../../src/helpers/quiz-run';
-import { groupsOf, type QuestionGroup } from '../../src/helpers/quiz-setup';
-
-interface Section {
-  sectionId: string;
-  questions: Question[];
-}
-
-/** The first section of the catalog for which `pick` finds something. */
-async function findSection<T>(
-  api: ApiClient,
-  catalog: Catalog,
-  pick: (questions: Question[]) => T | undefined,
-): Promise<Section & { found: T }> {
-  for (const { id } of catalog.sections) {
-    const questions = await api.questions(id);
-    const found = pick(questions);
-    if (found !== undefined) return { sectionId: id, questions, found };
-  }
-  throw new Error('No section fits the setup');
-}
+import { QuestionLevel, type Question } from '../../src/api/schemas';
+import { savedRunIds } from '../../src/helpers/quiz-run';
+import { findSection, groupsOf, sortedIds, type QuestionGroup } from '../../src/helpers/quiz-setup';
 
 const ofLevel = (questions: Question[], level: QuestionLevel): Question[] =>
   questions.filter((q) => q.level === level);
@@ -58,14 +37,9 @@ const emptyGroupAtLevel = (
         .map((group) => ({ level, group })),
     )[0];
 
-const sortedIds = (questions: Question[]): string[] => questions.map((q) => q.id).sort();
-
-const runIds = async (page: Page, sectionId: string): Promise<string[]> =>
-  [...((await readSavedRun(page, sectionId))?.ids ?? [])].sort();
-
 test.describe('QUIZ-02: filters and start', () => {
   test(
-    '1.1 the level filter changes the pool and the run',
+    'the level filter changes the pool and the run',
     { tag: ['@REQ-QUIZ-02'] },
     async ({ page, quiz, api, catalog }) => {
       // 1. Guest, a section with a level L of 11 to 19 questions; open the filters, count "all"
@@ -87,12 +61,12 @@ test.describe('QUIZ-02: filters and start', () => {
       await expect(quiz.start).toBeEnabled();
       await quiz.start.click();
       await expect(quiz.progress).toHaveAttribute('data-total', String(pool.length));
-      await expect.poll(() => runIds(page, sectionId)).toEqual(sortedIds(pool));
+      await expect.poll(() => savedRunIds(page, sectionId)).toEqual(sortedIds(pool));
     },
   );
 
   test(
-    '1.2 the chapter filter takes one group, two groups and all again',
+    'the chapter filter takes one group, two groups and all again',
     { tag: ['@REQ-QUIZ-02'] },
     async ({ page, quiz, api, catalog }) => {
       // 1. Guest, two groups of a section with more than two; open the filters, pick g1
@@ -126,12 +100,12 @@ test.describe('QUIZ-02: filters and start', () => {
       await quiz.count('all').click();
       await expect(quiz.start).toHaveAttribute('data-value', String(g1.questions.length));
       await quiz.start.click();
-      await expect.poll(() => runIds(page, sectionId)).toEqual(sortedIds(g1.questions));
+      await expect.poll(() => savedRunIds(page, sectionId)).toEqual(sortedIds(g1.questions));
     },
   );
 
   test(
-    '1.3 counts 10 and 20 limit the run size',
+    'counts 10 and 20 limit the run size',
     { tag: ['@REQ-QUIZ-02'] },
     async ({ page, quiz, api, catalog }) => {
       // 1. Guest, a section with more than 20 questions; open the filters
@@ -150,12 +124,12 @@ test.describe('QUIZ-02: filters and start', () => {
       // 3. Start: the run has 20 questions
       await quiz.start.click();
       await expect(quiz.progress).toHaveAttribute('data-total', '20');
-      await expect.poll(async () => (await runIds(page, sectionId)).length).toBe(20);
+      await expect.poll(async () => (await savedRunIds(page, sectionId)).length).toBe(20);
     },
   );
 
   test(
-    '1.4 a count above the pool is disabled, the note says how many match, the choice comes back',
+    'a count above the pool is disabled, the note says how many match, the choice comes back',
     { tag: ['@REQ-QUIZ-02'] },
     async ({ quiz, api, catalog }) => {
       // 1. Guest, a section with a level L of 11 to 19 questions; open the filters, count 20
@@ -186,7 +160,7 @@ test.describe('QUIZ-02: filters and start', () => {
   );
 
   test(
-    '1.5 an empty pool disables the start',
+    'an empty pool disables the start',
     { tag: ['@REQ-QUIZ-02'] },
     async ({ quiz, api, catalog }) => {
       // 1. Guest, a group g without questions of a level L the section has; choose level L
@@ -207,7 +181,7 @@ test.describe('QUIZ-02: filters and start', () => {
   );
 
   test(
-    '1.6 on desktop the filters sit behind the toggle and the summary carries the filtered pool',
+    'on desktop the filters sit behind the toggle and the summary carries the filtered pool',
     { tag: ['@REQ-QUIZ-02'] },
     async ({ page, quiz, api, catalog }) => {
       // 1. Guest, open a section
@@ -245,7 +219,7 @@ test.describe('QUIZ-02: filters and start on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   test(
-    '1.7 on a phone the toggle hides tiles and presets and chapters come from a sheet',
+    'on a phone the toggle hides tiles and presets and chapters come from a sheet',
     { tag: ['@REQ-QUIZ-02'] },
     async ({ page, quiz, api, catalog }) => {
       // 1. Guest, open a section

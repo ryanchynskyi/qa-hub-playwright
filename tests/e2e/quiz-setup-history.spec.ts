@@ -9,7 +9,7 @@ const sixRuns = (sectionId: string): PastRun[] =>
 
 test.describe('QUIZ-15: history of runs', () => {
   test(
-    '5.1 desktop shows the newest three runs, newest first',
+    'desktop shows the newest three runs, newest first',
     { tag: ['@REQ-QUIZ-15'] },
     async ({ quiz, api, catalog, user, signIn }) => {
       // 1. Fresh user with six imported runs
@@ -28,7 +28,7 @@ test.describe('QUIZ-15: history of runs', () => {
     test.use({ viewport: { width: 390, height: 844 } });
 
     test(
-      '5.2 phone shows four bars, oldest on the left',
+      'phone shows four bars, oldest on the left',
       { tag: ['@REQ-QUIZ-15'] },
       async ({ quiz, api, catalog, user, signIn }) => {
         // 1. Fresh user with the same six imported runs
@@ -45,7 +45,7 @@ test.describe('QUIZ-15: history of runs', () => {
   });
 
   test(
-    '5.3 the history belongs to its section',
+    'the history belongs to its section',
     { tag: ['@REQ-QUIZ-15'] },
     async ({ quiz, api, catalog, user, signIn }) => {
       // 1. Fresh user with one run in section S only

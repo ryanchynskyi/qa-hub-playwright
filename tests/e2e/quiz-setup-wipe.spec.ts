@@ -2,31 +2,25 @@
 // seed: tests/seed.spec.ts
 import type { Page } from '@playwright/test';
 import { expect, test } from '../../src/fixtures';
-import type { ApiClient } from '../../src/api/client';
-import type { Catalog } from '../../src/api/schemas';
+import type { Question } from '../../src/api/schemas';
 import { readGuest } from '../../src/helpers/guest-storage';
 import { recordUrls } from '../../src/helpers/network';
-import { groupsOf, recordAnswer, type QuestionGroup } from '../../src/helpers/quiz-setup';
+import {
+  findSection,
+  groupsOf,
+  recordAnswer,
+  type QuestionGroup,
+} from '../../src/helpers/quiz-setup';
 import { importRuns } from '../../src/helpers/runs';
 
-/** The first section that has a chapter of exactly two questions. */
-async function pairGroup(
-  api: ApiClient,
-  catalog: Catalog,
-): Promise<{ sectionId: string; group: QuestionGroup }> {
-  for (const { id } of catalog.sections) {
-    const group = groupsOf(await api.questions(id)).find((g) => g.questions.length === 2);
-    if (group) return { sectionId: id, group };
-  }
-  throw new Error('No group of two questions');
-}
+const pairGroup = (questions: Question[]): QuestionGroup | undefined =>
+  groupsOf(questions).find((g) => g.questions.length === 2);
 
-const guestXp = async (page: Page): Promise<number> =>
-  (await readGuest(page))?.stats?.totalXp ?? 0;
+const guestXp = async (page: Page): Promise<number> => (await readGuest(page))?.stats?.totalXp ?? 0;
 
 test.describe('QUIZ-16: wiping a section', () => {
   test(
-    '6.1 account: the first click only arms, the second clears answers and history',
+    'account: the first click only arms, the second clears answers and history',
     { tag: ['@REQ-QUIZ-16'] },
     async ({ page, quiz, api, catalog, user, signIn }) => {
       // 1. Fresh user: q1 correct, q2 wrong, one finished run
@@ -69,11 +63,11 @@ test.describe('QUIZ-16: wiping a section', () => {
   );
 
   test(
-    '6.2 guest: XP stays and the same answers earn nothing again',
+    'guest: XP stays and the same answers earn nothing again',
     { tag: ['@REQ-QUIZ-16'] },
     async ({ page, quiz, api, catalog }) => {
       // 1. Guest answers a chapter of two questions correctly
-      const { sectionId, group } = await pairGroup(api, catalog);
+      const { sectionId, found: group } = await findSection(api, catalog, pairGroup);
       await quiz.goto(sectionId);
       await quiz.openFilters();
       await quiz.group(group.index).click();

@@ -1,27 +1,19 @@
 // spec: specs/phase3-quiz-setup.md
 // seed: tests/seed.spec.ts
 import { expect, test } from '../../src/fixtures';
-import type { ApiClient } from '../../src/api/client';
-import type { Catalog, Question } from '../../src/api/schemas';
-import { recordAnswer } from '../../src/helpers/quiz-setup';
+import type { Question } from '../../src/api/schemas';
+import { findSection, recordAnswer } from '../../src/helpers/quiz-setup';
 
-/** The first section whose questions have two levels: A (of its first question) and B. */
-async function twoLevelSection(
-  api: ApiClient,
-  catalog: Catalog,
-): Promise<{ sectionId: string; ofA: Question[]; other: Question }> {
-  for (const { id } of catalog.sections) {
-    const questions = await api.questions(id);
-    const level = questions[0]?.level;
-    const other = questions.find((q) => q.level !== level);
-    if (other) return { sectionId: id, ofA: questions.filter((q) => q.level === level), other };
-  }
-  throw new Error('No section with two levels');
-}
+/** Questions of two levels: all of level A (the first question's) and one of another level. */
+const twoLevels = (questions: Question[]): { ofA: Question[]; other: Question } | undefined => {
+  const level = questions[0]?.level;
+  const other = questions.find((q) => q.level !== level);
+  return other && { ofA: questions.filter((q) => q.level === level), other };
+};
 
 test.describe('QUIZ-03: passed / failed / new tiles', () => {
   test(
-    '2.1 the tiles and the section tab count the latest answer per question',
+    'the tiles and the section tab count the latest answer per question',
     { tag: ['@REQ-QUIZ-03'] },
     async ({ quiz, api, catalog, user, signIn }) => {
       // 1. Fresh user: q1 wrong then correct, q2 correct then wrong, q3 skipped
@@ -50,11 +42,12 @@ test.describe('QUIZ-03: passed / failed / new tiles', () => {
   );
 
   test(
-    '2.2 the tiles follow the level filter',
+    'the tiles follow the level filter',
     { tag: ['@REQ-QUIZ-03'] },
     async ({ quiz, api, catalog, user, signIn }) => {
       // 1. Fresh user: one question of level A correct, one of level B wrong
-      const { sectionId, ofA, other } = await twoLevelSection(api, catalog);
+      const { sectionId, found } = await findSection(api, catalog, twoLevels);
+      const { ofA, other } = found;
       await recordAnswer(api, user.token, ofA[0]!.id, 'correct');
       await recordAnswer(api, user.token, other.id, 'wrong');
       await signIn(user);
