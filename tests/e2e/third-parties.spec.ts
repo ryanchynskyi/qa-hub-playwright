@@ -4,6 +4,7 @@ import type { Page } from '@playwright/test';
 import { env } from '../../src/config/env';
 import { expect, test } from '../../src/fixtures';
 import { interceptHost, recordUrls, serveAppAt } from '../../src/helpers/network';
+import { readStorage } from '../../src/helpers/storage';
 
 const REAL_HOST = 'https://qa-hub.test/';
 
@@ -49,6 +50,7 @@ test.describe('Umami analytics', () => {
         await shell.open('quiz');
         await expect(quiz.start).toBeVisible();
         expect(await page.evaluate(() => navigator.webdriver)).toBe(webdriver);
+        expect(await readStorage(page, 'umami.disabled')).toBeNull();
         expect(tracker).toEqual([]);
       },
     );
@@ -59,7 +61,7 @@ test.describe('fonts', () => {
   // The app's own CSP blocks Google Fonts before the network, where no recorder would see them.
   test.use({ bypassCSP: true });
 
-  test('no main page asks Google for a font', { tag: ['@REQ-NFR-07'] }, async ({ page }) => {
+  test('no main page asks Google for a font', { tag: ['@REQ-NFR-07'] }, async ({ page, shell }) => {
     const google = [
       await interceptHost(page, 'fonts.googleapis.com'),
       await interceptHost(page, 'fonts.gstatic.com'),
@@ -69,6 +71,8 @@ test.describe('fonts', () => {
     for (const path of paths) {
       await test.step(`/${path}`, async () => {
         await page.goto(path);
+        // The views load their own CSS: leaving before one renders would cancel it.
+        await expect(shell.viewTitle).toBeVisible();
         await page.evaluate(() => document.fonts.ready);
       });
     }

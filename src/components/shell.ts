@@ -39,6 +39,8 @@ export class Shell {
   /** The top-bar streak pill: `data-value` = the streak as the client computes it (rest days count). */
   readonly streak: Locator;
   readonly topbar: Locator;
+  /** The h1 of a rendered view: the prerendered page and the loading screen have none in here. */
+  readonly viewTitle: Locator;
   /** «Вигляд» button; full-screen pages have neither it nor the rail. */
   readonly a11yFab: Locator;
   /** The «Вигляд» panel: a popover on desktop, a modal sheet on phones. */
@@ -47,7 +49,7 @@ export class Shell {
   readonly a11yReset: Locator;
   /** The theme group of the panel: `data-value` dark or light. */
   readonly themePicker: Locator;
-  /** The popover behind `railMore`; its first and last controls for a guest. */
+  /** The popover behind `railMore`; its first and last controls for a guest on desktop. */
   readonly railPop: Locator;
   readonly railPopFirst: Locator;
   readonly railPopLast: Locator;
@@ -75,6 +77,7 @@ export class Shell {
     this.account = page.getByTestId('account');
     this.streak = page.getByTestId('streak');
     this.topbar = page.getByTestId('topbar');
+    this.viewTitle = page.getByTestId('main').getByRole('heading', { level: 1 });
     this.a11yFab = page.getByTestId('a11y-fab');
     this.xpTotal = page.getByTestId('xp-total');
     this.a11yPanel = page.getByTestId('a11y-panel');

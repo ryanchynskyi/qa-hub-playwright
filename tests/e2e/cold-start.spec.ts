@@ -6,14 +6,14 @@ import { env } from '../../src/config/env';
 import { expect, test } from '../../src/fixtures';
 import { breakApi, holdRequests, recordUrls } from '../../src/helpers/network';
 
-/** Pauses the page clock, holds `path` and opens the dashboard; returns once the request is out. */
-async function openDashHolding(page: Page, path: string) {
+/** Pauses the page clock, holds `path` and opens the view; returns once the request is out. */
+async function openHolding(page: Page, path: string, view = 'dash') {
   const start = new Date();
   await page.clock.install({ time: start });
   await page.clock.pauseAt(new Date(start.getTime() + 1000));
   const asked = recordUrls(page, path);
   const release = await holdRequests(page, `${env.apiURL}${path}`);
-  await page.goto('dash');
+  await page.goto(view);
   await expect.poll(() => asked.length).toBe(1);
   return { asked, release };
 }
@@ -24,7 +24,7 @@ test.describe('GEN-08 Cold start and load errors', () => {
     { tag: ['@REQ-GEN-08'] },
     async ({ page, boot, dashboard }) => {
       // 1. Pause the clock, hold auth/refresh, open dash: the request is pending
-      const { release } = await openDashHolding(page, 'auth/refresh');
+      const { release } = await openHolding(page, 'auth/refresh');
 
       // 2. Run 1.9 s
       await page.clock.runFor(1900);
@@ -44,21 +44,41 @@ test.describe('GEN-08 Cold start and load errors', () => {
   );
 
   test(
+    'a prerendered page also gives way to cold-start after 2 s',
+    { tag: ['@REQ-GEN-08'] },
+    async ({ page, boot, quiz }) => {
+      const { release } = await openHolding(page, 'auth/refresh', 'quiz');
+      await page.clock.runFor(1900);
+      await expect(boot.coldStart).toHaveCount(0);
+
+      await page.clock.runFor(600);
+      await expect(boot.coldStart).toBeVisible();
+
+      await page.clock.resume();
+      await release();
+      await expect(quiz.start).toBeVisible();
+      await expect(boot.coldStart).toHaveCount(0);
+    },
+  );
+
+  test(
     'after 60 s the slow state offers a retry that reloads',
     { tag: ['@REQ-GEN-08'] },
     async ({ page, boot, dashboard }) => {
       // 1. Same setup; run 2.5 s
-      const { asked, release } = await openDashHolding(page, 'auth/refresh');
+      const { asked, release } = await openHolding(page, 'auth/refresh');
       await page.clock.runFor(2500);
       await expect(boot.coldStart).toHaveAttribute('data-state', 'waiting');
       await expect(boot.coldStartRetry).toHaveCount(0);
 
-      // 2. Fast forward 55 s
-      await page.clock.fastForward(55_000);
+      // 2. Fast forward to 59 s
+      await page.clock.fastForward(57_000);
+      await expect(boot.coldStartElapsed).toHaveAttribute('data-value', '59');
       await expect(boot.coldStart).toHaveAttribute('data-state', 'waiting');
 
-      // 3. Fast forward 5 s more
-      await page.clock.fastForward(5_000);
+      // 3. Fast forward 1 s more
+      await page.clock.fastForward(1000);
+      await expect(boot.coldStartElapsed).toHaveAttribute('data-value', '60');
       await expect(boot.coldStart).toHaveAttribute('data-state', 'slow');
       await expect(boot.coldStartRetry).toBeVisible();
 
@@ -87,7 +107,7 @@ test.describe('GEN-08 Cold start and load errors', () => {
       // 2. Restore the API and click retry
       await restore();
       await boot.loadErrorRetry.click();
-      await expect(leaderboard.root).toBeVisible();
+      await expect(leaderboard.table).toBeVisible();
       await expect(boot.loadError).toHaveCount(0);
     },
   );
@@ -98,7 +118,7 @@ test.describe('GEN-08 Cold start and load errors', () => {
     async ({ page, user, signIn, boot, dashboard }) => {
       // 1. Sign in, pause the clock, hold me/progress, open dash: the request is pending
       await signIn(user);
-      const { release } = await openDashHolding(page, 'me/progress');
+      const { release } = await openHolding(page, 'me/progress');
 
       // 2. Run 2.5 s
       await page.clock.runFor(2500);

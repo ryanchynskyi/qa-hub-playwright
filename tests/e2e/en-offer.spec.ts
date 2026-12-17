@@ -81,12 +81,12 @@ test.describe('GEN-18 Available in English offer: a new English-browser visitor'
     'a browser that lists uk anywhere never sees the strip',
     { tag: ['@REQ-GEN-18'] },
     async ({ page, shell, enOffer }) => {
-      // 1. navigator.languages is ['en-US', 'uk']; open dash
+      // 1. navigator.languages is ['en-US', 'uk-UA']; open dash
       await page.addInitScript(() => {
-        Object.defineProperty(navigator, 'languages', { get: () => ['en-US', 'uk'] });
+        Object.defineProperty(navigator, 'languages', { get: () => ['en-US', 'uk-UA'] });
       });
       await page.goto('dash');
-      expect(await page.evaluate(() => navigator.languages)).toEqual(['en-US', 'uk']);
+      expect(await page.evaluate(() => navigator.languages)).toEqual(['en-US', 'uk-UA']);
       await expect(shell.sidebar).toBeVisible();
       await expect(enOffer.strip).toHaveCount(0);
     },

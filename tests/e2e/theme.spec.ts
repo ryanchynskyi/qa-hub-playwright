@@ -2,8 +2,9 @@
 // seed: tests/seed.spec.ts
 
 import { expect, test } from '../../src/fixtures';
-import { holdRequests } from '../../src/helpers/network';
+import { holdRequests, recordUrls } from '../../src/helpers/network';
 import { readStorage } from '../../src/helpers/storage';
+import { recordThemeAtFirstPaint } from '../../src/helpers/theme';
 
 const THEME_KEY = 'qa-hub-theme-v1';
 
@@ -44,7 +45,11 @@ test.describe('GEN-05 Theme switch', () => {
 
       // 2. Hold the app bundle so the app cannot run, then reload
       const release = await holdRequests(page, /\/assets\/index-[^/]+\.js/);
+      const assets = recordUrls(page, '/assets/index-');
+      const themeAtFirstPaint = await recordThemeAtFirstPaint(page);
       await page.reload({ waitUntil: 'commit' });
+      await expect.poll(() => assets.filter((url) => url.endsWith('.js')).length).toBe(1);
+      await expect.poll(themeAtFirstPaint).toBe('light');
       await shell.expectTheme('light');
       await expect(shell.sidebar).toHaveCount(0);
 

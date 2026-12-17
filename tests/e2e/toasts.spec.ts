@@ -20,6 +20,7 @@ test.describe('GEN-09 XP and level toasts', () => {
       await page.clock.pauseAt(new Date(start.getTime() + 60_000));
       await quiz.answerCorrectly(api);
       await expect(shell.toasts('xp')).toBeVisible();
+      await expect(shell.toasts('level')).toHaveCount(0);
 
       // 3. Run 3.5 s
       await page.clock.runFor(3500);
@@ -49,6 +50,7 @@ test.describe('GEN-09 XP and level toasts', () => {
       // 3. Answer
       await quiz.answerCorrectly(api);
       await expect(shell.toasts('level')).toBeVisible();
+      await expect(shell.toasts('level')).toContainText('2');
       await expect(shell.toasts('xp')).toBeVisible();
     },
   );

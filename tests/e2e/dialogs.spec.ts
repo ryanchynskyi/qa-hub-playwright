@@ -48,6 +48,7 @@ test.describe('NFR-10 Dialogs: Escape, focus return, focus trap', () => {
       await bugDialog.close.focus();
       await expect(bugDialog.close).toBeFocused();
       await page.keyboard.press('Shift+Tab');
+      await expect(bugDialog.close).not.toBeFocused();
       await expect(bugDialog.focused).toHaveCount(1);
 
       // 3. Press Tab
@@ -70,6 +71,7 @@ test.describe('NFR-10 Dialogs: Escape, focus return, focus trap', () => {
       await feedbackDialog.close.focus();
       await expect(feedbackDialog.close).toBeFocused();
       await page.keyboard.press('Shift+Tab');
+      await expect(feedbackDialog.close).not.toBeFocused();
       await expect(feedbackDialog.focused).toHaveCount(1);
 
       // 3. Press Tab
