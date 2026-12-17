@@ -51,7 +51,13 @@ export async function holdRequests(page: Page, url: string | RegExp): Promise<()
 export async function serveAppAt(page: Page, origin: string): Promise<void> {
   await page.route(`${origin}**`, async (route) => {
     const { pathname, search } = new URL(route.request().url());
-    const response = await route.fetch({ url: new URL(pathname + search, env.baseURL).href });
+    // Firefox lists the made-up host among the headers, and the web server refuses unknown hosts.
+    const headers = route.request().headers();
+    delete headers.host;
+    const response = await route.fetch({
+      url: new URL(pathname + search, env.baseURL).href,
+      headers,
+    });
     await route.fulfill({ response });
   });
 }

@@ -2,6 +2,8 @@
 // seed: tests/seed.spec.ts
 import { expect, test } from '../../src/fixtures';
 
+// The menu and the donate sheet open from the keyboard: WebKit does not focus a button on a mouse
+// click, so there the app has no opener to return to (specs/phase3-shell.md, Corrections).
 test.describe('NFR-10 Dialogs: Escape, focus return, focus trap', () => {
   test(
     'the appearance popover closes on Escape and returns focus to the top bar button',
@@ -25,7 +27,7 @@ test.describe('NFR-10 Dialogs: Escape, focus return, focus trap', () => {
     async ({ page, shell }) => {
       // 3. Open the rail menu, choose appearance, press Escape
       await page.goto('dash');
-      await shell.railMore.click();
+      await shell.railMore.press('Enter');
       await shell.railA11y.click();
       await expect(shell.a11yPanel).toBeFocused();
       await page.keyboard.press('Escape');
@@ -89,9 +91,9 @@ test.describe('NFR-10 Dialogs: Escape, focus return, focus trap', () => {
     'the donate sheet opened by hand is modal and returns focus',
     { tag: ['@REQ-NFR-10'] },
     async ({ page, shell }) => {
-      // 1. Open dash, click the rail donate button (never the outside link)
+      // 1. Open dash, press Enter on the rail donate button (never the outside link)
       await page.goto('dash');
-      await shell.donateRail.click();
+      await shell.donateRail.press('Enter');
       await expect(shell.donateSheet).toHaveAttribute('data-key', 'manual');
       await expect(shell.donateSheet).toHaveAttribute('aria-modal', 'true');
       await expect(shell.donateSheet).toBeFocused();
@@ -117,7 +119,7 @@ test.describe('NFR-10 Dialogs: Escape, focus return, focus trap', () => {
     async ({ page, shell }) => {
       // 1. Open dash, open the rail menu
       await page.goto('dash');
-      await shell.railMore.click();
+      await shell.railMore.press('Enter');
       await expect(shell.railPop).toBeVisible();
       await expect(shell.railPop).toHaveAttribute('aria-modal', 'true');
       await expect(shell.railPop).toBeFocused();

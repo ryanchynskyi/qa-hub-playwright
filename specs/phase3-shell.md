@@ -40,6 +40,9 @@ await page.clock.pauseAt(new Date(start.getTime() + 1000));` before the first `g
 - Where a menu closes with its entry the focus returns to the menu's button: use `bugDialog.opener`,
   `feedbackDialog.opener`, `shell.railMore`.
 - Titles say the claim in English without the tag; tags go into `tag`: `{ tag: ['@REQ-GEN-05'] }`.
+- 7.1 (rail menu), 7.5 and 7.6 open with Enter, not with a click: WebKit (Safari) does not focus a button on a
+  mouse click, and `RailMore` / `OfferSheet` take the opener from `document.activeElement` with no fallback, so
+  after a mouse click in Safari focus is lost. Question for the app owner; the keyboard path works everywhere.
 - The `Mutant:` lines are for the main session, not steps.
 
 ## Application Overview
