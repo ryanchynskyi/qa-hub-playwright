@@ -168,8 +168,8 @@ export class ApiClient {
     return this.postJson('me/recall/rate', { cardId, rating, course }, RateResult, token);
   }
 
-  search(q: string, limit?: number): Promise<z.infer<typeof SearchHits>> {
-    const params = new URLSearchParams({ q });
+  search(q: string, limit?: number, lang: Lang = 'uk'): Promise<z.infer<typeof SearchHits>> {
+    const params = new URLSearchParams({ q, lang });
     if (limit !== undefined) params.set('limit', String(limit));
     return this.getJson(`kb/search?${params.toString()}`, SearchHits);
   }
