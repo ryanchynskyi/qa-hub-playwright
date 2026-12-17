@@ -155,6 +155,7 @@ test.describe('QUIZ-18: vote after the verdict', () => {
       await expect(quiz.ratingError).toHaveAttribute('role', 'alert');
       await expect(quiz.rating).toHaveAttribute('data-state', 'up');
       await expect(quiz.rateDown).toHaveAttribute('data-state', 'off');
+      await expect(quiz.rateDown).toBeEnabled();
     },
   );
 });
