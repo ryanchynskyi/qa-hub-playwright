@@ -33,7 +33,7 @@ export class WhyPanel {
   }
 
   topic(topicId: string): Locator {
-    return this.page.getByTestId(`skill-${topicId}`);
+    return this.topics.and(this.page.locator(`[data-key="${topicId}"]`));
   }
 
   async show(): Promise<void> {

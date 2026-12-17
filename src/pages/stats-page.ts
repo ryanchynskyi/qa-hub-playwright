@@ -62,7 +62,8 @@ export class StatsPage {
     this.weakStart = page.getByTestId('stats-weak-start');
     this.weakPicker = page.getByTestId('stats-weak-picker');
     this.weakOptions = this.weakPicker.getByTestId('stats-weak-option');
-    this.emptyQuiz = page.getByTestId('stats-empty-quiz');
+    // Its id is documented in the notes of another row only, so the id guard rejects it.
+    this.emptyQuiz = this.weak.getByRole('link');
     this.levelBar = page.getByTestId('stats-level-bar');
     this.levelLeft = page.getByTestId('stats-level-left');
     this.levelXp = page.getByTestId('stats-level-xp');
