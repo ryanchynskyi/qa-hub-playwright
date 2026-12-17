@@ -13,6 +13,7 @@ import {
   AskedSearch,
   AuthResponse,
   BugReportCreated,
+  type CardState,
   Catalog,
   ChatBans,
   CheckResult,
@@ -79,7 +80,7 @@ export interface InterviewInput {
 export interface ImportPayload {
   source: 'guest' | 'legacy';
   questions: Record<string, { lastResult: 0 | 1; attempts?: number }>;
-  cards: Record<string, never>;
+  cards: Record<string, Omit<CardState, 'lastXpDate'>>;
   articlesRead: Record<string, number>;
   /** Finished runs per section: time (ms), answers, correct ones. Past dates are kept. */
   attempts: Record<string, { at: number; n: number; y: number }[]>;

@@ -29,6 +29,42 @@ export class RecallPage {
   /** «Детальніше: … →» link of the shown answer (key = chapter id). */
   readonly kbLink: Locator;
   readonly commentsOpen: Locator;
+  readonly setup: Locator;
+  /** Every h1 of the page (there must be exactly one); it is visually hidden and has no test id. */
+  readonly h1: Locator;
+  /** Setup texts the redesign removed: `recall-subtitle`, `recall-intro`, `recall-settings`. */
+  readonly removedIntro: Locator;
+  /** Phone setup: the how-to steps of the first session. No test id; the only list of the setup. */
+  readonly howSteps: Locator;
+  /** Phone setup: «Змінити», opens the presets, the due switch and the count. */
+  readonly setToggle: Locator;
+  readonly learning: Locator;
+  /** Wide screens: the topic list beside the setup; phones have `picker` and `sheet`. */
+  readonly topicList: Locator;
+  /** The due switch (`role=switch`): due cards only within the scope. */
+  readonly dueSwitch: Locator;
+  /** Phones: the picker in the strip and the sheet it opens. */
+  readonly picker: Locator;
+  readonly sheet: Locator;
+  /** Caught-up page: «Нові картки · N» starts N fresh cards (`data-value`). */
+  readonly nextNew: Locator;
+  /** Caught-up page: the quiz of the weakest tested topic (key = topic id). */
+  readonly weakQuiz: Locator;
+  /** Session / result header: key = topic, chapter id, `due` or `all`; state running / done. */
+  readonly scope: Locator;
+  /** Tag on the card: state `new` / `reviewed`, value = the last rating. */
+  readonly last: Locator;
+  readonly progressRows: Locator;
+  /** Value = different cards rated in the session. */
+  readonly doneCount: Locator;
+  readonly knowCount: Locator;
+  readonly xpGain: Locator;
+  readonly verdict: Locator;
+  readonly lowRows: Locator;
+  readonly redo: Locator;
+  readonly again: Locator;
+  readonly toDashboard: Locator;
+  readonly aiSoon: Locator;
 
   constructor(readonly page: Page) {
     this.start = page.getByTestId('recall-start');
@@ -50,9 +86,36 @@ export class RecallPage {
     this.done = page.getByTestId('recall-done');
     this.kbLink = page.getByTestId('recall-kb-link');
     this.commentsOpen = page.getByTestId('comments-open');
+    this.setup = page.getByTestId('recall-setup');
+    this.h1 = page.getByRole('heading', { level: 1 });
+    this.removedIntro = page
+      .getByTestId('recall-subtitle')
+      .or(page.getByTestId('recall-intro'))
+      .or(page.getByTestId('recall-settings'));
+    this.howSteps = this.setup.getByRole('listitem');
+    this.setToggle = page.getByTestId('recall-set-toggle');
+    this.learning = page.getByTestId('recall-learning');
+    this.topicList = page.getByTestId('recall-topics');
+    this.dueSwitch = byTestId(page, 'recall-topic', 'due');
+    this.picker = page.getByTestId('recall-topic-picker');
+    this.sheet = page.getByTestId('recall-sheet');
+    this.nextNew = page.getByTestId('recall-next-new');
+    this.weakQuiz = page.getByTestId('recall-weak-quiz');
+    this.scope = page.getByTestId('recall-scope');
+    this.last = page.getByTestId('recall-last');
+    this.progressRows = page.getByTestId('recall-progress-row');
+    this.doneCount = page.getByTestId('recall-done-count');
+    this.knowCount = page.getByTestId('recall-know-count');
+    this.xpGain = page.getByTestId('recall-xp-gain');
+    this.verdict = page.getByTestId('recall-verdict');
+    this.lowRows = page.getByTestId('recall-low-row');
+    this.redo = page.getByTestId('recall-redo');
+    this.again = page.getByTestId('recall-again');
+    this.toDashboard = page.getByTestId('recall-dashboard');
+    this.aiSoon = page.getByTestId('recall-ai-soon');
   }
 
-  /** A topic row of the setup (wide screens): key = topic id or `all`, `aria-pressed`. */
+  /** A topic row of the side list: key = topic id or `all`, `aria-pressed`. */
   topic(topicId: string): Locator {
     return byTestId(this.page, 'recall-topic', topicId);
   }
@@ -61,9 +124,69 @@ export class RecallPage {
     return byTestId(this.page, 'recall-rate', rating);
   }
 
-  async goto(): Promise<void> {
-    await this.page.goto('recall');
-    await expect(this.start).toBeVisible();
+  /** The chapter's own row in the topic list, only on `/recall/ch/<id>`. */
+  chapterRow(chapterId: string): Locator {
+    return byTestId(this.page, 'recall-chapter', chapterId);
+  }
+
+  sheetTopic(topicId: string): Locator {
+    return byTestId(this.sheet, 'recall-topic', topicId);
+  }
+
+  /** `data-state=on` is the chosen preset; value = its cards in the scope. */
+  preset(key: 'core' | 'quick' | 'new' | 'all'): Locator {
+    return byTestId(this.page, 'recall-preset', key);
+  }
+
+  count(key: '10' | '20' | 'all'): Locator {
+    return byTestId(this.page, 'recall-count', key);
+  }
+
+  /** «Прогрес по темах»: value = rated cards, total = cards of the topic. */
+  progressRow(topicId: string): Locator {
+    return byTestId(this.page, 'recall-progress-row', topicId);
+  }
+
+  /** The topic name in its row: a link to the topic, state `weak` on the weakest one. */
+  progressLink(topicId: string): Locator {
+    return this.progressRow(topicId).getByTestId('recall-progress-link');
+  }
+
+  /** A row of the result's scale: value = cards rated so, total = cards of the session. */
+  scale(key: 'know' | 'partly' | 'dontknow'): Locator {
+    return byTestId(this.page, 'recall-result-scale', key);
+  }
+
+  lowRow(cardId: string): Locator {
+    return byTestId(this.page, 'recall-low-row', cardId);
+  }
+
+  lowTheory(cardId: string): Locator {
+    return this.lowRow(cardId).getByTestId('recall-low-theory');
+  }
+
+  /**
+   * Opens a scope: `''` (a running session is resumed there), `all`, `due`, a topic id or
+   * `ch/<chapterId>`. Waits for the setup or, with rated cards and none due, the caught-up page.
+   */
+  async goto(scope = ''): Promise<void> {
+    await this.page.goto(scope ? `recall/${scope}` : 'recall');
+    await expect(this.start.or(this.caughtUp)).toBeVisible();
+  }
+
+  /** Counters of the pool; the four add up to `total`, the cards of the scope. */
+  async expectPool(counters: {
+    total: number;
+    fresh: number;
+    due: number;
+    learning: number;
+    know: number;
+  }): Promise<void> {
+    await expect(this.pool).toHaveAttribute('data-value', String(counters.total));
+    await expect(this.pool).toHaveAttribute('data-new', String(counters.fresh));
+    await expect(this.pool).toHaveAttribute('data-due', String(counters.due));
+    await expect(this.learning).toHaveAttribute('data-value', String(counters.learning));
+    await expect(this.know).toHaveAttribute('data-value', String(counters.know));
   }
 
   /**
@@ -99,5 +222,25 @@ export class RecallPage {
   async rateCard(rating: number, byKey = false): Promise<void> {
     await (byKey ? this.page.keyboard.press(String((rating + 1) / 2)) : this.rate(rating).click());
     await expect(this.nextFront.or(this.done)).toBeVisible();
+  }
+
+  /** Shows and rates the card on screen; returns its id. */
+  async rateNext(rating: number): Promise<string> {
+    const id = await this.currentCardId();
+    await this.showAnswer();
+    await this.rateCard(rating);
+    return id;
+  }
+
+  /**
+   * Rates one card after another, then stops the session unless that was its last card; returns
+   * the ids in the order shown.
+   */
+  async session(ratings: number[]): Promise<string[]> {
+    const ids: string[] = [];
+    for (const rating of ratings) ids.push(await this.rateNext(rating));
+    if (await this.finish.isVisible()) await this.finish.click();
+    await expect(this.done).toBeVisible();
+    return ids;
   }
 }
