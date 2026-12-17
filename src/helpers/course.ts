@@ -161,7 +161,7 @@ export function courseRecord(chapters: CourseChapter[], at: number): CourseRecor
 
 /** The same record with these questions answered wrong. */
 export function withMistakes(record: CourseRecord, questionIds: string[]): CourseRecord {
-  const wrong = questionIds.map((id) => [id, { lastResult: 0 as const, skipped: false }]);
+  const wrong = questionIds.map((id) => [id, { lastResult: 0, skipped: false }] as const);
   return { ...record, questions: { ...record.questions, ...Object.fromEntries(wrong) } };
 }
 
@@ -173,8 +173,8 @@ export async function longestCodeArticle(
   const found = await Promise.all(
     chapters.map(async (chapter) =>
       (await api.chapter(chapter.id)).articles.map(({ html }, i) => {
-        const lines = [...html.matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/g)].flatMap(([, code]) =>
-          code!
+        const lines = [...html.matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/g)].flatMap((match) =>
+          match[1]!
             .replace(/<[^>]+>/g, '')
             .replace(/&\w+;/g, '_')
             .split('\n'),
