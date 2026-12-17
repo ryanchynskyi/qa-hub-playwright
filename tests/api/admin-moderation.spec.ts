@@ -174,7 +174,8 @@ test.describe('the owner’s projects', () => {
       while (unread.length > 0) {
         for (const path of new Set(unread)) {
           const res = await request.get(path);
-          expect(res.status(), path).toBe(200);
+          // The host answers an unknown path with the app's page and 200.
+          expect(res.headers()['content-type'], path).toContain('javascript');
           files.set(path, await res.text());
         }
         unread = unread.flatMap((path) => chunkNames(files.get(path)!));
