@@ -8,6 +8,8 @@ import {
   AdminBugReports,
   AdminFeedback,
   AdminFeedbackItem,
+  AdminOnline,
+  AdminProjects,
   AdminQuestionRatings,
   AskedQuestions,
   AskedSearch,
@@ -16,7 +18,8 @@ import {
   Catalog,
   ChatBans,
   CheckResult,
-  CommentCreated,
+  CommentView,
+  CommentVoted,
   type CourseRecord,
   type CourseSlug,
   Comments,
@@ -54,6 +57,8 @@ import {
 
 /** What the dialogs send beside the text; `route` and `viewport` are required by the API. */
 export const UPLOAD_CONTEXT = { route: '/dash', lang: 'uk', viewport: '1280x800' } as const;
+
+export type CommentTarget = 'question' | 'card';
 
 export interface Credentials {
   email: string;
@@ -277,9 +282,12 @@ export class ApiClient {
     return QuestionRated.parse(await res.json());
   }
 
-  /** The owner's list of votes, the latest first: a question voted just now is on it. */
-  adminQuestionRatings(adminToken: string): Promise<AdminQuestionRatings> {
-    return this.getJson('admin/question-ratings?sort=recent', AdminQuestionRatings, adminToken);
+  /** The owner's list of votes; by default the latest first: a question voted just now is on it. */
+  adminQuestionRatings(
+    adminToken: string,
+    sort: 'down' | 'up' | 'recent' = 'recent',
+  ): Promise<AdminQuestionRatings> {
+    return this.getJson(`admin/question-ratings?sort=${sort}`, AdminQuestionRatings, adminToken);
   }
 
   /** POST /me/password (204); other sessions of the account end, this one stays. */
@@ -347,15 +355,58 @@ export class ApiClient {
     return this.getJson('me/feedback', MyFeedback, token);
   }
 
-  /** Comments target a question (or another `targetType`) by id. */
-  postComment(token: string, targetId: string, text: string): Promise<CommentCreated> {
-    const data = { targetType: 'question', targetId, text };
-    return this.postJson('comments', data, CommentCreated, token, 201);
+  /** Comments target a question or, with `targetType: 'card'`, a recall card. 5 a minute per account. */
+  postComment(
+    token: string,
+    targetId: string,
+    text: string,
+    options: { anonymous?: boolean; targetType?: CommentTarget } = {},
+  ): Promise<CommentView> {
+    const data = { targetType: 'question', targetId, text, ...options };
+    return this.postJson('comments', data, CommentView, token, 201);
+  }
+
+  /** 1 up, -1 down, 0 withdraws the vote. */
+  voteComment(token: string, id: number, value: CommentView['myVote']): Promise<CommentVoted> {
+    return this.postJson(`comments/${id}/vote`, { value }, CommentVoted, token);
+  }
+
+  /** Its author or the owner; deleting it again is 204 too. */
+  async deleteComment(token: string, id: number): Promise<void> {
+    const res = await this.raw.delete(`comments/${id}`, { headers: bearer(token) });
+    await expectStatus(res, 204);
+  }
+
+  /** Bans the author of a comment from posting; only accounts the test made, never the owner. */
+  async banAuthor(adminToken: string, commentId: number): Promise<void> {
+    const data = { commentId };
+    const res = await this.raw.post('admin/chat/ban', { data, headers: bearer(adminToken) });
+    await expectStatus(res, 204);
+  }
+
+  async unban(adminToken: string, userId: string): Promise<void> {
+    const data = { userId };
+    const res = await this.raw.post('admin/chat/unban', { data, headers: bearer(adminToken) });
+    await expectStatus(res, 204);
   }
 
   /** Accounts banned from commenting. */
   chatBans(adminToken: string): Promise<ChatBans> {
     return this.getJson('admin/chat/bans', ChatBans, adminToken);
+  }
+
+  /** The ping of an open tab: a guest counts by `id` (a UUID), an account by its token. */
+  async ping(id: string, token?: string): Promise<void> {
+    const res = await this.raw.post('presence', { data: { id }, headers: bearer(token) });
+    await expectStatus(res, 204);
+  }
+
+  adminOnline(adminToken: string): Promise<AdminOnline> {
+    return this.getJson('admin/online', AdminOnline, adminToken);
+  }
+
+  async adminProjects(adminToken: string, lang: Lang = 'uk'): Promise<AdminProjects['projects']> {
+    return (await this.getJson(`admin/projects?lang=${lang}`, AdminProjects, adminToken)).projects;
   }
 
   async updateDisplayName(token: string, displayName: string): Promise<void> {
@@ -364,8 +415,17 @@ export class ApiClient {
   }
 
   async comments(targetId: string): Promise<Comments['items']> {
-    const params = new URLSearchParams({ targetType: 'question', targetId });
-    return (await this.getJson(`comments?${params}`, Comments)).items;
+    return (await this.commentList(targetId)).items;
+  }
+
+  /** As a guest without `token`; `top` (the default) is by score, `new` by time. */
+  commentList(
+    targetId: string,
+    options: { token?: string; sort?: 'top' | 'new'; targetType?: CommentTarget } = {},
+  ): Promise<Comments> {
+    const { token, sort = 'top', targetType = 'question' } = options;
+    const params = new URLSearchParams({ targetType, targetId, sort });
+    return this.getJson(`comments?${params}`, Comments, token);
   }
 
   /** 201; a second active interview needs `replace: true` (else 409 `interview_exists`, use `raw`). */

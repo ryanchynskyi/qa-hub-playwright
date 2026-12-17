@@ -98,8 +98,8 @@ export class Shell {
     return this.device === 'phone';
   }
 
-  /** `admin` is not a NavTarget: the link exists for admins only, tests check its absence. */
-  link(target: NavTarget | 'logout' | 'admin'): Locator {
+  /** `admin` and `projects` are no NavTargets: only admins have them, tests check their absence. */
+  link(target: NavTarget | 'logout' | 'admin' | 'projects'): Locator {
     return this.page.getByTestId(`nav-${target}`);
   }
 

@@ -85,7 +85,9 @@ export const QuestionRated = z.object({ questionId: z.string(), value: QuestionV
 export type QuestionRated = z.infer<typeof QuestionRated>;
 
 /** GET /admin/question-ratings: votes per question, guests' ones also apart. At most 200 rows. */
+export const ADMIN_RATINGS_MAX = 200;
 export const AdminQuestionRatings = z.object({
+  totals: z.object({ up: z.number().int(), down: z.number().int(), questions: z.number().int() }),
   items: z.array(
     z.object({
       questionId: z.string(),
@@ -301,15 +303,62 @@ export const Progress = z.object({
 });
 export type Progress = z.infer<typeof Progress>;
 
-/** Comments: only the fields tests read; zod drops the rest. */
-export const Comments = z.object({ items: z.array(z.object({ text: z.string() })) });
+/** A comment as everybody gets it. Strict: an author's id or email in it fails the parse. */
+export const CommentView = z.strictObject({
+  id: z.number().int(),
+  /** Display name; null when anonymous. */
+  author: z.string().nullable(),
+  mine: z.boolean(),
+  staff: z.boolean(),
+  text: z.string(),
+  createdAt: z.iso.datetime(),
+  score: z.number().int(),
+  myVote: z.union([z.literal(-1), z.literal(0), z.literal(1)]),
+});
+export type CommentView = z.infer<typeof CommentView>;
+/** GET /comments: `total` counts all, `items` holds at most 50. */
+export const Comments = z.strictObject({ total: z.number().int(), items: z.array(CommentView) });
 export type Comments = z.infer<typeof Comments>;
-export const CommentCreated = z.object({ id: z.number().int() });
-export type CommentCreated = z.infer<typeof CommentCreated>;
+export const CommentVoted = CommentView.pick({ score: true, myVote: true });
+export type CommentVoted = z.infer<typeof CommentVoted>;
+/** Longest comment, and how many an account may post in a minute ($APP_DIR packages/shared). */
+export const COMMENT_TEXT_MAX = 500;
+export const COMMENT_RATE_MAX = 5;
 
-/** GET /admin/chat/bans */
-export const ChatBans = z.array(z.object({ userId: z.string(), email: z.string() }));
+/** GET /admin/chat/bans: accounts banned from commenting, the latest ban first. */
+export const ChatBans = z.array(
+  z.object({
+    userId: z.string(),
+    displayName: z.string(),
+    email: z.string(),
+    bannedAt: z.number(),
+  }),
+);
 export type ChatBans = z.infer<typeof ChatBans>;
+
+/** GET /admin/online: visitors whose tab pinged in the last 5 minutes. */
+export const AdminOnline = z.strictObject({
+  total: z.number().int(),
+  guests: z.number().int(),
+  signedIn: z.number().int(),
+  windowSeconds: z.number().int(),
+});
+export type AdminOnline = z.infer<typeof AdminOnline>;
+
+/** GET /admin/projects: the owner's private texts; never print or hard-code them. */
+export const AdminProjects = z.object({
+  projects: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      role: z.string(),
+      period: z.string(),
+      summary: z.string(),
+      questions: z.array(z.object({ id: z.string(), question: z.string(), answer: z.string() })),
+    }),
+  ),
+});
+export type AdminProjects = z.infer<typeof AdminProjects>;
 
 /** Bug reports and feedback ($APP_DIR packages/shared/src/bug-report.ts, community.ts). */
 const UploadStatus = z.enum(['open', 'done']);

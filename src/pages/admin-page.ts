@@ -1,10 +1,12 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { AdminBugReports } from '../api/schemas';
+import { env } from '../config/env';
 import { byTestId } from '../helpers/locators';
 import { recordUrls } from '../helpers/network';
 
 export type AdminTabKey = 'overview' | 'courses' | 'analytics' | 'inbox' | 'content' | 'bans';
 export type AdminPeriod = 7 | 30 | 90;
+export type RatingsSort = 'down' | 'up' | 'recent';
 
 /**
  * `/admin`: the tabs, the period and the Інбокс tab. The inbox lists and counters are shared
@@ -41,6 +43,20 @@ export class AdminPage {
   readonly commentContext: Locator;
   readonly commentDelete: Locator;
   readonly commentBan: Locator;
+  /** Контент: votes on questions; `data-state` of the table = the sort. */
+  readonly ratings: Locator;
+  readonly ratingsTable: Locator;
+  readonly ratingRows: Locator;
+  readonly ratingsEmpty: Locator;
+  /** Бани: `data-value` = how many. */
+  readonly bans: Locator;
+  readonly bansEmpty: Locator;
+  /** Огляд: `data-value` = visitors with an open tab; the card comes with a request of its own. */
+  readonly online: Locator;
+  /** The first block of the open tab, whichever it is. */
+  readonly firstBlock: Locator;
+  /** Аналітика: leads out of the machine, do not click it. */
+  readonly umamiLink: Locator;
 
   constructor(readonly page: Page) {
     this.root = page.getByTestId('admin');
@@ -65,6 +81,15 @@ export class AdminPage {
     this.commentContext = page.getByTestId('admin-comment-context');
     this.commentDelete = page.getByTestId('admin-comment-delete');
     this.commentBan = page.getByTestId('admin-comment-ban');
+    this.ratings = page.getByTestId('admin-ratings');
+    this.ratingsTable = page.getByTestId('admin-ratings-table');
+    this.ratingRows = page.getByTestId('admin-rating-item');
+    this.ratingsEmpty = page.getByTestId('admin-ratings-empty');
+    this.bans = page.getByTestId('admin-chat-bans');
+    this.bansEmpty = page.getByTestId('admin-chat-bans-empty');
+    this.online = page.getByTestId('admin-online');
+    this.firstBlock = this.panel.locator('[data-testid]').first();
+    this.umamiLink = page.getByTestId('admin-umami-link');
   }
 
   /** Opens `/admin` with this query (`?tab=inbox`); the tab itself is for the test to assert. */
@@ -121,6 +146,121 @@ export class AdminPage {
   async swipeTabs(): Promise<void> {
     await this.tab('overview').hover();
     await this.page.mouse.wheel(200, 0);
+  }
+
+  /** Votes of all time: `data-value` of the tile. */
+  ratingsTotal(key: 'up' | 'down' | 'questions'): Locator {
+    return this.page.getByTestId(`admin-ratings-${key}`);
+  }
+
+  ratingsSort(key: RatingsSort): Locator {
+    return byTestId(this.page, 'admin-ratings-sort', key);
+  }
+
+  /** A question's row: `data-value` = up, `data-total` = down; `text` has the full text as `title`. */
+  ratingRow(questionId: string) {
+    const root = byTestId(this.page, 'admin-rating-item', questionId);
+    return { root, text: root.locator('td').first() };
+  }
+
+  /** A tile of the Inbox's feedback card: average rating, open and all. */
+  feedbackTile(key: 'avg' | 'open' | 'submitted'): Locator {
+    return this.page.getByTestId(`admin-feedback-${key}`);
+  }
+
+  /** A banned account. */
+  ban(userId: string) {
+    const root = byTestId(this.bans, 'admin-chat-ban', userId);
+    return { root, unban: root.getByTestId('admin-chat-unban') };
+  }
+
+  /** The three counts of «Онлайн зараз», read at once: the card refreshes every 30 s. */
+  onlineCounts(): Promise<{ total: number; guests: number; users: number }> {
+    return this.online.evaluate((card) => {
+      const value = (el: Element | null) => Number(el!.getAttribute('data-value'));
+      return {
+        total: value(card),
+        guests: value(card.querySelector('[data-testid="admin-online-guests"]')),
+        users: value(card.querySelector('[data-testid="admin-online-users"]')),
+      };
+    });
+  }
+
+  /** A card of Огляд that leads to the Inbox; `data-value` = its count. */
+  attention(key: 'bugs' | 'feedback' | 'comments'): Locator {
+    return byTestId(this.page, 'admin-attention', key);
+  }
+
+  /** The rows of a funnel (`activation`), the line of its biggest drop and the step right under it. */
+  funnel(key: string) {
+    const root = byTestId(this.page, 'admin-funnel', key);
+    return {
+      steps: root.getByTestId('admin-funnel-step'),
+      drop: root.getByTestId('admin-funnel-drop'),
+      stepAfterDrop: root.locator(
+        '[data-testid="admin-funnel-drop"] + [data-testid="admin-funnel-step"]',
+      ),
+    };
+  }
+
+  /** From now on the list of votes has only these questions, in the order the server gave them. */
+  async scopeRatingsTo(questionIds: string[]): Promise<void> {
+    await this.override('admin/question-ratings*', (body: { items: { questionId: string }[] }) => ({
+      ...body,
+      items: body.items.filter((item) => questionIds.includes(item.questionId)),
+    }));
+  }
+
+  /** No votes in the list, and these totals: the shared database always has other tests' votes. */
+  async overrideRatings(totals: { up: number; down: number; questions: number }): Promise<void> {
+    const change = (body: object) => ({ ...body, totals, items: [] });
+    await this.override('admin/question-ratings*', change);
+  }
+
+  /** The counters above the Inbox; the rows stay the server's. A later call wins. */
+  async overrideFeedback(counts: {
+    total: number;
+    open: number;
+    averageRating: number | null;
+  }): Promise<void> {
+    await this.override('admin/feedback', (body: object) => ({ ...body, ...counts }));
+  }
+
+  /** Nobody is banned: parallel tests ban accounts of their own. */
+  async overrideBans(): Promise<void> {
+    await this.override('admin/chat/bans', () => []);
+  }
+
+  /** Counts of Огляд no shared database can promise; steps and everything else are the server's. */
+  async overrideStats(change: {
+    attention?: { openBugs: number; feedbackNoReply: number; commentsDay: number };
+    /** Counts of the activation funnel, in the order of its steps. */
+    activation?: number[];
+  }): Promise<void> {
+    type Stats = {
+      attention: object;
+      funnels: { key: string; steps: { key: string; count: number }[] }[];
+    };
+    await this.override('admin/stats*', (stats: Stats) => ({
+      ...stats,
+      attention: { ...stats.attention, ...change.attention },
+      funnels: stats.funnels.map((funnel) => ({
+        ...funnel,
+        steps: funnel.steps.map((step, i) => ({
+          ...step,
+          count: (funnel.key === 'activation' && change.activation?.[i]) || step.count,
+        })),
+      })),
+    }));
+  }
+
+  /** Passes the real answer of an API path through `change`, for this page only. */
+  private async override<T>(path: string, change: (body: T) => unknown): Promise<void> {
+    await this.page.route(`${env.apiURL}${path}`, async (route) => {
+      if (route.request().method() !== 'GET') return route.fallback();
+      const response = await route.fetch();
+      await route.fulfill({ response, json: change((await response.json()) as T) });
+    });
   }
 
   /** Opens the inbox narrowed to the rows with `marker`; the status stays at its default, `open`. */
