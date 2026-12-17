@@ -1,0 +1,13 @@
+The id of a guest is not kept.
+diff --git a/apps/web/src/lib/question-ratings.ts b/apps/web/src/lib/question-ratings.ts
+index f2eb3aec..7eae1a74 100644
+--- a/apps/web/src/lib/question-ratings.ts
++++ b/apps/web/src/lib/question-ratings.ts
+@@ -62,7 +62,6 @@ export function raterId(): string {
+     let id = localStorage.getItem(RATER_ID_KEY);
+     if (!id) {
+       id = randomUuid();
+-      localStorage.setItem(RATER_ID_KEY, id);
+     }
+     return id;
+   } catch {

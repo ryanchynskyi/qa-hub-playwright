@@ -1,0 +1,14 @@
+The chosen count does not limit the run.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..2482a882 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -940,7 +940,7 @@ function SetupView({
+         onClick={() => {
+           if (activePreset) return onStart(activePreset.ids());
+           const ids = pickIds(pool, progress.questions);
+-          onStart(setup.count ? ids.slice(0, setup.count) : ids);
++          onStart(ids);
+         }}
+       >
+         {t.quiz.startN(total)}

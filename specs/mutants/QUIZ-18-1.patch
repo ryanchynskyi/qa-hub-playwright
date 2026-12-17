@@ -1,0 +1,13 @@
+The thumbs show before the verdict.
+diff --git a/apps/web/src/views/QuestionCard.tsx b/apps/web/src/views/QuestionCard.tsx
+index c27950f8..1ed87465 100644
+--- a/apps/web/src/views/QuestionCard.tsx
++++ b/apps/web/src/views/QuestionCard.tsx
+@@ -281,6 +281,7 @@ export function QuestionCard({
+           )}
+         </div>
+         <div className="qz-r">
++          {!a && reactions}
+           {a && verdict && (
+             <div className="qz-fb" data-testid="quiz-feedback">
+               {verdictEl}

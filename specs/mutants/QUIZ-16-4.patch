@@ -1,0 +1,14 @@
+A wipe deletes the runs of every section.
+diff --git a/apps/api/src/progress/service.ts b/apps/api/src/progress/service.ts
+index 568be18b..8e16fbb7 100644
+--- a/apps/api/src/progress/service.ts
++++ b/apps/api/src/progress/service.ts
+@@ -1958,7 +1958,7 @@ export class ProgressService {
+         where: inSection,
+         data: { lastResult: 0, skipped: false, attempts: 0 },
+       });
+-      await tx.quizAttempt.deleteMany({ where: { userId, sectionId } });
++      await tx.quizAttempt.deleteMany({ where: { userId } });
+     });
+   }
+ 

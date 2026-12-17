@@ -1,0 +1,14 @@
+After a wipe an account earns the same XP again.
+diff --git a/apps/api/src/progress/service.ts b/apps/api/src/progress/service.ts
+index 568be18b..145d1d7f 100644
+--- a/apps/api/src/progress/service.ts
++++ b/apps/api/src/progress/service.ts
+@@ -1956,7 +1956,7 @@ export class ProgressService {
+       // Same fields as clearQuestion() resets; firstCorrectAt and lastXpDate stay.
+       await tx.questionState.updateMany({
+         where: inSection,
+-        data: { lastResult: 0, skipped: false, attempts: 0 },
++        data: { lastResult: 0, skipped: false, attempts: 0, firstCorrectAt: null, lastXpDate: null },
+       });
+       await tx.quizAttempt.deleteMany({ where: { userId, sectionId } });
+     });

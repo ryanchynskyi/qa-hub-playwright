@@ -1,0 +1,14 @@
+A vote for an unknown question is accepted.
+diff --git a/apps/api/src/routes/question-ratings.ts b/apps/api/src/routes/question-ratings.ts
+index d5a5e909..192c8933 100644
+--- a/apps/api/src/routes/question-ratings.ts
++++ b/apps/api/src/routes/question-ratings.ts
+@@ -36,7 +36,7 @@ export const questionRatingRoutes: FastifyPluginAsync = async (app) => {
+         where: { id: questionId },
+         select: { id: true },
+       });
+-      if (!question) throw notFound('question');
++      if (!question) return { questionId: req.params.id, value: null };
+ 
+       const rater = userId ? { userId } : { guestId: guestId! };
+       if (value === null) {

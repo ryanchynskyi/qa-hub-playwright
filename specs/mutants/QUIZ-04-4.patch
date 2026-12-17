@@ -1,0 +1,23 @@
+A preset without questions can be chosen.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..ce7d233e 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -707,7 +707,7 @@ function SetupView({
+             data-value={p.n}
+             data-state={on ? 'on' : 'off'}
+             aria-pressed={on}
+-            disabled={!p.n}
++            disabled={false}
+             onClick={() => onSetup({ ...setup, preset: p.key })}
+           >
+             {p.label}
+@@ -805,7 +805,7 @@ function SetupView({
+         data-value={p.n}
+         data-state={on ? 'on' : 'off'}
+         aria-pressed={on}
+-        disabled={!p.n}
++        disabled={false}
+         onClick={() => onSetup({ ...setup, preset: p.key })}
+       >
+         <i aria-hidden />

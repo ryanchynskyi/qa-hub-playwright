@@ -1,0 +1,14 @@
+A count above the pool stays clickable.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..ed0275fd 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -629,7 +629,7 @@ function SetupView({
+             id={c ? String(c) : 'all'}
+             key={c}
+             pressed={shownCount === c}
+-            disabled={c > pool.length}
++            disabled={false}
+             onClick={() => change({ count: c })}
+           >
+             {c || t.common.all}

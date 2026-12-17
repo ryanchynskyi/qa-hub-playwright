@@ -1,0 +1,14 @@
+A changed filter keeps the preset.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..4bc7cbed 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -500,7 +500,7 @@ function SetupView({
+   // Any change to level, count or chapters drops the preset: the filters apply again.
+   // Changing the filters by hand ends the chapter scope.
+   const change = (next: Partial<Setup>) =>
+-    onSetup({ ...setup, preset: null, chapter: undefined, ...next });
++    onSetup({ ...setup, chapter: undefined, ...next });
+   // A count larger than the filtered pool shows as "all"; the stored choice comes back with more questions.
+   const tooMany = setup.count > pool.length;
+   const shownCount = tooMany ? 0 : setup.count;

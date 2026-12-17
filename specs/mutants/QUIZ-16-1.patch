@@ -1,0 +1,14 @@
+The first click already wipes the section.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..79329054 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -1342,7 +1342,7 @@ function WipeButton({
+       data-testid="quiz-wipe"
+       data-state={armed ? 'armed' : 'idle'}
+       onClick={() => {
+-        if (!armed) return setArmed(true);
++        
+         setArmed(false);
+         void store
+           .resetSection(

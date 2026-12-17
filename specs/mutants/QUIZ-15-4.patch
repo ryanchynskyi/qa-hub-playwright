@@ -1,0 +1,14 @@
+On a phone the history stays beside the open filters.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..200e9685 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -1019,7 +1019,7 @@ function SetupView({
+               {chaptersField}
+             </div>
+           )}
+-          {!filtersOpen && barsEl}
++          {barsEl}
+         </div>
+         {startEl}
+         {sheet === 'topic' && (

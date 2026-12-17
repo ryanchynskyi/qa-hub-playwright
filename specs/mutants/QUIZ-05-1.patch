@@ -1,0 +1,14 @@
+A new run ignores how often a question was answered.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..78622e01 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -89,7 +89,7 @@ function useSession(sectionId: string) {
+ function pickIds(pool: QuizQuestion[], seen: PlayerProgress['questions']): string[] {
+   const tries = (q: QuizQuestion) => seen[q.id]?.attempts ?? 0;
+   return shuffled(pool)
+-    .sort((a, b) => tries(a) - tries(b))
++    .sort((a, b) => 0 * (tries(a) - tries(b)))
+     .map((q) => q.id);
+ }
+ 
