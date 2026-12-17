@@ -1,9 +1,11 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import type { ApiClient } from '../api/client';
 import { env } from '../config/env';
+import type { QuestionLevel } from '../api/schemas';
 import { byTestId, numberValue } from '../helpers/locators';
 
 export type QuizCount = '10' | '20' | 'all';
+export type QuizPreset = 'quick' | 'new' | 'all';
 export type Verdict = 'correct' | 'wrong' | 'skipped';
 
 /**
@@ -15,6 +17,28 @@ export class QuizPage {
   readonly root: Locator;
   readonly setupToggle: Locator;
   readonly start: Locator;
+  readonly setup: Locator;
+  /** Only while the filters are closed: `data-value` = questions that match them. */
+  readonly setupSummary: Locator;
+  /** "Only N match": the chosen count is above the filtered pool, `data-value` = N. */
+  readonly countNote: Locator;
+  readonly groupAll: Locator;
+  /** Phone: opens the sheet with `groupAll` and `group()`. */
+  readonly chapterPicker: Locator;
+  /** The tiles: `data-value` total, `data-passed`, `data-failed` (skipped too), `data-new`. */
+  readonly stats: Locator;
+  /** «Слабкі місця»: the fourth preset, with a test id of its own. */
+  readonly startWeak: Locator;
+  readonly attempts: Locator;
+  readonly attempt: Locator;
+  /** Opens the popover with `wipe`, which takes two clicks (`data-state` idle → armed). */
+  readonly menu: Locator;
+  readonly wipe: Locator;
+  /** The thumbs under a verdict: `data-state` none, up or down. */
+  readonly rating: Locator;
+  readonly rateUp: Locator;
+  readonly rateDown: Locator;
+  readonly ratingError: Locator;
   readonly question: Locator;
   readonly questionText: Locator;
   /** The check failed (`role=alert`). */
@@ -55,11 +79,26 @@ export class QuizPage {
     this.root = page.getByTestId('quiz-view');
     this.setupToggle = page.getByTestId('quiz-setup-toggle');
     this.start = page.getByTestId('quiz-start');
+    this.setup = page.getByTestId('quiz-setup');
+    this.setupSummary = page.getByTestId('quiz-setup-summary');
+    this.countNote = page.getByTestId('quiz-count-note');
+    this.groupAll = page.getByTestId('quiz-group-all');
+    this.chapterPicker = page.getByTestId('quiz-chapter-picker');
+    this.stats = page.getByTestId('quiz-stats');
+    this.startWeak = page.getByTestId('quiz-start-weak');
+    this.attempts = page.getByTestId('quiz-attempts');
+    this.attempt = page.getByTestId('quiz-attempt');
+    this.menu = page.getByTestId('quiz-menu');
+    this.wipe = page.getByTestId('quiz-wipe');
     this.question = page.getByTestId('question');
     this.questionText = this.question.getByTestId('quiz-question-text');
     this.error = page.getByTestId('quiz-error');
     this.options = this.question.getByTestId('quiz-option');
     this.verdict = this.question.getByTestId('quiz-verdict');
+    this.rating = this.question.getByTestId('quiz-rating');
+    this.rateUp = this.rating.getByTestId('quiz-rate-up');
+    this.rateDown = this.rating.getByTestId('quiz-rate-down');
+    this.ratingError = this.rating.getByTestId('quiz-rating-error');
     this.xpGain = this.question.getByTestId('quiz-xp-gain');
     this.next = page.getByTestId('quiz-next');
     this.skip = page.getByTestId('quiz-skip');
@@ -91,6 +130,43 @@ export class QuizPage {
 
   section(sectionId: string): Locator {
     return byTestId(this.page, 'quiz-section', sectionId);
+  }
+
+  level(key: QuestionLevel | 'all'): Locator {
+    return byTestId(this.page, 'quiz-level', key);
+  }
+
+  count(key: QuizCount): Locator {
+    return byTestId(this.page, 'quiz-count', key);
+  }
+
+  /** A chapter filter by its place among the section's groups (`groupsOf`). */
+  group(index: number): Locator {
+    return byTestId(this.page, 'quiz-group', index);
+  }
+
+  preset(key: QuizPreset): Locator {
+    return byTestId(this.page, 'quiz-preset', key);
+  }
+
+  /** The filters sit behind the toggle, closed on every mount. */
+  async openFilters(): Promise<void> {
+    await expect(this.setupToggle).toHaveAttribute('data-state', 'closed');
+    await this.setupToggle.click();
+    await expect(this.setupToggle).toHaveAttribute('data-state', 'open');
+  }
+
+  async closeFilters(): Promise<void> {
+    await expect(this.setupToggle).toHaveAttribute('data-state', 'open');
+    await this.setupToggle.click();
+    await expect(this.setupToggle).toHaveAttribute('data-state', 'closed');
+  }
+
+  /** The last runs as `right/answered`, in screen order. */
+  attemptScores(): Promise<string[]> {
+    return this.attempt.evaluateAll((runs) =>
+      runs.map((run) => `${run.getAttribute('data-value')}/${run.getAttribute('data-total')}`),
+    );
   }
 
   option(index: number): Locator {
@@ -150,7 +226,7 @@ export class QuizPage {
     // The count filter sits behind the setup toggle (closed on every mount).
     if ((await this.setupToggle.getAttribute('data-state')) === 'closed')
       await this.setupToggle.click();
-    await byTestId(this.page, 'quiz-count', count).click();
+    await this.count(count).click();
     await this.start.click();
     await expect(this.question).toBeVisible();
   }
