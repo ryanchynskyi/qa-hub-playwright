@@ -60,6 +60,8 @@ export class QuizPage {
   readonly stat: Locator;
   readonly commentsOpen: Locator;
   readonly finish: Locator;
+  /** The cross of the full-screen run and its results (the frame covers the rail): to the home. */
+  readonly exit: Locator;
   readonly counts: Locator;
   readonly redo: Locator;
   readonly review: Locator;
@@ -114,6 +116,7 @@ export class QuizPage {
     this.stat = this.feedback.getByTestId('quiz-stat');
     this.commentsOpen = page.getByTestId('comments-open');
     this.finish = page.getByTestId('quiz-finish');
+    this.exit = page.getByTestId('quiz-exit');
     this.counts = page.getByTestId('quiz-counts');
     this.redo = page.getByTestId('quiz-redo');
     this.review = page.getByTestId('quiz-review');

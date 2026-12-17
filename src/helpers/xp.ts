@@ -9,6 +9,13 @@ export const xpWithoutTasks = ({ stats, xpLog }: Progress): number =>
   stats.totalXp -
   xpLog.filter((g) => g.reason === 'daily_task').reduce((sum, g) => sum + g.amount, 0);
 
+/** XP from `level` to the next one, written from the requirement (PROG-01), not from the app. */
+const xpToNext = (level: number): number => Math.round(100 * level ** 1.4);
+
+/** Total XP at which `level` starts; level 1 starts at 0. */
+export const xpAtLevel = (level: number): number =>
+  Array.from({ length: level - 1 }, (_, i) => xpToNext(i + 1)).reduce((sum, xp) => sum + xp, 0);
+
 /**
  * Gives an account a place on the board (it lists users with XP only). Only the first correct
  * answer of a question earns XP, so more XP takes more distinct questions.

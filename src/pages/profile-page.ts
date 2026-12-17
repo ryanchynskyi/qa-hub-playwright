@@ -18,6 +18,27 @@ export class ProfilePage {
   readonly feedback: Locator;
   readonly feedbackItems: Locator;
   readonly feedbackEmpty: Locator;
+  readonly level: Locator;
+  /** The rank name; visually hidden, like `levelXp`. */
+  readonly levelTitle: Locator;
+  readonly levelXp: Locator;
+  /** XP left to the next level. */
+  readonly levelHint: Locator;
+  /** Percent of the level. */
+  readonly levelProgress: Locator;
+  /** The next rank; `data-value` is empty at the top one. */
+  readonly goal: Locator;
+  readonly xp: Locator;
+  readonly streak: Locator;
+  readonly streakBest: Locator;
+  readonly statsLink: Locator;
+  /** XP by day: `data-value` = XP of the period, `data-days`, `data-active` = days with XP. */
+  readonly chart: Locator;
+  readonly chartBars: Locator;
+  readonly chartTip: Locator;
+  readonly chartTableToggle: Locator;
+  /** Days with XP, as in the bars; in the DOM while the table is closed, so assert visibility. */
+  readonly chartRows: Locator;
 
   constructor(readonly page: Page) {
     this.card = page.getByTestId('profile');
@@ -32,6 +53,21 @@ export class ProfilePage {
     this.feedback = page.getByTestId('profile-feedback');
     this.feedbackItems = page.getByTestId('profile-feedback-item');
     this.feedbackEmpty = page.getByTestId('profile-feedback-empty');
+    this.level = page.getByTestId('profile-level');
+    this.levelTitle = page.getByTestId('profile-level-title');
+    this.levelXp = page.getByTestId('profile-level-xp');
+    this.levelHint = page.getByTestId('profile-level-hint');
+    this.levelProgress = page.getByTestId('profile-level-progress');
+    this.goal = page.getByTestId('profile-goal');
+    this.xp = page.getByTestId('profile-xp');
+    this.streak = page.getByTestId('profile-streak');
+    this.streakBest = page.getByTestId('profile-streak-best');
+    this.statsLink = page.getByTestId('profile-stats-link');
+    this.chart = page.getByTestId('xp-chart');
+    this.chartBars = page.getByTestId('xp-chart-bar');
+    this.chartTip = page.getByTestId('xp-chart-tip');
+    this.chartTableToggle = page.getByTestId('xp-chart-table-toggle');
+    this.chartRows = page.getByTestId('xp-chart-row');
   }
 
   /** "Мої відгуки": `data-key` = number, `data-value` = rating, `data-state` = `replied|waiting`. */
@@ -46,6 +82,11 @@ export class ProfilePage {
 
   feedbackWaiting(number: number): Locator {
     return this.feedbackItem(number).getByTestId('profile-feedback-waiting');
+  }
+
+  /** The column of a day in the XP chart: the pointer target of its tooltip. */
+  chartDay(date: string): Locator {
+    return byTestId(this.page, 'xp-chart-day', date);
   }
 
   /** `data-state` on the method row is `on|off`. */
