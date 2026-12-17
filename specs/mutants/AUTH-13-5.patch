@@ -1,0 +1,14 @@
+A guest has no way to sign up from the profile.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..8be9c389 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -208,7 +208,7 @@ export function Profile() {
+         {!signedIn && (
+           <p className="note" data-testid="profile-guest-note">
+             {t.profile.guestChart(
+-              <Link to="/register?next=%2Fprofile" data-testid="profile-register">
++              <Link to="/login" data-testid="profile-register">
+                 {t.profile.createAccount}
+               </Link>,
+             )}

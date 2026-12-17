@@ -1,0 +1,14 @@
+Support is stored as put off.
+diff --git a/apps/web/src/views/DonateOffer.tsx b/apps/web/src/views/DonateOffer.tsx
+index 04b4e4ee..a702840d 100644
+--- a/apps/web/src/views/DonateOffer.tsx
++++ b/apps/web/src/views/DonateOffer.tsx
+@@ -66,7 +66,7 @@ export function DonateSheet({
+     onClose?.();
+   };
+   const accept = () => {
+-    answerDonate('accept');
++    answerDonate('later');
+     track(auto ? 'donate_offer_accept' : 'donate_go', donateProps(auto ? 'offer' : place, lang));
+     onClose?.();
+   };

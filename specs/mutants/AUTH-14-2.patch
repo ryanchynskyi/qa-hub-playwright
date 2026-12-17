@@ -1,0 +1,14 @@
+Cancel saves the name.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..326c2ad0 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -568,7 +568,7 @@ function NameForm({
+         </p>
+       )}
+       <div className="pfdlg-foot">
+-        <button type="button" className="btn" data-testid="profile-name-cancel" onClick={onClose}>
++        <button type="button" className="btn" data-testid="profile-name-cancel" onClick={() => void api.updateMe({ displayName: name }).then((u) => { updateUser(u); onClose(); })}>
+           {t.profile.cancel}
+         </button>
+         <button type="submit" className="btn primary" data-testid="profile-name-save">

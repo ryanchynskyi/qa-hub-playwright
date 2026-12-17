@@ -1,0 +1,14 @@
+The offer counts one answer whatever the guest answered.
+diff --git a/apps/web/src/views/SavePrompt.tsx b/apps/web/src/views/SavePrompt.tsx
+index 8aee7259..f61abad2 100644
+--- a/apps/web/src/views/SavePrompt.tsx
++++ b/apps/web/src/views/SavePrompt.tsx
+@@ -73,7 +73,7 @@ export function SavePrompt({ place }: { place: SavePlace }) {
+   if (place === 'quiz') {
+     // The result's offer: a quiet block under the score with one secondary button. Never closable
+     // and never a sheet.
+-    const kept = answered;
++    const kept = Math.min(answered, 1);
+     const to = `?next=${encodeURIComponent(back)}`;
+     const click = (via: string) => () => track('save_prompt_click', { to: via, place });
+     return (

@@ -1,0 +1,14 @@
+An account waits for the second session.
+diff --git a/apps/web/src/lib/donate.ts b/apps/web/src/lib/donate.ts
+index 6d119187..4d6296bf 100644
+--- a/apps/web/src/lib/donate.ts
++++ b/apps/web/src/lib/donate.ts
+@@ -139,7 +139,7 @@ export function claimDonateShownReport(): boolean {
+ 
+ /** Called when a quiz or a recall session is finished (never on the result itself: it only counts). */
+ export function noteSessionFinishForDonate(signedIn: boolean): void {
+-  const eligible = countFinishedSession() >= (signedIn ? 1 : GUEST_DONATE_AFTER);
++  const eligible = countFinishedSession() >= GUEST_DONATE_AFTER;
+   if (eligible && donateAllowed(readDonateState(), Date.now()) && !isDueRaw(readRaw())) {
+     writeDonateState(DUE);
+     reportedInMemory = false;

@@ -1,0 +1,14 @@
+The profile shows the XP of the level, not the total.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..c0e9e8de 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -147,7 +147,7 @@ export function Profile() {
+         <div className="pf-stats" data-testid="profile-stats">
+           <div className="pf-stat">
+             <b>
+-              <span data-testid="profile-xp" data-value={progress.stats.totalXp}>
++              <span data-testid="profile-xp" data-value={lvl.xpForNext}>
+                 {num(progress.stats.totalXp)}
+               </span>
+             </b>

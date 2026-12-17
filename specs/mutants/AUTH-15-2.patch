@@ -1,0 +1,14 @@
+The locked time zone can still be picked.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..8697e7a1 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -532,7 +532,7 @@ function NameForm({
+         data-testid="profile-zone"
+         value={zone}
+         onChange={(e) => setZone(e.target.value)}
+-        disabled={!!info.timeZoneLockedUntil}
++        disabled={false}
+       >
+         {zones.map((z) => (
+           <option key={z} value={z}>

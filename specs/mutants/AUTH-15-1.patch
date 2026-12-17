@@ -1,0 +1,14 @@
+The time zone can be changed many times a day.
+diff --git a/apps/api/src/routes/auth.ts b/apps/api/src/routes/auth.ts
+index da1387cd..a84e0d16 100644
+--- a/apps/api/src/routes/auth.ts
++++ b/apps/api/src/routes/auth.ts
+@@ -229,7 +229,7 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
+           throw new HttpError(400, 'bad_request', 'timeZone: unknown zone');
+         const now = app.now();
+         const last = user.timeZoneChangedAt?.getTime();
+-        if (last && now - last < TZ_CHANGE_COOLDOWN_MS) {
++        if (last && now - last < 0) {
+           throw new HttpError(429, 'tz_cooldown', 'Часовий пояс можна змінювати раз на добу');
+         }
+         // A move east reaches progress only when the current day ends (progressZone), so the

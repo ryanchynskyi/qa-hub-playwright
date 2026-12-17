@@ -77,12 +77,17 @@ can run before the app decides.
 - **7.4 (new) @REQ-FB-10** A first run's results link to the sign-up. File `tests/e2e/save-prompt.spec.ts`, its own describe with
   `test.use({ visitor: 'new' })`. `dashboard.goto()`, `focus.finishFirstRun(quiz)`. Expect `savePrompt.firstRunRegister` visible with
   `href` `/register?next=%2Fdash`, `savePrompt.quiz` count 0.
+- **8.2, step 3** After × the dashboard shows neither the box nor the quiet row while the streak lasts (Dashboard.tsx picks by the
+  streak, not by what is on screen). QS-006 gives the row up only "when that shows": a small app difference, reported. The test asserts
+  only that the box stays closed.
 - **8.3** Give the account XP first (`earnXp`, src/helpers/xp.ts): `leaderboard.goto()` needs a row on the board.
 - **8.4 (new) @REQ-FB-11** All of today's tasks done bring the streak box without a streak (QS-004). Guest, `dashboard.goto()`: `guestRow`
   visible. `seedGuestDailyDone(page)`, reload: `savePrompt.box('streak')` visible, `guestRow` count 0.
 - **9.4** Four tests in a loop instead of steps 2–3, each with `authedPage`: the key set to `later:` 6 days ago (no offer), `later:` 8 days
   ago (offer), `accepted:` 89 days ago (no offer), `accepted:` 91 days ago (offer). Then one test: finish a session, × on the automatic offer
   stores `later:`.
+- **9.6, 9.7 (new, written by the main session) @REQ-FB-12** SHELL-025 names Recall next to the quiz: a Recall session rated to the last card
+  brings the offer, and a due offer waits while a session runs.
 - **10.1** `donateGo` also has `rel` `noopener noreferrer`. No link is clicked, so no interception.
 - **10.2** The click opens a tab: wait for it with `page.waitForEvent('popup')` started before the click, and assert the list of
   `interceptHost` holds the jar's URL.

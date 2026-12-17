@@ -1,0 +1,13 @@
+The tutorial is back in the phone menu.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index eb82fbf3..f03c6ca7 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -1142,6 +1142,7 @@ function MoreSheet({ onClose, donate }: { onClose: () => void; donate: DonateTog
+         <p className="sh-grp">{t.menu.groupHelp}</p>
+         <div className="sh-help">
+           {action('more-donate', t.donate.open, () => donate.toggle('more'))}
++          {action('nav-tutorial', t.menu.bug, openBugReport)}
+           {action('nav-bug', t.menu.bug, openBugReport)}
+           {action('nav-feedback', t.menu.feedback, openFeedback)}
+           <a
