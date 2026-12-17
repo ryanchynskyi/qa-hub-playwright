@@ -1,0 +1,14 @@
+The phone start button scrolls with the page.
+diff --git a/apps/web/src/styles/quiz.css b/apps/web/src/styles/quiz.css
+index 2a2a7c13..7ae184c4 100644
+--- a/apps/web/src/styles/quiz.css
++++ b/apps/web/src/styles/quiz.css
+@@ -409,7 +409,7 @@
+ .qz-bar {
+   display: grid;
+   grid-template-columns: minmax(0, 1fr);
+-  position: fixed;
++  position: static;
+   z-index: 25;
+   left: 0;
+   right: 0;

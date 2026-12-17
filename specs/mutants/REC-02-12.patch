@@ -1,0 +1,13 @@
+The phone settings row folds on a topic change.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..e5afde31 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -162,6 +162,7 @@ function SetupView({
+   const [setupOpen, setSetupOpen] = useState(false);
+   const go = (to: string) => {
+     setSheet(false);
++    setOpenStore.set(false);
+     navigate(to);
+   };
+ 

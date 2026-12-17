@@ -1,0 +1,13 @@
+The phone sheet stays open after a pick.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..fcdaea56 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -161,7 +161,6 @@ function SetupView({
+   // «Налаштувати» on the caught-up page opens the setup for this visit.
+   const [setupOpen, setSetupOpen] = useState(false);
+   const go = (to: string) => {
+-    setSheet(false);
+     navigate(to);
+   };
+ 

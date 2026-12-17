@@ -1,0 +1,13 @@
+The due switch keeps the preset selected.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..0cf8cffe 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -638,7 +638,6 @@ function SetupView({
+         data-key="due"
+         checked={dueOn}
+         onChange={() => {
+-          presetStore.set(null);
+           setDueSw(!dueOn);
+         }}
+       />

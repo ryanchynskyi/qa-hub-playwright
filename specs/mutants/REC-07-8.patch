@@ -1,0 +1,13 @@
+«До дашборду» leaves the finished session on Recall.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..6ea3d40d 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -691,7 +691,6 @@ function ResultView({
+           className="qz-lnk rk-dash"
+           data-testid="recall-dashboard"
+           onClick={() => {
+-            onEnd();
+             navigate('/dash');
+           }}
+         >

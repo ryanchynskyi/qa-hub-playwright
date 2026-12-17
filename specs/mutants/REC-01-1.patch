@@ -1,0 +1,14 @@
+The topic of the route is ignored.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..c83d6d9e 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -71,7 +71,7 @@ export function Recall() {
+   const filter: Filter = {
+     chapter: a === 'ch' && idx.chapter.has(b) ? b : '',
+     due: a === 'due',
+-    topic: idx.topicName.has(a) ? a : '',
++    topic: '',
+   };
+ 
+   // A session stopped before any rating has nothing to summarise.

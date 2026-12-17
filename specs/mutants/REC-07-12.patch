@@ -1,0 +1,13 @@
+The AI door shows on a card too.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..07928319 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -541,6 +541,7 @@ function RunView({ idx, s, scope }: { idx: CatalogIndex; s: Session; scope: stri
+ 
+   return (
+     <RecallFrame s={s} scope={scope} onStop={stop}>
++      <p data-testid="recall-ai-soon">{t.soon.recall}</p>
+       <RecallCardPanel
+         key={s.i}
+         card={card}

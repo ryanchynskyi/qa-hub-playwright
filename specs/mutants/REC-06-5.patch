@@ -1,0 +1,14 @@
+«Частково» brings the card back after 4 days.
+diff --git a/packages/shared/src/engine/items.ts b/packages/shared/src/engine/items.ts
+index 004c2124..513534f1 100644
+--- a/packages/shared/src/engine/items.ts
++++ b/packages/shared/src/engine/items.ts
+@@ -114,7 +114,7 @@ export const isClearedQuestion = (q: QuestionProgress): boolean => q.attempts ==
+ /* ---------- recall cards ---------- */
+ 
+ /** Days until a card is due again, indexed by rating 1..5 (legacy INTERVAL). */
+-export const RECALL_INTERVAL_DAYS = [0, 1, 3, 7, 14] as const;
++export const RECALL_INTERVAL_DAYS = [0, 1, 4, 7, 14] as const;
+ const HISTORY = 5;
+ 
+ export interface CardProgress {
