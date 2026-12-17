@@ -1,0 +1,14 @@
+The chosen theme is not stored.
+diff --git a/apps/web/src/lib/theme.ts b/apps/web/src/lib/theme.ts
+index dbc1fb3f..42fb7ab4 100644
+--- a/apps/web/src/lib/theme.ts
++++ b/apps/web/src/lib/theme.ts
+@@ -31,7 +31,7 @@ apply(store.get());
+ 
+ export function setTheme(theme: Theme): void {
+   try {
+-    localStorage.setItem(THEME_KEY, theme);
++    void THEME_KEY;
+   } catch {
+     // No storage: the theme then lasts for this page load only.
+   }

@@ -1,0 +1,14 @@
+The slow state comes a second early.
+diff --git a/apps/web/src/lib/cold-start.tsx b/apps/web/src/lib/cold-start.tsx
+index 65aec327..d0d32282 100644
+--- a/apps/web/src/lib/cold-start.tsx
++++ b/apps/web/src/lib/cold-start.tsx
+@@ -6,7 +6,7 @@ import { Loading } from './ui';
+ /** The API is only called "cold" when the first data takes longer than this. */
+ export const COLD_AFTER_S = 2;
+ /** After this long the screen admits that something is off and offers a retry. */
+-const SLOW_AFTER_S = 60;
++const SLOW_AFTER_S = 59;
+ /** Cosmetic log steps: second at which each one starts. The last stays running. */
+ const STEP_AT_S = [0, 4, 12, 20, 26] as const;
+ 

@@ -1,0 +1,14 @@
+The unanswered offer is gone after a reload.
+diff --git a/apps/web/src/lib/en-offer.ts b/apps/web/src/lib/en-offer.ts
+index 18c9a519..49a8dae7 100644
+--- a/apps/web/src/lib/en-offer.ts
++++ b/apps/web/src/lib/en-offer.ts
+@@ -20,7 +20,7 @@ export function enOfferAtStart(visit: {
+   keys: readonly string[];
+   languages: readonly string[];
+ }): Offer {
+-  if (visit.saved === 'new' || visit.saved === 'open' || visit.saved === 'closed')
++  if (visit.saved === 'new' || visit.saved === 'closed')
+     return visit.saved;
+   if (langFromPath(visit.pathname) === 'en') return 'none';
+   if (visit.keys.some((k) => k.startsWith('qa-hub'))) return 'none';

@@ -1,0 +1,14 @@
+Ukrainian with a region (uk-UA) does not count.
+diff --git a/apps/web/src/lib/en-offer.ts b/apps/web/src/lib/en-offer.ts
+index 18c9a519..ab2809e5 100644
+--- a/apps/web/src/lib/en-offer.ts
++++ b/apps/web/src/lib/en-offer.ts
+@@ -25,7 +25,7 @@ export function enOfferAtStart(visit: {
+   if (langFromPath(visit.pathname) === 'en') return 'none';
+   if (visit.keys.some((k) => k.startsWith('qa-hub'))) return 'none';
+   // No list at all (an old browser, a bot): nothing says the visitor does not read Ukrainian.
+-  if (!visit.languages.length || visit.languages.some((l) => /^uk(-|$)/i.test(l))) return 'none';
++  if (!visit.languages.length || visit.languages.some((l) => /^uk$/i.test(l))) return 'none';
+   return 'new';
+ }
+ 

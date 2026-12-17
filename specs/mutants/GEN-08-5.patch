@@ -1,0 +1,14 @@
+The retry of a failed progress load does nothing.
+diff --git a/apps/web/src/progress/ProgressProvider.tsx b/apps/web/src/progress/ProgressProvider.tsx
+index b1e46a50..3de0fe87 100644
+--- a/apps/web/src/progress/ProgressProvider.tsx
++++ b/apps/web/src/progress/ProgressProvider.tsx
+@@ -121,7 +121,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
+     if (error) {
+       return (
+         <Shell>
+-          <LoadError error={error} retry={() => location.reload()} />
++          <LoadError error={error} retry={() => {}} />
+         </Shell>
+       );
+     }

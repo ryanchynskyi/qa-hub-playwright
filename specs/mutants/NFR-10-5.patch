@@ -1,0 +1,14 @@
+The feedback dialog does not return the focus.
+diff --git a/apps/web/src/views/FeedbackDialog.tsx b/apps/web/src/views/FeedbackDialog.tsx
+index 52aef6ed..066291cb 100644
+--- a/apps/web/src/views/FeedbackDialog.tsx
++++ b/apps/web/src/views/FeedbackDialog.tsx
+@@ -50,7 +50,7 @@ export default function FeedbackDialog() {
+ 
+   useEffect(() => {
+     panel.current?.focus();
+-    return () => restoreFeedbackFocus();
++    return () => void restoreFeedbackFocus;
+   }, []);
+ 
+   // After sending: a short thanks, then the dialog closes by itself.

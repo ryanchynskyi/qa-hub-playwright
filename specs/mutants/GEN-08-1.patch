@@ -1,0 +1,14 @@
+The cold-start screen shows at once.
+diff --git a/apps/web/src/lib/cold-start.tsx b/apps/web/src/lib/cold-start.tsx
+index 65aec327..a725038b 100644
+--- a/apps/web/src/lib/cold-start.tsx
++++ b/apps/web/src/lib/cold-start.tsx
+@@ -4,7 +4,7 @@ import { useT } from '../i18n';
+ import { Loading } from './ui';
+ 
+ /** The API is only called "cold" when the first data takes longer than this. */
+-export const COLD_AFTER_S = 2;
++export const COLD_AFTER_S = 0;
+ /** After this long the screen admits that something is off and offers a retry. */
+ const SLOW_AFTER_S = 60;
+ /** Cosmetic log steps: second at which each one starts. The last stays running. */

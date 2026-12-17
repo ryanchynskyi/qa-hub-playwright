@@ -1,0 +1,14 @@
+The rail menu does not return the focus.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index eb82fbf3..49ff5c4d 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -595,7 +595,7 @@ function RailMore({ admin, narrow }: { admin: boolean; narrow: boolean }) {
+     if (!open) return;
+     const opener = document.activeElement as HTMLElement | null;
+     panel.current?.focus();
+-    return () => opener?.focus();
++    return () => void opener;
+   }, [open]);
+ 
+   return (

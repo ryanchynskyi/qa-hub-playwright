@@ -1,0 +1,13 @@
+An English page offers English.
+diff --git a/apps/web/src/lib/en-offer.ts b/apps/web/src/lib/en-offer.ts
+index 18c9a519..c96e27ab 100644
+--- a/apps/web/src/lib/en-offer.ts
++++ b/apps/web/src/lib/en-offer.ts
+@@ -22,7 +22,6 @@ export function enOfferAtStart(visit: {
+ }): Offer {
+   if (visit.saved === 'new' || visit.saved === 'open' || visit.saved === 'closed')
+     return visit.saved;
+-  if (langFromPath(visit.pathname) === 'en') return 'none';
+   if (visit.keys.some((k) => k.startsWith('qa-hub'))) return 'none';
+   // No list at all (an old browser, a bot): nothing says the visitor does not read Ukrainian.
+   if (!visit.languages.length || visit.languages.some((l) => /^uk(-|$)/i.test(l))) return 'none';

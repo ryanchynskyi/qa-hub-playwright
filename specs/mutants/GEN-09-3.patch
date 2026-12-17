@@ -1,0 +1,14 @@
+On a phone the streak toast covers a running quiz.
+diff --git a/apps/web/src/lib/toasts.tsx b/apps/web/src/lib/toasts.tsx
+index d20013a8..40daa373 100644
+--- a/apps/web/src/lib/toasts.tsx
++++ b/apps/web/src/lib/toasts.tsx
+@@ -68,7 +68,7 @@ export function useActivityToasts(
+     () =>
+       subscribe((r) => {
+         r.completedTasks.forEach((task) => track('daily_task_done', { type: task.type }));
+-        activityMessages(r, undefined, streakInVerdict(), showXp).forEach((m) =>
++        activityMessages(r, undefined, false && streakInVerdict(), showXp).forEach((m) =>
+           toast(m.text, m.tone),
+         );
+       }),

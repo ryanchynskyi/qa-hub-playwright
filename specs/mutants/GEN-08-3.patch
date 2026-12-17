@@ -1,0 +1,14 @@
+The retry of a failed view does nothing.
+diff --git a/apps/web/src/views/Leaderboard.tsx b/apps/web/src/views/Leaderboard.tsx
+index 7fb987a0..ab3d89e3 100644
+--- a/apps/web/src/views/Leaderboard.tsx
++++ b/apps/web/src/views/Leaderboard.tsx
+@@ -122,7 +122,7 @@ export function Leaderboard() {
+       )}
+ 
+       {board.error ? (
+-        <LoadError error={board.error} retry={() => void board.refetch()} />
++        <LoadError error={board.error} retry={() => {}} />
+       ) : !data || !standing ? (
+         <Loading />
+       ) : (

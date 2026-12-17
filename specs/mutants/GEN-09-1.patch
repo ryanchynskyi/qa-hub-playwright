@@ -1,0 +1,14 @@
+A toast stays for 40 s.
+diff --git a/apps/web/src/lib/toasts.tsx b/apps/web/src/lib/toasts.tsx
+index d20013a8..8f8331d7 100644
+--- a/apps/web/src/lib/toasts.tsx
++++ b/apps/web/src/lib/toasts.tsx
+@@ -12,7 +12,7 @@ export interface Toast {
+ 
+ const toastStore = createStore<Toast[]>([]);
+ let nextId = 1;
+-const LIFETIME_MS = 4000;
++const LIFETIME_MS = 40000;
+ 
+ function toast(text: string, tone: Toast['tone'] = 'xp') {
+   const id = nextId++;
