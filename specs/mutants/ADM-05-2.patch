@@ -1,0 +1,16 @@
+A row swaps the votes up and down.
+diff --git a/apps/web/src/views/admin/Ratings.tsx b/apps/web/src/views/admin/Ratings.tsx
+index 1830bce6..3ee32204 100644
+--- a/apps/web/src/views/admin/Ratings.tsx
++++ b/apps/web/src/views/admin/Ratings.tsx
+@@ -82,8 +82,8 @@ export function QuestionRatingsCard({ userId }: { userId: string }) {
+                   key={i.questionId}
+                   data-testid="admin-rating-item"
+                   data-key={i.questionId}
+-                  data-value={i.up}
+-                  data-total={i.down}
++                  data-value={i.down}
++                  data-total={i.up}
+                 >
+                   <td title={i.text}>{clip(i.text, 90)}</td>
+                   <td>

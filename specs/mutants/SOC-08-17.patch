@@ -1,0 +1,13 @@
+A comment is not trimmed.
+diff --git a/packages/shared/src/community.schema.ts b/packages/shared/src/community.schema.ts
+index 9a5a8c4c..07dd7ef9 100644
+--- a/packages/shared/src/community.schema.ts
++++ b/packages/shared/src/community.schema.ts
+@@ -48,7 +48,6 @@ export const commentPostSchema = z.object({
+   ...commentTargetSchema,
+   text: z
+     .string()
+-    .trim()
+     .min(1, { message: 'Порожній коментар' })
+     .max(COMMENT_TEXT_MAX, { message: `Не довше ${COMMENT_TEXT_MAX} символів` }),
+   anonymous: z.boolean().default(false),

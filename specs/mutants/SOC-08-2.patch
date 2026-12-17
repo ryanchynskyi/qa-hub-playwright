@@ -1,0 +1,14 @@
+One's own comment has arrows.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..d74de35f 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -404,7 +404,7 @@ export function Comment({
+       data-state={c.mine ? 'mine' : 'other'}
+     >
+       <div className="cmvote" role="group">
+-        {!c.mine && arrow(1)}
++        {arrow(1)}
+         <span className="cmscore mono" data-testid="comment-score" aria-live="polite">
+           {c.score}
+         </span>

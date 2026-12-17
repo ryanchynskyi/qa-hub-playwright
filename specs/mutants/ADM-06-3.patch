@@ -1,0 +1,14 @@
+An unban lifts nothing.
+diff --git a/apps/api/src/routes/admin.ts b/apps/api/src/routes/admin.ts
+index b441e4df..a16d671d 100644
+--- a/apps/api/src/routes/admin.ts
++++ b/apps/api/src/routes/admin.ts
+@@ -236,7 +236,7 @@ export const adminRoutes: FastifyPluginAsync = async (app) => {
+   app.post('/admin/chat/unban', limit, async (req, reply) => {
+     await app.requireAdmin(req);
+     const { userId } = chatUnbanSchema.parse(req.body);
+-    await app.db.user.updateMany({ where: { id: userId }, data: { chatBannedAt: null } });
++    await app.db.user.updateMany({ where: { id: userId }, data: {} });
+     return reply.code(204).send();
+   });
+ };

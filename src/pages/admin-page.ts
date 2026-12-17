@@ -50,6 +50,7 @@ export class AdminPage {
   readonly ratingsEmpty: Locator;
   /** Бани: `data-value` = how many. */
   readonly bans: Locator;
+  readonly banRows: Locator;
   readonly bansEmpty: Locator;
   /** Огляд: `data-value` = visitors with an open tab; the card comes with a request of its own. */
   readonly online: Locator;
@@ -86,6 +87,7 @@ export class AdminPage {
     this.ratingRows = page.getByTestId('admin-rating-item');
     this.ratingsEmpty = page.getByTestId('admin-ratings-empty');
     this.bans = page.getByTestId('admin-chat-bans');
+    this.banRows = page.getByTestId('admin-chat-ban');
     this.bansEmpty = page.getByTestId('admin-chat-bans-empty');
     this.online = page.getByTestId('admin-online');
     this.firstBlock = this.panel.locator('[data-testid]').first();

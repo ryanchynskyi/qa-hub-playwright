@@ -1,0 +1,14 @@
+Guests cannot read comments.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..b2de64ea 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -60,7 +60,7 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+     { config: { rateLimit: { max: 120, timeWindow: '1 minute' } } },
+     async (req, reply) => {
+       const { targetType, targetId, sort } = commentListQuerySchema.parse(req.query);
+-      const userId = await app.optionalUser(req);
++      const userId = await app.requireUser(req);
+       reply.header('cache-control', 'no-store');
+       const where = { targetType, targetId, deletedAt: null };
+       const [total, rows] = await Promise.all([

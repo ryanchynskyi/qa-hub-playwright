@@ -1,0 +1,14 @@
+Percents are of the previous step.
+diff --git a/apps/web/src/views/admin/parts.tsx b/apps/web/src/views/admin/parts.tsx
+index f9ea929e..a3376be3 100644
+--- a/apps/web/src/views/admin/parts.tsx
++++ b/apps/web/src/views/admin/parts.tsx
+@@ -43,7 +43,7 @@ export function Funnel({
+   return (
+     <div className="adm-funnel" data-testid="admin-funnel" data-key={funnelKey}>
+       {rows.map((r, i) => {
+-        const p = share(r.count, first);
++        const p = share(r.count, i > 0 ? rows[i - 1]!.count : first);
+         const tone: Tone =
+           doneLast && i === rows.length - 1 && i > 0 ? 'ok' : drop?.index === i ? 'warn' : 'info';
+         return (

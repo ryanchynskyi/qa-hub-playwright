@@ -1,0 +1,14 @@
+Nobody banned: an empty list, no note.
+diff --git a/apps/web/src/views/admin/Content.tsx b/apps/web/src/views/admin/Content.tsx
+index 5313a8e4..8ef179e2 100644
+--- a/apps/web/src/views/admin/Content.tsx
++++ b/apps/web/src/views/admin/Content.tsx
+@@ -65,7 +65,7 @@ export function BanList({
+       <div className="adm-cardhead">
+         <h2>{t.admin.bansTitle}</h2>
+       </div>
+-      {bans.length ? (
++      {bans.length >= 0 ? (
+         <ul className="fblist">
+           {bans.map((b) => (
+             <li key={b.userId} data-testid="admin-chat-ban" data-key={b.userId}>

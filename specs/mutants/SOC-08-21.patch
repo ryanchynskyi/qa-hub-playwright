@@ -1,0 +1,14 @@
+A deleted comment can be voted on.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..20367232 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -150,7 +150,7 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+       return app.db.$transaction(async (tx): Promise<CommentVoteResult> => {
+         // The comment row lock serialises votes on it, so the recomputed score is exact.
+         const [c] = await tx.$queryRaw<{ userId: string }[]>`
+-          SELECT "userId" FROM "Comment" WHERE id = ${id} AND "deletedAt" IS NULL FOR UPDATE`;
++          SELECT "userId" FROM "Comment" WHERE id = ${id} FOR UPDATE`;
+         if (!c) throw notFound('comment');
+         if (c.userId === userId) {
+           throw new HttpError(403, 'own_comment', 'Не можна голосувати за свій коментар');

@@ -1,0 +1,14 @@
+The author of a comment sees a ban as a plain failure.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..2595bb54 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -515,7 +515,7 @@ function Composer({
+       onPosted(c);
+     } catch (e) {
+       const code = e instanceof HttpError ? e.code : undefined;
+-      setError((code && t.comments.errors[code]) || t.comments.sendFailed);
++      setError(code ? t.comments.sendFailed : t.comments.sendFailed);
+     } finally {
+       setSending(false);
+     }

@@ -1,0 +1,13 @@
+Any account deletes somebody else's comment.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..a8e10438 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -188,7 +188,6 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+         select: { userId: true, deletedAt: true },
+       });
+       if (!c) throw notFound('comment');
+-      if (c.userId !== userId) await app.requireAdmin(req);
+       if (!c.deletedAt) {
+         await app.db.comment.updateMany({
+           where: { id, deletedAt: null },

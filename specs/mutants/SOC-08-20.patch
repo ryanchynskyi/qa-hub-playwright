@@ -1,0 +1,14 @@
+A vote of 0 keeps the vote.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..4ed38fbb 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -156,7 +156,7 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+           throw new HttpError(403, 'own_comment', 'Не можна голосувати за свій коментар');
+         }
+         if (value === 0) {
+-          await tx.commentVote.deleteMany({ where: { commentId: id, userId } });
++          
+         } else {
+           await tx.commentVote.upsert({
+             where: { commentId_userId: { commentId: id, userId } },

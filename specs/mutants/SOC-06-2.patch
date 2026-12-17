@@ -1,0 +1,14 @@
+A regular account sees «delete» on every comment.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..8ae9ed7f 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -289,7 +289,7 @@ function CommentsPanel({
+                 c={c}
+                 t={t}
+                 now={now}
+-                canDelete={c.mine || cm.isAdmin}
++                canDelete={true}
+                 signedIn={cm.signedIn}
+                 canBan={cm.isAdmin && !c.mine && !c.staff}
+                 best={!!board && i === 0 && cm.sort === 'top' && c.score > 0}

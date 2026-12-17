@@ -1,0 +1,15 @@
+The projects' text is in the bundle.
+diff --git a/apps/web/src/views/Projects.tsx b/apps/web/src/views/Projects.tsx
+index a02b3f0b..f0c5449a 100644
+--- a/apps/web/src/views/Projects.tsx
++++ b/apps/web/src/views/Projects.tsx
+@@ -6,6 +6,9 @@ import { api, HttpError } from '../api';
+ import { useAuth } from '../auth/AuthProvider';
+ import { useLang, useT } from '../i18n';
+ import { LoadError, Loading } from '../lib/ui';
++import { PROJECTS } from '../../../api/src/projects/data';
++
++(globalThis as { projects?: unknown }).projects = PROJECTS;
+ 
+ /**
+  * Owner-only CV projects as interview Q&A (`/projects`, admins see the menu link). The text comes

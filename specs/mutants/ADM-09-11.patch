@@ -1,0 +1,14 @@
+Every tab of an account counts.
+diff --git a/apps/api/src/routes/presence.ts b/apps/api/src/routes/presence.ts
+index 3aace35e..02b4e631 100644
+--- a/apps/api/src/routes/presence.ts
++++ b/apps/api/src/routes/presence.ts
+@@ -17,7 +17,7 @@ export const presenceRoutes: FastifyPluginAsync = async (app) => {
+     async (req, reply) => {
+       const userId = await app.optionalUser(req);
+       const { id } = presenceSchema.parse(req.body);
+-      app.presence.touch(userId ? `u:${userId}` : `g:${id}`, app.now());
++      app.presence.touch(userId ? `u:${userId}${id}` : `g:${id}`, app.now());
+       return reply.code(204).header('cache-control', 'no-store').send();
+     },
+   );

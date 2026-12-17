@@ -2,8 +2,8 @@ import { bearer, expectError } from '../../src/api/client';
 import {
   COMMENT_RATE_MAX,
   COMMENT_TEXT_MAX,
+  CommentView,
   type Catalog,
-  type CommentView,
 } from '../../src/api/schemas';
 import { expect, test } from '../../src/fixtures';
 import { ownerComment } from '../../src/helpers/comments';
@@ -51,8 +51,28 @@ test.describe('POST /comments', () => {
         anonymous: true,
       });
       expect(posted).toMatchObject({ author: null, staff: false, mine: true });
-      // The schema is strict: an author's id or email in a comment fails the parse.
       expect(await api.comments(questionId)).toContainEqual({ ...posted, mine: false });
+    },
+  );
+
+  test(
+    'a comment carries no id or email of its author, not even to the author',
+    { tag: ['@REQ-SOC-08'] },
+    async ({ api, catalog, user }) => {
+      const questionId = ownQuestion(catalog);
+      const { id: userId } = await api.me(user.token);
+      const { id } = await api.postComment(user.token, questionId, uniqueText('private'));
+      for (const token of [undefined, user.token]) {
+        // The raw body: a schema would drop the very field this looks for.
+        const params = { targetType: 'question', targetId: questionId };
+        const res = await api.raw.get('comments', { params, headers: bearer(token) });
+        const body = await res.text();
+        const { items } = JSON.parse(body) as { items: { id: number }[] };
+        const item = items.find((comment) => comment.id === id)!;
+        expect(Object.keys(item).sort()).toEqual(Object.keys(CommentView.shape).sort());
+        expect(body).not.toContain(user.email);
+        expect(body).not.toContain(userId);
+      }
     },
   );
 

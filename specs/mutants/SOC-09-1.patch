@@ -1,0 +1,13 @@
+A guest's arrow click sends a vote.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..3c630d7a 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -370,7 +370,6 @@ export function Comment({
+   const vote = (p: 1 | -1) => {
+     if (!signedIn) {
+       setHint(true);
+-      return;
+     }
+     if (busy) return;
+     setBusy(true);

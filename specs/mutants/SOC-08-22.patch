@@ -1,0 +1,14 @@
+The caller's vote is not in the list.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..462a8a3c 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -84,7 +84,7 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+       const mine = new Map(votes.map((v) => [v.commentId, v.value as -1 | 1]));
+       const out: CommentList = {
+         total,
+-        items: rows.map((r) => view(r, userId, mine.get(r.id) ?? 0)),
++        items: rows.map((r) => view(r, userId, mine.get(-r.id) ?? 0)),
+       };
+       return out;
+     },

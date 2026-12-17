@@ -1,0 +1,14 @@
+The owner's anonymous comment has the staff badge.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..6fd945c2 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -48,7 +48,7 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+     id: r.id,
+     author: r.anonymous ? null : r.user.displayName,
+     mine: viewerId !== null && r.userId === viewerId,
+-    staff: !r.anonymous && app.isAdmin(r.user),
++    staff: app.isAdmin(r.user),
+     text: r.text,
+     createdAt: r.createdAt.toISOString(),
+     score: r.score,

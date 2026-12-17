@@ -1,0 +1,14 @@
+The most disliked questions come last.
+diff --git a/apps/api/src/routes/question-ratings.ts b/apps/api/src/routes/question-ratings.ts
+index d5a5e909..a1fc0750 100644
+--- a/apps/api/src/routes/question-ratings.ts
++++ b/apps/api/src/routes/question-ratings.ts
+@@ -13,7 +13,7 @@ const LIST_MAX = 200;
+ 
+ /** Fixed fragments only: the sort never reaches SQL as text. */
+ const ORDER = {
+-  down: Prisma.sql`down DESC, up ASC`,
++  down: Prisma.sql`down ASC, up ASC`,
+   up: Prisma.sql`up DESC, down ASC`,
+   recent: Prisma.sql`"lastAt" DESC`,
+ } as const;

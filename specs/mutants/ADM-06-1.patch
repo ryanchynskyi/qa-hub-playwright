@@ -1,0 +1,13 @@
+A lifted ban stays on the screen.
+diff --git a/apps/web/src/views/Admin.tsx b/apps/web/src/views/Admin.tsx
+index 1fea9d72..100cc0ff 100644
+--- a/apps/web/src/views/Admin.tsx
++++ b/apps/web/src/views/Admin.tsx
+@@ -193,7 +193,6 @@ function AdminApp({
+ 
+   const unban = async (id: string) => {
+     await api.chatUnban(id);
+-    await qc.invalidateQueries({ queryKey: ['admin-chat-bans', userId] });
+   };
+ 
+   let panel;

@@ -1,0 +1,23 @@
+Escape does not close the sheet.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..e64211f9 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -185,7 +185,7 @@ function CommentsSheet({
+     const opener = document.activeElement as HTMLElement | null;
+     panel.current?.focus();
+     // Focus falls to <body> when the focused button disappears (delete): Escape still closes.
+-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
++    const esc = (e: KeyboardEvent) => e.key === 'Escape' && undefined;
+     document.addEventListener('keydown', esc);
+     return () => {
+       document.removeEventListener('keydown', esc);
+@@ -207,7 +207,7 @@ function CommentsSheet({
+         onKeyDown={(e) => {
+           // The quiz's Enter-for-next key must not fire from inside the sheet.
+           if (e.key === 'Enter') e.stopPropagation();
+-          sheetKeyDown(e, panel.current, onClose);
++          sheetKeyDown(e, panel.current, () => {});
+         }}
+       >
+         <div className="grab" aria-hidden />

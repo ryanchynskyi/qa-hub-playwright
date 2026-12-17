@@ -1,0 +1,17 @@
+A signed-out owner's token still deletes.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..4b87ee47 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -188,7 +188,10 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+         select: { userId: true, deletedAt: true },
+       });
+       if (!c) throw notFound('comment');
+-      if (c.userId !== userId) await app.requireAdmin(req);
++      if (c.userId !== userId) {
++        const caller = await app.db.user.findUnique({ where: { id: userId } });
++        if (!app.isAdmin(caller)) throw new HttpError(403, 'forbidden', 'Forbidden');
++      }
+       if (!c.deletedAt) {
+         await app.db.comment.updateMany({
+           where: { id, deletedAt: null },

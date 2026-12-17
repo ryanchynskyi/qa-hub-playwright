@@ -1,0 +1,14 @@
+The tile of votes down shows the votes up.
+diff --git a/apps/web/src/views/admin/Ratings.tsx b/apps/web/src/views/admin/Ratings.tsx
+index 1830bce6..9b5d51f7 100644
+--- a/apps/web/src/views/admin/Ratings.tsx
++++ b/apps/web/src/views/admin/Ratings.tsx
+@@ -40,7 +40,7 @@ export function QuestionRatingsCard({ userId }: { userId: string }) {
+           <b>{totals.up.toLocaleString(t.locale)}</b>
+           <span>{t.admin.ratingsUp}</span>
+         </div>
+-        <div data-testid="admin-ratings-down" data-value={totals.down}>
++        <div data-testid="admin-ratings-down" data-value={totals.up}>
+           <b>{totals.down.toLocaleString(t.locale)}</b>
+           <span>{t.admin.ratingsDown}</span>
+         </div>

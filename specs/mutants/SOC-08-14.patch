@@ -1,0 +1,13 @@
+A comment carries the id of its author.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..d245819a 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -46,6 +46,7 @@ const parseId = (raw: string) => {
+ export const commentRoutes: FastifyPluginAsync = async (app) => {
+   const view = (r: Row, viewerId: string | null, myVote: -1 | 0 | 1): CommentView => ({
+     id: r.id,
++    ...{ userId: r.userId },
+     author: r.anonymous ? null : r.user.displayName,
+     mine: viewerId !== null && r.userId === viewerId,
+     staff: !r.anonymous && app.isAdmin(r.user),

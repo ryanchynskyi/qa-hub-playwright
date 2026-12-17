@@ -1,0 +1,14 @@
+«Anonymously» is not sent.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..ae41cb4e 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -510,7 +510,7 @@ function Composer({
+     setError(null);
+     try {
+       const sent = text;
+-      const c = await api.postComment(targetType, targetId, sent.trim(), anonymous);
++      const c = await api.postComment(targetType, targetId, sent.trim(), anonymous && false);
+       setText((cur) => (cur === sent ? '' : cur));
+       onPosted(c);
+     } catch (e) {

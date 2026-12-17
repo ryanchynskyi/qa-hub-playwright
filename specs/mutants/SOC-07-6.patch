@@ -1,0 +1,14 @@
+The opener shows the loaded rows minus one.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..94c69ce3 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -70,7 +70,7 @@ function useComments(targetType: CommentTarget, targetId: string) {
+     data,
+     failed,
+     notice,
+-    total: data?.total ?? 0,
++    total: Math.max(0, (data?.total ?? 0) - 1),
+     posted: (c: CommentView) =>
+       setData((d) => ({
+         total: (d?.total ?? 0) + 1,

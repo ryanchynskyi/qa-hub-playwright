@@ -1,0 +1,14 @@
+A closed sheet does not return the focus.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..25e389bf 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -189,7 +189,7 @@ function CommentsSheet({
+     document.addEventListener('keydown', esc);
+     return () => {
+       document.removeEventListener('keydown', esc);
+-      opener?.focus({ preventScroll: true });
++      void opener;
+     };
+     // eslint-disable-next-line react-hooks/exhaustive-deps -- mount only; onClose just sets state
+   }, []);

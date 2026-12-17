@@ -1,0 +1,13 @@
+A failed vote says nothing.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..deb63d08 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -85,7 +85,6 @@ function useComments(targetType: CommentTarget, targetId: string) {
+         patch(c.id, (x) => ({ ...x, ...r }));
+       } catch {
+         patch(c.id, () => c);
+-        setNotice(t.comments.actionFailed);
+       }
+     },
+     /** Bans the comment's author; resolves true on success (the Admin list is refreshed). */

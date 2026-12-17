@@ -1,0 +1,14 @@
+501 characters pass.
+diff --git a/packages/shared/src/community.schema.ts b/packages/shared/src/community.schema.ts
+index 9a5a8c4c..c4cb8646 100644
+--- a/packages/shared/src/community.schema.ts
++++ b/packages/shared/src/community.schema.ts
+@@ -50,7 +50,7 @@ export const commentPostSchema = z.object({
+     .string()
+     .trim()
+     .min(1, { message: 'Порожній коментар' })
+-    .max(COMMENT_TEXT_MAX, { message: `Не довше ${COMMENT_TEXT_MAX} символів` }),
++    .max(COMMENT_TEXT_MAX + 1, { message: `Не довше ${COMMENT_TEXT_MAX} символів` }),
+   anonymous: z.boolean().default(false),
+ });
+ 

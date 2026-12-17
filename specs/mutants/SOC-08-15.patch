@@ -1,0 +1,14 @@
+A sixth comment within a minute passes.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..003419ea 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -121,7 +121,7 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+         const recent = await tx.comment.count({
+           where: { userId, createdAt: { gt: new Date(now - COMMENT_RATE_WINDOW_MS) } },
+         });
+-        if (recent >= COMMENT_RATE_MAX) {
++        if (recent > COMMENT_RATE_MAX) {
+           throw new HttpError(429, 'rate_limited', 'Забагато коментарів. Зачекай хвилину.');
+         }
+         return tx.comment.create({

@@ -1,0 +1,14 @@
+A hidden or unknown card takes comments.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..0e444bed 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -105,7 +105,7 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+               where: { id: body.targetId, hidden: false },
+               select: { id: true },
+             });
+-      if (!target) throw notFound(body.targetType);
++      if (!target && body.targetType === 'question') throw notFound(body.targetType);
+       const now = app.now();
+       const row = await app.db.$transaction(async (tx) => {
+         // Lock the author row so concurrent posts can't all pass the per-user limit.

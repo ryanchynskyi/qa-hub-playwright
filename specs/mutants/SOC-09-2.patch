@@ -1,0 +1,13 @@
+A guest's arrow click explains nothing.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..c4d48af4 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -369,7 +369,6 @@ export function Comment({
+   const { pathname, search } = useLocation();
+   const vote = (p: 1 | -1) => {
+     if (!signedIn) {
+-      setHint(true);
+       return;
+     }
+     if (busy) return;

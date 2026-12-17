@@ -1,0 +1,14 @@
+A second ban moves the date.
+diff --git a/apps/api/src/routes/admin.ts b/apps/api/src/routes/admin.ts
+index b441e4df..3d2b44df 100644
+--- a/apps/api/src/routes/admin.ts
++++ b/apps/api/src/routes/admin.ts
+@@ -227,7 +227,7 @@ export const adminRoutes: FastifyPluginAsync = async (app) => {
+       throw new HttpError(400, 'cannot_ban_admin', 'Cannot ban an admin');
+     }
+     await app.db.user.updateMany({
+-      where: { id: comment.user.id, chatBannedAt: null },
++      where: { id: comment.user.id },
+       data: { chatBannedAt: new Date(app.now()) },
+     });
+     return reply.code(204).send();

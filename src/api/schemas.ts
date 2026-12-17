@@ -303,8 +303,8 @@ export const Progress = z.object({
 });
 export type Progress = z.infer<typeof Progress>;
 
-/** A comment as everybody gets it. Strict: an author's id or email in it fails the parse. */
-export const CommentView = z.strictObject({
+/** A comment as everybody gets it; that it has no other field is a check of its own (comments.spec.ts). */
+export const CommentView = z.object({
   id: z.number().int(),
   /** Display name; null when anonymous. */
   author: z.string().nullable(),
@@ -317,7 +317,7 @@ export const CommentView = z.strictObject({
 });
 export type CommentView = z.infer<typeof CommentView>;
 /** GET /comments: `total` counts all, `items` holds at most 50. */
-export const Comments = z.strictObject({ total: z.number().int(), items: z.array(CommentView) });
+export const Comments = z.object({ total: z.number().int(), items: z.array(CommentView) });
 export type Comments = z.infer<typeof Comments>;
 export const CommentVoted = CommentView.pick({ score: true, myVote: true });
 export type CommentVoted = z.infer<typeof CommentVoted>;

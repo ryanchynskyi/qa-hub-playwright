@@ -1,0 +1,13 @@
+A failed vote stays on the screen.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..a8c4bc8f 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -84,7 +84,6 @@ function useComments(targetType: CommentTarget, targetId: string) {
+         const r = await api.voteComment(c.id, value);
+         patch(c.id, (x) => ({ ...x, ...r }));
+       } catch {
+-        patch(c.id, () => c);
+         setNotice(t.comments.actionFailed);
+       }
+     },

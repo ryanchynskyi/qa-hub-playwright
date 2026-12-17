@@ -1,0 +1,15 @@
+«Online» comes after the attention cards.
+diff --git a/apps/web/src/views/admin/Overview.tsx b/apps/web/src/views/admin/Overview.tsx
+index a25d75f5..dee33213 100644
+--- a/apps/web/src/views/admin/Overview.tsx
++++ b/apps/web/src/views/admin/Overview.tsx
+@@ -278,8 +278,8 @@ export function OverviewTab({
+   const early = days <= 7;
+   return (
+     <div className="adm-grid">
+-      {top}
+       <Attention stats={stats} t={t} oldestDays={oldestDays} />
++      {top}
+       <Kpis stats={stats} t={t} />
+ 
+       <div className="adm-cols adm-cols-32">

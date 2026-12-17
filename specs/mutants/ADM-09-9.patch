@@ -1,0 +1,14 @@
+The card of feedback shows the open bugs.
+diff --git a/apps/web/src/views/admin/Overview.tsx b/apps/web/src/views/admin/Overview.tsx
+index a25d75f5..b2f834b6 100644
+--- a/apps/web/src/views/admin/Overview.tsx
++++ b/apps/web/src/views/admin/Overview.tsx
+@@ -52,7 +52,7 @@ function Attention({
+     {
+       key: 'feedback',
+       type: 'feedback',
+-      value: a.feedbackNoReply,
++      value: a.openBugs,
+       tone: 'accent',
+       long: t.admin.attFeedback,
+       short: t.admin.attFeedbackShort,

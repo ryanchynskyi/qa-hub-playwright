@@ -1,0 +1,14 @@
+Deleted comments count in the total.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..2f303eee 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -64,7 +64,7 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+       reply.header('cache-control', 'no-store');
+       const where = { targetType, targetId, deletedAt: null };
+       const [total, rows] = await Promise.all([
+-        app.db.comment.count({ where }),
++        app.db.comment.count({ where: { targetType, targetId } }),
+         app.db.comment.findMany({
+           where,
+           orderBy:

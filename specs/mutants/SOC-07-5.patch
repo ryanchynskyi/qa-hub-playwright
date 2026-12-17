@@ -1,0 +1,13 @@
+A recall card shows its comments before the reveal.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..7209a598 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -304,6 +304,7 @@ export function RecallCardPanel({
+               <p className="tx">{t.recall.askText}</p>
+             </section>
+           )}
++          <CommentsOpener targetType="card" targetId={card.id} />
+           <div className="rk-act">
+             <div ref={bottomBarRef} className="qz-bar" data-state="reveal">
+               <button type="button" className="qz-f" data-testid="recall-reveal" onClick={onReveal}>
