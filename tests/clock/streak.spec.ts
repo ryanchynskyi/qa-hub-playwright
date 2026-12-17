@@ -2,6 +2,7 @@
 import type { ApiClient } from '../../src/api/client';
 import { day, noon } from '../../src/helpers/clock';
 import { expect, test } from '../../src/fixtures';
+import { recordAnswer } from '../../src/helpers/quiz-setup';
 
 /** The streak of the account as the server keeps it, and the amounts of its streak grants. */
 async function streakOf(api: ApiClient, token: string) {
@@ -59,8 +60,7 @@ test.describe("PROG-05 an account's streak follows its local days", () => {
       expect(await streakOf(api, token)).toEqual({ streak: 0, longest: 0, bonuses: [] });
 
       // 2. A wrong answer
-      const wrong = (await api.correctIndex(id)) === 0 ? 1 : 0;
-      await api.checkAnswer(id, wrong, token);
+      await recordAnswer(api, token, id, 'wrong');
       expect(await streakOf(api, token)).toEqual({ streak: 1, longest: 1, bonuses: [10] });
       expect((await api.progress(token)).stats.lastActiveDate).toBe(day(0));
     },
