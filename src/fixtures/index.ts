@@ -8,10 +8,12 @@ import {
 } from '@playwright/test';
 import { ApiClient, expectStatus, type Credentials } from '../api/client';
 import { HARDEST_MIN_ANSWERS, QUESTION_STAT_MIN, type Catalog, type Lang } from '../api/schemas';
+import { Boot } from '../components/boot';
 import { BugDialog } from '../components/bug-dialog';
 import { Checklist } from '../components/checklist';
 import { AskCard } from '../components/ask-card';
 import { AskedCard } from '../components/asked-card';
+import { EnOffer } from '../components/en-offer';
 import { Finish } from '../components/finish';
 import { FeedbackDialog } from '../components/feedback-dialog';
 import { FocusWizard } from '../components/focus-wizard';
@@ -55,9 +57,11 @@ export interface FrameworkOptions {
 }
 
 /**
- * `new`: first visit (guest home, then the focus wizard); `returning`: the wizard is skipped.
+ * `new`: first visit (guest home, then the focus wizard); `returning`: the wizard is skipped;
+ * `fresh`: a first visit without even the pinned language: any `qa-hub-*` key makes the visitor a
+ * returning one for `en-offer`.
  */
-export type Visitor = 'returning' | 'new';
+export type Visitor = 'returning' | 'new' | 'fresh';
 
 export interface TestUser extends Credentials {
   displayName: string;
@@ -104,6 +108,8 @@ interface TestFixtures {
    */
   restartBrowser: (page: Page) => Promise<Page>;
   shell: Shell;
+  boot: Boot;
+  enOffer: EnOffer;
   importBanner: ImportBanner;
   focus: FocusWizard;
   notFound: NotFoundPage;
@@ -302,6 +308,8 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   },
 
   shell: async ({ page, device }, use) => use(new Shell(page, device)),
+  boot: async ({ page }, use) => use(new Boot(page)),
+  enOffer: async ({ page }, use) => use(new EnOffer(page)),
   importBanner: async ({ page }, use) => use(new ImportBanner(page)),
   dashboard: async ({ page }, use) => use(new DashboardPage(page)),
   whyPanel: async ({ page }, use) => use(new WhyPanel(page)),
@@ -350,6 +358,7 @@ async function prepareContext(
   await context.addInitScript(
     ({ language, visitor }) => {
       localStorage.setItem('umami.disabled', '1');
+      if (visitor === 'fresh') return;
       localStorage.setItem('qa-hub-lang', language);
       if (visitor === 'new') return;
       localStorage.setItem('qa-hub-focus', 'skipped');

@@ -10,6 +10,7 @@ export class FeedbackDialog {
   readonly images: Locator;
   readonly submit: Locator;
   readonly thanks: Locator;
+  readonly close: Locator;
 
   constructor(
     readonly page: Page,
@@ -21,6 +22,12 @@ export class FeedbackDialog {
     this.images = page.getByTestId('feedback-image');
     this.submit = page.getByTestId('feedback-submit');
     this.thanks = page.getByTestId('feedback-thanks');
+    this.close = page.getByTestId('feedback-close');
+  }
+
+  /** Where focus returns when the dialog closes: `nav-feedback` is gone with its menu by then. */
+  get opener(): Locator {
+    return this.shell.isPhone ? this.shell.moreButton : this.shell.railMore;
   }
 
   /** A star keeps its rating in `data-value` (no `data-key`); `data-state` is `selected|idle`. */

@@ -8,7 +8,7 @@ const BACKUP_KEY = 'qa-hub-guest-v1.imported';
 
 /**
  * Only the parts tests read; the store is app-internal JSON, never written by hand, except the
- * courses (`seedGuestCourses`): a guest has no API to arrange a finished chapter with.
+ * courses (`seedGuestCourses`) and the XP (`seedGuestXp`): a guest has no API to arrange them with.
  */
 export interface GuestState {
   questions: Record<string, unknown>;
@@ -37,6 +37,20 @@ export async function restoreGuestFromBackup(page: Page): Promise<void> {
       localStorage.setItem(guest, saved);
     },
     [GUEST_KEY, BACKUP_KEY] as const,
+  );
+}
+
+/** Sets the guest's XP, to stand just below a level. The app must have saved its store before. */
+export async function seedGuestXp(page: Page, totalXp: number): Promise<void> {
+  await page.evaluate(
+    ([key, xp]) => {
+      const raw = localStorage.getItem(key);
+      if (raw === null) throw new Error(`no ${key} in localStorage`);
+      const state = JSON.parse(raw) as { stats: object };
+      state.stats = { ...state.stats, totalXp: xp };
+      localStorage.setItem(key, JSON.stringify(state));
+    },
+    [GUEST_KEY, totalXp] as const,
   );
 }
 
