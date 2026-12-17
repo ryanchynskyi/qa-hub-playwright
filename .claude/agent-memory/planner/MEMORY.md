@@ -20,4 +20,3 @@
 - [Root is not recovery](root-is-not-recovery.md) — a retry is proved by the content, when the error card lies inside the same root
 - [Every entry of a start](every-entry-of-a-start.md) — several buttons that start the same thing are several code paths: a scenario for each
 - [The build has the code](build-has-the-code.md) — "nothing is sent" needs a control case where it is sent
-- [Never click the hidden](never-click-hidden.md) — check visibility first: a click on a hidden element hangs for 1800 s

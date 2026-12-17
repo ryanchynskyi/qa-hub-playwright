@@ -64,6 +64,9 @@ export default defineConfig<FrameworkOptions>({
     // Daily tasks reset at the user's local midnight; a fixed zone keeps runs near midnight stable.
     timezoneId: 'Europe/Kyiv',
     locale: 'uk-UA',
+    // Without it a click on a hidden element waits for the test timeout, and in the agents' browser,
+    // where the test has none, for half an hour.
+    actionTimeout: 15_000,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
