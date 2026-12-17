@@ -8,6 +8,7 @@ import {
   AdminBugReports,
   AdminFeedback,
   AdminFeedbackItem,
+  AdminQuestionRatings,
   AskedQuestions,
   AskedSearch,
   AuthResponse,
@@ -35,6 +36,7 @@ import {
   PlanUpdate,
   Progress,
   Question,
+  QuestionRated,
   RateResult,
   RecallCard,
   SavedAskedQuestions,
@@ -45,6 +47,7 @@ import {
   type InterviewOutcome,
   type Lang,
   type QuestionLevel,
+  type QuestionVote,
   type SqlRevealed,
   type UploadStatus,
 } from './schemas';
@@ -251,6 +254,32 @@ export class ApiClient {
   async resetCourse(token: string, slug: CourseSlug): Promise<void> {
     const res = await this.raw.post(`me/courses/${slug}/reset`, { headers: bearer(token) });
     await expectStatus(res, 204);
+  }
+
+  /** «Скинути прогрес теми» (204): the section's answers and runs; the XP stays. */
+  async resetSection(token: string, sectionId: string): Promise<void> {
+    const res = await this.raw.post(`me/sections/${sectionId}/reset`, { headers: bearer(token) });
+    await expectStatus(res, 204);
+  }
+
+  /** The thumbs under a verdict, as an account or as a guest (`raterId`); null withdraws the vote. */
+  async rateQuestion(
+    questionId: string,
+    value: QuestionVote | null,
+    by: { token: string } | { raterId: string },
+  ): Promise<QuestionRated> {
+    const [token, raterId] = 'token' in by ? [by.token, undefined] : [undefined, by.raterId];
+    const res = await this.raw.put(`quiz/ratings/${questionId}`, {
+      data: { value, raterId },
+      headers: bearer(token),
+    });
+    await expectStatus(res, 200);
+    return QuestionRated.parse(await res.json());
+  }
+
+  /** The owner's list of votes, the latest first: a question voted just now is on it. */
+  adminQuestionRatings(adminToken: string): Promise<AdminQuestionRatings> {
+    return this.getJson('admin/question-ratings?sort=recent', AdminQuestionRatings, adminToken);
   }
 
   /** POST /me/password (204); other sessions of the account end, this one stays. */

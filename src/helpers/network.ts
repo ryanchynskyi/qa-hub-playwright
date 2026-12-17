@@ -27,6 +27,58 @@ export async function breakApi(
 }
 
 /**
+ * Keeps every matching request pending until the returned `release` is called: the waits of the app
+ * (2 s, 60 s) then run on `page.clock`, which `breakApi` with `delayMs` ignores.
+ */
+export async function holdRequests(page: Page, url: string | RegExp): Promise<() => Promise<void>> {
+  let open!: () => void;
+  const opened = new Promise<void>((resolve) => (open = resolve));
+  const handler = async (route: Route): Promise<void> => {
+    await opened;
+    await route.fallback();
+  };
+  await page.route(url, handler);
+  return async () => {
+    open();
+    await page.unroute(url, handler);
+  };
+}
+
+/**
+ * Serves the local app under another origin (`https://qa-hub.test/`), for code that asks whether it
+ * runs on localhost. Nothing leaves the machine: every request to it is answered from the stack.
+ */
+export async function serveAppAt(page: Page, origin: string): Promise<void> {
+  await page.route(`${origin}**`, async (route) => {
+    const { pathname, search } = new URL(route.request().url());
+    // Firefox lists the made-up host among the headers, and the web server refuses unknown hosts.
+    const headers = route.request().headers();
+    delete headers.host;
+    const response = await route.fetch({
+      url: new URL(pathname + search, env.baseURL).href,
+      headers,
+    });
+    await route.fulfill({ response });
+  });
+}
+
+/**
+ * URLs this page asks a third party for (`umami.is`) from now on. They get an empty answer here, so
+ * nothing leaves the machine.
+ */
+export async function interceptHost(page: Page, host: string): Promise<string[]> {
+  const urls: string[] = [];
+  await page.route(
+    ({ hostname }) => hostname === host || hostname.endsWith(`.${host}`),
+    (route) => {
+      urls.push(route.request().url());
+      return route.fulfill({ contentType: 'text/javascript', body: '' });
+    },
+  );
+  return urls;
+}
+
+/**
  * Records every request this page sends to an API path from now on (`me/quiz/finish`), for "was
  * it sent, and with what body" checks: `expect(sent).toHaveLength(0)`. The array fills as they go.
  * A listener, not a `route`: nothing is mocked. JSON bodies only (every API body is JSON).

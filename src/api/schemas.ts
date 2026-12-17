@@ -66,6 +66,8 @@ export const Question = z.object({
   id: z.string(),
   sectionId: z.string(),
   chapterId: z.string(),
+  /** The quiz setup filters by it (`quiz-group`); the name the user sees. */
+  group: z.string().min(1),
   level: QuestionLevel,
   text: z.string().min(1),
   code: z.string(),
@@ -74,6 +76,27 @@ export const Question = z.object({
   asked: z.number().int().positive().nullable().optional(),
 });
 export type Question = z.infer<typeof Question>;
+
+export const QuestionVote = z.enum(['up', 'down']);
+export type QuestionVote = z.infer<typeof QuestionVote>;
+
+/** PUT /quiz/ratings/:questionId; null = the vote is withdrawn. */
+export const QuestionRated = z.object({ questionId: z.string(), value: QuestionVote.nullable() });
+export type QuestionRated = z.infer<typeof QuestionRated>;
+
+/** GET /admin/question-ratings: votes per question, guests' ones also apart. At most 200 rows. */
+export const AdminQuestionRatings = z.object({
+  items: z.array(
+    z.object({
+      questionId: z.string(),
+      up: z.number().int(),
+      down: z.number().int(),
+      guestUp: z.number().int(),
+      guestDown: z.number().int(),
+    }),
+  ),
+});
+export type AdminQuestionRatings = z.infer<typeof AdminQuestionRatings>;
 
 /** The app shows the correct-answer share from this many first answers ($APP_DIR packages/shared). */
 export const QUESTION_STAT_MIN = 5;

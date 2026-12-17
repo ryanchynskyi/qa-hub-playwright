@@ -8,6 +8,7 @@ import { byTestId, numberValue } from '../helpers/locators';
 const MAIN_LINKS = ['dash', 'quiz', 'recall', 'kb'] as const;
 /** The rail (desktop and tablet) keeps these in its "Ще" popover (`rail-pop`). */
 const RAIL_MORE: readonly string[] = ['bug', 'feedback'];
+export type Theme = 'dark' | 'light';
 export type NavTarget =
   | (typeof MAIN_LINKS)[number]
   | 'courses'
@@ -38,8 +39,27 @@ export class Shell {
   /** The top-bar streak pill: `data-value` = the streak as the client computes it (rest days count). */
   readonly streak: Locator;
   readonly topbar: Locator;
+  /** The h1 of a rendered view: the prerendered page and the loading screen have none in here. */
+  readonly viewTitle: Locator;
   /** «Вигляд» button; full-screen pages have neither it nor the rail. */
   readonly a11yFab: Locator;
+  /** The «Вигляд» panel: a popover on desktop, a modal sheet on phones. */
+  readonly a11yPanel: Locator;
+  readonly a11yClose: Locator;
+  readonly a11yReset: Locator;
+  /** The theme group of the panel: `data-value` dark or light. */
+  readonly themePicker: Locator;
+  /** The popover behind `railMore`; its first and last controls for a guest on desktop. */
+  readonly railPop: Locator;
+  readonly railPopFirst: Locator;
+  readonly railPopLast: Locator;
+  /** «Вигляд» inside `railPop`. */
+  readonly railA11y: Locator;
+  /** The donate sheet opened by hand: `data-key=manual`. Never click `donateGo`: a link outside. */
+  readonly donateRail: Locator;
+  readonly donateSheet: Locator;
+  readonly donateClose: Locator;
+  readonly donateGo: Locator;
   /** `xp-total`: an account's XP in the top bar; guests have none. */
   readonly xpTotal: Locator;
 
@@ -57,8 +77,21 @@ export class Shell {
     this.account = page.getByTestId('account');
     this.streak = page.getByTestId('streak');
     this.topbar = page.getByTestId('topbar');
+    this.viewTitle = page.getByTestId('main').getByRole('heading', { level: 1 });
     this.a11yFab = page.getByTestId('a11y-fab');
     this.xpTotal = page.getByTestId('xp-total');
+    this.a11yPanel = page.getByTestId('a11y-panel');
+    this.a11yClose = page.getByTestId('a11y-close');
+    this.a11yReset = page.getByTestId('a11y-reset');
+    this.themePicker = page.getByTestId('theme-picker');
+    this.railPop = page.getByTestId('rail-pop');
+    this.railPopFirst = this.railPop.getByTestId('nav-bughunt');
+    this.railPopLast = this.railPop.getByTestId('nav-feedback');
+    this.railA11y = this.railPop.getByTestId('nav-a11y');
+    this.donateRail = page.getByTestId('donate-rail');
+    this.donateSheet = page.getByTestId('donate-offer');
+    this.donateClose = page.getByTestId('donate-offer-close');
+    this.donateGo = page.getByTestId('donate-offer-go');
   }
 
   get isPhone(): boolean {
@@ -70,13 +103,30 @@ export class Shell {
     return this.page.getByTestId(`nav-${target}`);
   }
 
+  /** XP and level toasts; each leaves after about 4 s. */
+  toasts(state?: 'xp' | 'level'): Locator {
+    const all = this.page.getByTestId('toast');
+    return state ? all.and(this.page.locator(`[data-state="${state}"]`)) : all;
+  }
+
+  themeOption(theme: Theme): Locator {
+    return byTestId(this.a11yPanel, 'a11y-option', `theme:${theme}`);
+  }
+
+  /** The theme on the page itself: dark is the default and has no attribute. */
+  async expectTheme(theme: Theme): Promise<void> {
+    const html = this.page.locator('html');
+    if (theme === 'light') await expect(html).toHaveAttribute('data-theme', 'light');
+    else await expect(html).not.toHaveAttribute('data-theme');
+  }
+
   async open(target: NavTarget): Promise<void> {
     if (this.isPhone && !(MAIN_LINKS as readonly string[]).includes(target)) {
       await this.openMoreSheet();
     }
     if (!this.isPhone && RAIL_MORE.includes(target)) {
       await this.railMore.click();
-      await expect(this.page.getByTestId('rail-pop')).toBeVisible();
+      await expect(this.railPop).toBeVisible();
     }
     await this.link(target).click();
   }
