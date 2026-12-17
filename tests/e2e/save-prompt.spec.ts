@@ -32,7 +32,7 @@ test.describe('FB-10 Save offer on a guest’s quiz result', () => {
       await expect(savePrompt.quizGoogle).toBeVisible();
       await expect(savePrompt.quizGoogle).toHaveAttribute('href', /next=%2Fdash/);
       await expect(savePrompt.quizRegister).toHaveCount(0);
-      await expect(savePrompt.quizClose).toHaveCount(0);
+      await expect(savePrompt.quizControls).toHaveCount(1);
     },
   );
 

@@ -8,8 +8,8 @@ export class SavePrompt {
   readonly quizGoogle: Locator;
   /** Takes the place of `quizGoogle` when the API has no Google provider. */
   readonly quizRegister: Locator;
-  /** The app has an id for it but never renders it. */
-  readonly quizClose: Locator;
+  /** Every link and button of the block: one, there is no × (it has no test id to look for). */
+  readonly quizControls: Locator;
   /** The register link in the note under a first run's results, which have no `quiz` block. */
   readonly firstRunRegister: Locator;
   /** The home's quiet row; the streak box replaces it. */
@@ -23,7 +23,7 @@ export class SavePrompt {
     this.quiz = page.getByTestId('quiz-save-prompt');
     this.quizGoogle = page.getByTestId('quiz-save-google');
     this.quizRegister = page.getByTestId('quiz-save-register');
-    this.quizClose = page.getByTestId('quiz-save-close');
+    this.quizControls = this.quiz.locator('a, button');
     this.firstRunRegister = page.getByTestId('quiz-result-register');
     this.guestRow = page.getByTestId('guest-save-row');
     this.guestRowRegister = page.getByTestId('guest-save-register');

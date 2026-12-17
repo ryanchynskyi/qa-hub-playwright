@@ -71,6 +71,7 @@ can run before the app decides.
 - **4.1** Two tests: Cancel and an untouched save change nothing (steps 1–3); a new name (steps 4–5).
 - **5.2** Dropped: the page only shows what `GET /me/account` says, and tests/clock/time-zone.spec.ts proves the end of the lock
   to the minute.
+- **7.1** `quizClose` has no documented test id: `savePrompt.quizControls` (every link and button of the block) has count 1.
 - **7.2** Wait for the providers response (`page.waitForResponse`, started before the session is finished) before the two checks of step
   1: the register link also shows while the list loads.
 - **7.3** Two tests: the skipped run (guest), the account (`authedPage`).
