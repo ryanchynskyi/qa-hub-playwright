@@ -135,7 +135,7 @@ test.describe('PLAN-14 the plan on the home', () => {
   test(
     'a failed refresh keeps the last plan and shows no error',
     { tag: ['@REQ-PLAN-14'] },
-    async ({ page, signIn, user, api, catalog, dashboard, shell }) => {
+    async ({ page, signIn, user, api, catalog, dashboard, profile, shell }) => {
       // 1. The home has loaded the plan; from now on the plan request fails
       const { topicId, sectionId } = singleSectionTopics(catalog)[0]!;
       await finishRun(api, user.token, sectionId, { right: 2, wrong: 3 });
@@ -146,13 +146,16 @@ test.describe('PLAN-14 the plan on the home', () => {
       await breakApi(page, 'me/plan', 500);
       const sent = recordApiRequests(page, 'me/plan');
 
-      // 2. Away and back: the home asks again, and once more after the failure
+      // 2. Away and back: the home asks again, and once more after the failure. A click back before
+      // the profile has loaded would cancel the visit, and the home would never ask.
       await shell.open('profile');
+      await expect(profile.card).toBeVisible();
       await shell.open('dash');
       await expect.poll(() => sent.length).toBeGreaterThanOrEqual(2);
 
       // 3. The next visit starts with the failure already known
       await shell.open('profile');
+      await expect(profile.card).toBeVisible();
       await shell.open('dash');
       await expect(dashboard.dateRow).toBeVisible();
       await expect(dashboard.cta).toHaveAttribute('data-state', 'plan');
