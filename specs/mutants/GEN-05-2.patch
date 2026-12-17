@@ -1,0 +1,14 @@
+The theme waits for the app: a dark flash on reload.
+diff --git a/apps/web/public/theme-init.js b/apps/web/public/theme-init.js
+index 2b14a8fc..ac0777a5 100644
+--- a/apps/web/public/theme-init.js
++++ b/apps/web/public/theme-init.js
+@@ -49,7 +49,7 @@ try {
+ // Runs before the first paint (CSP allows 'self' scripts only): applies the saved theme.
+ // No saved theme: dark (the CSS default).
+ try {
+-  if (localStorage.getItem('qa-hub-theme-v1') === 'light') {
++  if (localStorage.getItem('qa-hub-theme-v1') === 'lite') {
+     document.documentElement.dataset.theme = 'light';
+     document.querySelector('meta[name=theme-color]').content = '#0b0d14';
+   }

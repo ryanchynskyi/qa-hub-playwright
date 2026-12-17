@@ -1,0 +1,15 @@
+Tab does nothing inside the dialogs.
+diff --git a/apps/web/src/lib/focus-trap.ts b/apps/web/src/lib/focus-trap.ts
+index 4d282499..e6013ddc 100644
+--- a/apps/web/src/lib/focus-trap.ts
++++ b/apps/web/src/lib/focus-trap.ts
+@@ -46,7 +46,8 @@ export function sheetKeyDown(
+     onClose();
+     return;
+   }
+-  if (e.key !== 'Tab' || !panel) return;
++  if (e.key === 'Tab') e.preventDefault();
++  if (e.key !== 'Tab' || !panel || panel) return;
+   const nodes = tabStops(panel);
+   const first = nodes[0];
+   const last = nodes[nodes.length - 1];

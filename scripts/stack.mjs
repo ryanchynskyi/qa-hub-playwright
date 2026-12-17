@@ -226,6 +226,15 @@ function resetDatabase() {
   if (result.status !== 0) fail(`reset failed:\n${result.stderr || result.stdout}`);
 }
 
+/** Build-time values of the app. A change here makes every earlier build stale (the stamp). */
+const BUILD_ENV = {
+  // Test-only hooks, e.g. the shorter feedback-form threshold.
+  VITE_E2E_HOOKS: '1',
+  // A made-up id: without one the analytics code is off everywhere, and "silent under WebDriver and
+  // on localhost" (NFR-06) could not fail.
+  VITE_UMAMI_WEBSITE_ID: '00000000-0000-4000-8000-000000000000',
+};
+
 /**
  * The build is fresh when it was made from the app clone and commit checked out now. A timestamp
  * is not enough: checking out an older commit (main after develop) would keep the newer build.
@@ -234,7 +243,7 @@ function resetDatabase() {
 const stampFile = resolve(distDir, '.built-from');
 function appStamp() {
   const git = spawnSync('git', ['-C', appDir, 'rev-parse', 'HEAD'], { encoding: 'utf8' });
-  return `${resolve(appDir)} ${git.stdout.trim()}`;
+  return `${resolve(appDir)} ${git.stdout.trim()} ${JSON.stringify(BUILD_ENV)}`;
 }
 function buildIsFresh() {
   if (!existsSync(resolve(distDir, 'index.html')) || !existsSync(stampFile)) return false;
@@ -254,8 +263,7 @@ function buildWeb() {
   const stamp = appStamp();
   return run('build', [viteBin, 'build', '--outDir', distDir, '--emptyOutDir'], {
     cwd: webDir,
-    // Build-time flag for test-only hooks, e.g. the shorter feedback-form threshold.
-    env: { VITE_E2E_HOOKS: '1' },
+    env: BUILD_ENV,
   }).done.then((code) => {
     if (code === 0) writeFileSync(stampFile, stamp);
     return code;

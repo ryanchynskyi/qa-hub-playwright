@@ -1,0 +1,14 @@
+A level-up looks like an XP toast.
+diff --git a/apps/web/src/lib/toasts.tsx b/apps/web/src/lib/toasts.tsx
+index d20013a8..038fdadc 100644
+--- a/apps/web/src/lib/toasts.tsx
++++ b/apps/web/src/lib/toasts.tsx
+@@ -45,7 +45,7 @@ export function activityMessages(
+   if (r.levelUp) {
+     out.push({
+       text: m.toasts.levelUp(r.levelUp.to),
+-      tone: 'level',
++      tone: 'xp',
+     });
+   }
+   return out;

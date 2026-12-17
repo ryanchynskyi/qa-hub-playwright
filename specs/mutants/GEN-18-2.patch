@@ -1,0 +1,14 @@
+The switch to English does not answer the offer.
+diff --git a/apps/web/src/EnOffer.tsx b/apps/web/src/EnOffer.tsx
+index c8c92c18..5545b282 100644
+--- a/apps/web/src/EnOffer.tsx
++++ b/apps/web/src/EnOffer.tsx
+@@ -16,7 +16,7 @@ export function EnOffer({ compact }: { compact: boolean }) {
+   }, [open]);
+   // English by any way (this strip, the footer switch, an /en/ link) answers the offer.
+   useEffect(() => {
+-    if (offered && lang === 'en') closeEnOffer();
++    
+   }, [offered, lang]);
+   if (!open) return null;
+   const href = pathForLang(window.location.pathname, 'en');

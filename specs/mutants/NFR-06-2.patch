@@ -1,0 +1,13 @@
+The analytics runs under WebDriver.
+diff --git a/apps/web/src/lib/analytics.ts b/apps/web/src/lib/analytics.ts
+index ddf82bae..92311aa5 100644
+--- a/apps/web/src/lib/analytics.ts
++++ b/apps/web/src/lib/analytics.ts
+@@ -27,7 +27,6 @@ export function analyticsEnabled(): boolean {
+   if (!import.meta.env.VITE_UMAMI_WEBSITE_ID) return false;
+   const host = window.location?.hostname;
+   if (host === 'localhost' || host === '127.0.0.1' || host === '[::1]') return false;
+-  if (typeof navigator !== 'undefined' && navigator.webdriver === true) return false;
+   try {
+     if (localStorage.getItem('umami.disabled')) return false;
+   } catch {

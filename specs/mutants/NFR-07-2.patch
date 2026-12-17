@@ -1,0 +1,10 @@
+The styles of one view ask Google for a font.
+diff --git a/apps/web/src/styles/app-stats.css b/apps/web/src/styles/app-stats.css
+index 060988c5..f79b65b4 100644
+--- a/apps/web/src/styles/app-stats.css
++++ b/apps/web/src/styles/app-stats.css
+@@ -1,3 +1,4 @@
++@import url('https://fonts.googleapis.com/css2?family=Inter');
+ /* stats page (step 4.10, boards Setup 4, Gaps-Offers 3-4, Desk-Stats-Topics): three tabs */
+ .st {
+   display: flex;

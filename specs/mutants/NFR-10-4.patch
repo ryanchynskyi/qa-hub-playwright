@@ -1,0 +1,14 @@
+The focus leaves the bug dialog.
+diff --git a/apps/web/src/views/BugReportDialog.tsx b/apps/web/src/views/BugReportDialog.tsx
+index 4a7ec75a..07fbd561 100644
+--- a/apps/web/src/views/BugReportDialog.tsx
++++ b/apps/web/src/views/BugReportDialog.tsx
+@@ -93,7 +93,7 @@ export default function BugReportDialog() {
+         data-testid="bug-dialog"
+         data-state={phase}
+         data-drag={att.drag}
+-        onKeyDown={(e) => sheetKeyDown(e, panel.current, closeBugReport)}
++        onKeyDown={(e) => e.key === 'Escape' && sheetKeyDown(e, panel.current, closeBugReport)}
+         {...att.dropProps}
+       >
+         <button

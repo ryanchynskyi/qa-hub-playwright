@@ -1,0 +1,20 @@
+The theme is set after the page is painted: a dark flash on reload.
+diff --git a/apps/web/index.html b/apps/web/index.html
+index acc8bfc0..ca5d08b0 100644
+--- a/apps/web/index.html
++++ b/apps/web/index.html
+@@ -6,7 +6,6 @@
+     <meta name="theme-color" content="#17181b" />
+     <!-- Above theme-init.js: that script swaps this href in the holiday season. -->
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+-    <script src="/theme-init.js"></script>
+     <title>QA Interview Hub — підготовка до співбесіди QA Engineer</title>
+     <meta
+       name="description"
+@@ -78,5 +77,6 @@
+   <body>
+     <div id="root"></div>
+     <script type="module" src="/src/main.tsx"></script>
++    <script src="/theme-init.js"></script>
+   </body>
+ </html>
