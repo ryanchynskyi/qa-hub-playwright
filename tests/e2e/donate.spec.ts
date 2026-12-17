@@ -3,8 +3,10 @@
 
 import type { Page } from '@playwright/test';
 import type { ApiClient } from '../../src/api/client';
+import type { Shell } from '../../src/components/shell';
 import { expect, test } from '../../src/fixtures';
 import { uniqueText } from '../../src/helpers/data';
+import { cardsOf } from '../../src/helpers/kb';
 import { interceptHost } from '../../src/helpers/network';
 import { readStorage, writeStorage } from '../../src/helpers/storage';
 import type { QuizPage } from '../../src/pages/quiz-page';
@@ -63,6 +65,8 @@ test.describe('FB-12 Donate offer by itself', () => {
       // 1. Finish a session
       await finishSession(quiz, api, sectionId);
       await expectSessions(page, 1);
+      // Written together with the counter: the sheet itself may come a moment later.
+      expect(await readStorage(page, OFFER_KEY)).toBeNull();
       await expect(quiz.results).toBeVisible();
       await expect(shell.donateSheet).toHaveCount(0);
 
@@ -75,9 +79,9 @@ test.describe('FB-12 Donate offer by itself', () => {
   );
 
   test(
-    'A due offer is hidden during a run, under an open dialog and on /login',
+    'A due offer is hidden during a run, under an open dialog and on the sign-in pages',
     { tag: ['@REQ-FB-12'] },
-    async ({ page, catalog, dashboard, quiz, shell, feedbackDialog, auth }) => {
+    async ({ page, catalog, dashboard, quiz, shell, feedbackDialog, bugDialog, auth }) => {
       // 1. Control: a due offer shows on the dashboard
       await dashboard.goto();
       await expect(dashboard.root).toBeVisible();
@@ -102,18 +106,31 @@ test.describe('FB-12 Donate offer by itself', () => {
       await page.keyboard.press('Escape');
       await expect(shell.donateSheet).toBeVisible();
 
-      // 5. Open /login
-      await auth.goto('login');
-      await expect(auth.submit).toBeVisible();
+      // The bug dialog hides it too
+      await bugDialog.open();
       await expect(shell.donateSheet).toHaveCount(0);
+      await page.keyboard.press('Escape');
+      await expect(shell.donateSheet).toBeVisible();
+
+      // 5. Open /login, then /register
+      for (const mode of ['login', 'register'] as const) {
+        await auth.goto(mode);
+        await expect(auth.submit).toBeVisible();
+        await expect(shell.donateSheet).toHaveCount(0);
+      }
     },
   );
 
   test(
     "An account's first Recall session, rated to the last card, brings the offer",
     { tag: ['@REQ-FB-12'] },
-    async ({ authedPage: _signedIn, recall, shell }) => {
-      await recall.goto();
+    async ({ catalog, authedPage, recall, shell }) => {
+      // The chapter with the fewest cards: any finished session counts, ten cards only take longer.
+      const [smallest] = catalog.chapters
+        .map(({ id }) => ({ id, cards: cardsOf(catalog, id).length }))
+        .filter(({ cards }) => cards > 0)
+        .sort((x, y) => x.cards - y.cards);
+      await authedPage.goto(`recall/ch/${smallest!.id}`);
       const size = await recall.startSession();
       for (let i = 0; i < size; i++) {
         await recall.showAnswer();
@@ -147,17 +164,21 @@ test.describe('FB-12 Donate offer by itself', () => {
     },
   );
 
-  for (const { answered, daysAgo } of [
-    { answered: 'later', daysAgo: 6 },
-    { answered: 'accepted', daysAgo: 89 },
+  for (const { answer, stored } of [
+    { answer: 'later 6 days ago', stored: () => `later:${Date.now() - 6 * DAY_MS}` },
+    { answer: 'accepted 89 days ago', stored: () => `accepted:${Date.now() - 89 * DAY_MS}` },
+    // An old save without a time: never again.
+    { answer: 'dismissed', stored: () => 'dismissed' },
   ]) {
     test(
-      `No offer when the key says ${answered} ${daysAgo} days ago`,
+      `No offer when the key says ${answer}`,
       { tag: ['@REQ-FB-12'] },
       async ({ api, catalog, authedPage, quiz, shell }) => {
-        await writeStorage(authedPage, OFFER_KEY, `${answered}:${Date.now() - daysAgo * DAY_MS}`);
+        const value = stored();
+        await writeStorage(authedPage, OFFER_KEY, value);
         await finishSession(quiz, api, catalog.sections[0]!.id);
         await expectSessions(authedPage, 1);
+        expect(await readStorage(authedPage, OFFER_KEY)).toBe(value);
         await expect(quiz.results).toBeVisible();
         await expect(shell.donateSheet).toHaveCount(0);
       },
@@ -180,18 +201,23 @@ test.describe('FB-12 Donate offer by itself', () => {
     );
   }
 
-  test(
-    '× puts the automatic offer off',
-    { tag: ['@REQ-FB-12'] },
-    async ({ api, catalog, authedPage, quiz, shell }) => {
-      // 1. Finish a session and close the offer with ×
-      await finishSession(quiz, api, catalog.sections[0]!.id);
-      await expect(shell.donateSheet).toHaveAttribute('data-key', 'auto');
-      await shell.donateClose.click();
-      await expect(shell.donateSheet).toHaveCount(0);
-      await expect.poll(() => readStorage(authedPage, OFFER_KEY)).toMatch(/^later:\d+$/);
-    },
-  );
+  for (const { way, close } of [
+    { way: '×', close: (shell: Shell) => shell.donateClose.click() },
+    { way: 'Escape', close: (shell: Shell) => shell.page.keyboard.press('Escape') },
+  ]) {
+    test(
+      `${way} puts the automatic offer off`,
+      { tag: ['@REQ-FB-12'] },
+      async ({ api, catalog, authedPage, quiz, shell }) => {
+        // 1. Finish a session and close the offer
+        await finishSession(quiz, api, catalog.sections[0]!.id);
+        await expect(shell.donateSheet).toHaveAttribute('data-key', 'auto');
+        await close(shell);
+        await expect(shell.donateSheet).toHaveCount(0);
+        await expect.poll(() => readStorage(authedPage, OFFER_KEY)).toMatch(/^later:\d+$/);
+      },
+    );
+  }
 
   test(
     'A due reply to feedback is offered before the donate sheet',
@@ -233,6 +259,8 @@ test.describe('FB-13 Donate sheet by hand and links', () => {
       await expect(shell.donateGo).toHaveAttribute('target', '_blank');
       await expect(shell.donateGo).toHaveAttribute('rel', 'noopener noreferrer');
       await expect(shell.footerDonate).toHaveAttribute('href', JAR);
+      await expect(shell.footerDonate).toHaveAttribute('target', '_blank');
+      await expect(shell.footerDonate).toHaveAttribute('rel', 'noopener');
 
       // 2. Close with ×
       await shell.donateClose.click();

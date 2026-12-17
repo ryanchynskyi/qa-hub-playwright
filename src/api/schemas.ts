@@ -297,6 +297,7 @@ export const Progress = z.object({
   stats: z.object({
     totalXp: z.number().int().nonnegative(),
     streak: z.number().int().nonnegative(),
+    longestStreak: z.number().int().nonnegative(),
   }),
   /** sectionId → finished runs, newest first. */
   attempts: z.record(

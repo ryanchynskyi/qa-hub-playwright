@@ -28,13 +28,20 @@ test.describe('AUTH-15 Time zone', () => {
       // 3. Save
       await profile.nameSave.click();
       await expect(profile.nameMessage).toHaveAttribute('data-state', 'ok');
-      expect((await api.account(user.token)).timeZone).toBe('Asia/Tokyo');
+      const { timeZone, timeZoneLockedUntil } = await api.account(user.token);
+      expect(timeZone).toBe('Asia/Tokyo');
 
       // 4. Open the dialog again
       await profile.openNameDialog();
       await expect(profile.zone).toBeDisabled();
       await expect(profile.zone).toHaveValue('Asia/Tokyo');
-      await expect(profile.zoneLocked).toBeVisible();
+      await expect(profile.zoneLocked).toContainText(
+        new Date(timeZoneLockedUntil!).toLocaleString('uk-UA', {
+          dateStyle: 'short',
+          timeStyle: 'short',
+          timeZone: 'Asia/Tokyo',
+        }),
+      );
       await expect(profile.zoneDevice).toHaveCount(0);
     },
   );

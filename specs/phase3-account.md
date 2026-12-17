@@ -21,7 +21,7 @@ Account block: cancelled Google sign-in, providers off, profile, name, time zone
 ## Ambiguities and findings
 
 1. **App bug (AUTH-15, PROF-005).** Chromium reports a Kyiv browser as `Europe/Kiev`, while the zone list offers `Europe/Kyiv` (Profile.tsx: `browserZone` is not normalised like `zones`). Seen on a Tokyo account: «use this device's zone» made the select show `Africa/Abidjan` (the first option), yet saving stored `Europe/Kiev`. A Kyiv account in a Kyiv browser also gets the button although the zones are the same. Scenario AUTH-15 uses Asia/Tokyo as briefed, so it stays green; whether to add a red test or report the bug is the main session's call.
-2. **SHELL-003 vs app.** `/whats-new` and `/tutorial` show `not-found` and keep their URL (title `whats-new · QA Interview Hub`); they do not go to `/dash`. The app matches test-ids.md and SHELL-011; the plan asserts what the app does.
+2. **SHELL-003 vs app.** `/whats-new` and `/tutorial` show `not-found` and keep their URL (title `whats-new · QA Interview Hub`); they do not go to `/dash`. The app matches SHELL-011 and the general rule of test-ids.md, not SHELL-003; the plan asserts what the app does (see the correction to 11.1).
 3. **AUTH-17 second half** (a hidden account may turn the name on, not off) is not testable: `showOnLeaderboard=false` is 400 through the API and there is no e2e hook. `/me/account` is not mocked, per the brief.
 4. **QS-004 «or all daily tasks done»** (`shouldPromptStreak(streak, allDone)`): a second branch of the same box, not in FB-11's wording. Not planned; see Ideas.
 5. A Recall session ended early with `recall-finish` shows the save box but does not count for the donate offer (only rating the last card does).
@@ -50,7 +50,7 @@ their split, in the row's order: FB-10 the quiz result's offer (QS-003), FB-11 t
 the donate offer by itself (SHELL-025), FB-13 the donate sheet by hand and the links (SHELL-024, 025a), FB-14 What's
 New is gone, FB-15 the tutorial is gone (SHELL-003).
 
-**Names in src/ (written, use these):** `withoutGoogle(page)` (src/helpers/google.ts) for `noGoogle`; `interceptHost(page,
+**Names in src/ (written, use these):** `withoutGoogle(page)` (src/helpers/network.ts) for `noGoogle`; `interceptHost(page,
 'monobank.ua')` (src/helpers/network.ts, also covers the popup; returns the URLs asked for) for `stubDonateHosts`; `shell.donateLater` for
 `donateDismiss`; `shell.retiredEntries('whats-new' | 'tutorial')` for `whatsNew`, `whatsNewDot`, `moreDot`, `tutorial`;
 `api.setTimeZone` for `updateTimeZone`; `savePrompt.box('streak' | 'recall')` and `savePrompt.close(place)` take the place;
@@ -96,8 +96,27 @@ can run before the app decides.
   tests/e2e/toasts.spec.ts does. Before ×: `donateScrim.click({ position: { x: 10, y: 10 } })` and the sheet is still visible
   (SHELL-024). The focus mutant is `opener.focus()` in apps/web/src/views/OfferSheet.tsx.
 - **11.1, 12.1** Each is two tests: desktop (rail popover, then the URL), phone (`test.use` as in 10.3, the «Ще» sheet). Use one
-  loop over `whats-new` and `tutorial`. The URL shows `not-found`: SHELL-003 still says `/dash`, but SHELL-011 and test-ids.md (both newer,
-  app change of 2026-12-11) want `not-found`, and the app does that. Reported.
+  loop over `whats-new` and `tutorial`; the address is opened in both forms, `/…` and `/en/…`. The URL shows `not-found`. Three places still
+  say that these two URLs land on `/dash`: SHELL-003 (docs/regression-checklist.md:36), docs/test-ids.md:1553 and the comment in
+  apps/web/scripts/prerender.ts:229. The general rule is newer (app change 0485f5c5 of 2026-12-11; SHELL-011, test-ids.md:44 and :194): an
+  unknown route shows `not-found` and keeps its URL. The app does that and the test asserts it. Reported.
+
+After the review:
+
+- **FB-12 gap, an app bug.** SHELL-025 hides the offer "while a quiz, recall or course session runs". In a course it does not: a due offer
+  shows over the question on `/course/<slug>/<chapter>/test` and over the card on `/cards`, because apps/web/src/views/CourseStep.tsx never sets
+  `offersPaused` (Quiz.tsx, RecallSession.tsx and PlanDay.tsx do). Reported, no test; FB-12 stays partial until the app is fixed.
+- **FB-12 gap, `/auth/*`.** The return from Google is on screen only while the code is exchanged. With that request held, the cold-start
+  screen replaces the whole app, so "no offer" would prove nothing there. Not tested.
+- **3.2** The page clock stands a day ahead, so "created today" differs from the real date; the streak and the best streak equal the API's.
+- **5.1** The lock note holds the end of the lock from `GET /me/account`, in the device's zone.
+- **8.1** The Google button carries `next` too; × on the leaderboard box closes it.
+- **8.3** The account also has all of today's tasks done (`finishDailyTasks`, src/helpers/daily.ts): without it the streak box would not show
+  to a guest either.
+- **9.2, 9.4** Next to "count 0" the stored key is checked: the app writes it together with the session counter, the sheet comes later.
+- **9.3** Also the bug dialog and `/register`.
+- **9.4** Also the old value `dismissed` (never again), and Escape on the automatic sheet stores `later:`.
+- **10.1** `footerDonate` has `target=_blank` and `rel=noopener`.
 
 PROF-005 in a Kyiv browser is an app bug (Ambiguity 1): reported, no red test here.
 

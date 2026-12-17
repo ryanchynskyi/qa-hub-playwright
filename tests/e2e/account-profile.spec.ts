@@ -33,18 +33,22 @@ test.describe('AUTH-13 Profile content', () => {
   test(
     "An account's profile shows its name, own XP, settings, sign-in methods and creation date",
     { tag: ['@REQ-AUTH-13'] },
-    async ({ api, catalog, user, authedPage: _signedIn, profile }) => {
+    async ({ api, catalog, user, authedPage, profile }) => {
       // 1. Arrange: answer one question correctly
       const [question] = await api.questions(catalog.sections[0]!.id);
       await api.checkAnswer(question!.id, await api.correctIndex(question!.id), user.token);
-      const { totalXp } = (await api.progress(user.token)).stats;
+      const { totalXp, streak, longestStreak } = (await api.progress(user.token)).stats;
       expect(totalXp).toBeGreaterThan(0);
+      expect(streak).toBe(1);
 
-      // 2. Open the profile
+      // 2. Open the profile a day later: the account is not created "today", the streak still stands
+      await authedPage.clock.setFixedTime(Date.now() + 24 * 60 * 60 * 1000);
       await profile.goto();
       await expect(profile.card).toHaveAttribute('data-state', 'user');
       await expect(profile.name).toHaveText(user.displayName);
       await expect(profile.xp).toHaveAttribute('data-value', String(totalXp));
+      await expect(profile.streak).toHaveAttribute('data-value', String(streak));
+      await expect(profile.streakBest).toHaveAttribute('data-value', String(longestStreak));
 
       // 3. Look at the settings
       await expect(profile.settings).toBeVisible();

@@ -2,8 +2,9 @@
 // seed: tests/seed.spec.ts
 
 import { expect, test } from '../../src/fixtures';
-import { withoutGoogle } from '../../src/helpers/google';
+import { finishDailyTasks } from '../../src/helpers/daily';
 import { seedGuestDailyDone } from '../../src/helpers/guest-storage';
+import { withoutGoogle } from '../../src/helpers/network';
 import { earnXp } from '../../src/helpers/xp';
 import type { RecallPage } from '../../src/pages/recall-page';
 
@@ -114,6 +115,7 @@ test.describe('FB-11 Save box in the other places', () => {
       await expect(savePrompt.login).toHaveAttribute('href', '/login?next=%2Frecall');
       await expect(savePrompt.register).toHaveAttribute('href', '/register?next=%2Frecall');
       await expect(savePrompt.google).toBeVisible();
+      await expect(savePrompt.google).toHaveAttribute('href', /next=%2Frecall/);
 
       // 2. Close the box
       await savePrompt.close('recall').click();
@@ -125,9 +127,11 @@ test.describe('FB-11 Save box in the other places', () => {
       await shortRecall(recall);
       await expect(savePrompt.box('recall')).toHaveCount(0);
 
-      // 4. The leaderboard still offers
+      // 4. The leaderboard still offers, and its box has its own ×
       await page.goto('leaderboard');
       await expect(leaderboard.guestCta).toBeVisible();
+      await savePrompt.close('leaderboard').click();
+      await expect(leaderboard.guestCta).toHaveCount(0);
     },
   );
 
@@ -181,6 +185,8 @@ test.describe('FB-11 Save box in the other places', () => {
       savePrompt,
     }) => {
       await earnXp(api, user.token, catalog);
+      // All of today's tasks done: the state that brings a guest the streak box.
+      await finishDailyTasks(api, user.token, catalog);
 
       // 1. Open the leaderboard
       await leaderboard.goto();

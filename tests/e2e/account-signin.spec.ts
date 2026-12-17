@@ -2,7 +2,7 @@
 // seed: tests/seed.spec.ts
 
 import { expect, test } from '../../src/fixtures';
-import { withoutGoogle } from '../../src/helpers/google';
+import { withoutGoogle } from '../../src/helpers/network';
 
 test.describe('AUTH-10 Cancelled Google sign-in', () => {
   test(

@@ -1,0 +1,14 @@
+The lock note names the time of now, not the end of the lock.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..80e15390 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -544,7 +544,7 @@ function NameForm({
+       {info.timeZoneLockedUntil ? (
+         <p className="note" data-testid="profile-zone-locked">
+           {t.profile.zoneCooldown}{' '}
+-          {new Date(info.timeZoneLockedUntil).toLocaleString(t.locale, {
++          {new Date().toLocaleString(t.locale, {
+             dateStyle: 'short',
+             timeStyle: 'short',
+           })}

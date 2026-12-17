@@ -62,6 +62,15 @@ export async function serveAppAt(page: Page, origin: string): Promise<void> {
   });
 }
 
+/** This page's app runs against an API without a Google provider; the e2e API always has one. */
+export async function withoutGoogle(page: Page): Promise<void> {
+  await page.route(`${env.apiURL}auth/providers`, async (route) => {
+    const response = await route.fetch();
+    const json = { ...((await response.json()) as object), google: false };
+    await route.fulfill({ response, json });
+  });
+}
+
 /**
  * URLs this page, or a tab it opens, asks a third party for (`umami.is`) from now on. They get an
  * empty answer here, so nothing leaves the machine.

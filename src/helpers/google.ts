@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { expect, type APIRequestContext, type Page } from '@playwright/test';
+import { expect, type APIRequestContext } from '@playwright/test';
 import { expectStatus } from '../api/client';
 import { AuthResponse } from '../api/schemas';
 import { env } from '../config/env';
@@ -8,15 +8,6 @@ import { env } from '../config/env';
 export function newNonce(): { nonce: string; nonceHash: string } {
   const nonce = randomBytes(16).toString('hex');
   return { nonce, nonceHash: createHash('sha256').update(nonce).digest('hex') };
-}
-
-/** This page's app runs against an API without a Google provider; the e2e API always has one. */
-export async function withoutGoogle(page: Page): Promise<void> {
-  await page.route(`${env.apiURL}auth/providers`, async (route) => {
-    const response = await route.fetch();
-    const json = { ...((await response.json()) as object), google: false };
-    await route.fulfill({ response, json });
-  });
 }
 
 /**
