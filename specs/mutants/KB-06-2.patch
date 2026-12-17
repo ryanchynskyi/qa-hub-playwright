@@ -1,0 +1,14 @@
+The English site asks for Ukrainian results.
+diff --git a/apps/web/src/hooks/content.ts b/apps/web/src/hooks/content.ts
+index 0ab8bbda..dab17257 100644
+--- a/apps/web/src/hooks/content.ts
++++ b/apps/web/src/hooks/content.ts
+@@ -105,7 +105,7 @@ export const useKbSearch = (q: string) => {
+   const lang = useLang();
+   return useQuery({
+     queryKey: ['search', q, lang],
+-    queryFn: () => api.search(q, lang),
++    queryFn: () => api.search(q, 'uk'),
+     enabled: q.length >= 2,
+     staleTime: 60_000,
+   });

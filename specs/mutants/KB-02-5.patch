@@ -1,0 +1,14 @@
+At exactly 900 px the sidebar stays.
+diff --git a/apps/web/src/styles/base.css b/apps/web/src/styles/base.css
+index e01c3f1d..7a8b8cbd 100644
+--- a/apps/web/src/styles/base.css
++++ b/apps/web/src/styles/base.css
+@@ -1249,7 +1249,7 @@ th {
+ }
+ 
+ /* phones and tablets up to 900px: no sidebar; the strip and the picker take over */
+-@media (max-width: 900px) {
++@media (max-width: 899px) {
+   .kbpage {
+     gap: 0;
+   }

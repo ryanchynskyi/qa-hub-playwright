@@ -1,0 +1,14 @@
+A hit opens the chapter, not the article.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..533cdd28 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -795,7 +795,7 @@ function SearchResults({
+       {hits.map((h) => (
+         <Link
+           key={h.articleId}
+-          to={`/kb/${h.topicId}/${h.chapterId}/${h.index}`}
++          to={`/kb/${h.topicId}/${h.chapterId}`}
+           className="kbhit"
+           data-testid="search-hit"
+           data-key={h.articleId}

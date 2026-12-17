@@ -1,0 +1,14 @@
+The chapter position counts from 0.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..b2f11ad9 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -494,7 +494,7 @@ function ChapterSelect({
+   const t = useT();
+   const ch = idx.chapter.get(current);
+   const siblings = ch ? (idx.chaptersByTopic.get(ch.topicId) ?? []) : [];
+-  const pos = siblings.findIndex((c) => c.id === current) + 1;
++  const pos = siblings.findIndex((c) => c.id === current);
+   return (
+     <>
+       <div className="kbstrip" hidden={searching}>

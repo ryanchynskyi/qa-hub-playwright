@@ -1,0 +1,14 @@
+One matching word is enough for the sheet search.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..17180c48 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -690,7 +690,7 @@ function ChapterSheet({
+ /** Lowercase in JS (the DB folds ASCII only); every word must be contained. */
+ function matchesAll(text: string, words: string[]): boolean {
+   const low = text.toLowerCase();
+-  return words.every((w) => low.includes(w));
++  return words.some((w) => low.includes(w));
+ }
+ 
+ /** The query words inside a snippet, marked (text only, the API sends plain strings). */

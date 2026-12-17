@@ -1,0 +1,14 @@
+Back leads to the topic, not to the base.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..3960dd3b 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -498,7 +498,7 @@ function ChapterSelect({
+   return (
+     <>
+       <div className="kbstrip" hidden={searching}>
+-        <Link to="/kb" className="kbstrip-up" data-testid="kb-back">
++        <Link to={`/kb/${ch?.topicId}`} className="kbstrip-up" data-testid="kb-back">
+           <span aria-hidden>‹</span> {ch ? idx.topicName.get(ch.topicId) : ''}
+         </Link>
+         <button

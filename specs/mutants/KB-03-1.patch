@@ -1,0 +1,14 @@
+Any answer counts as passed.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..1d6da3e8 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -893,7 +893,7 @@ function ChapterView({
+     const qs = idx.catalog.questions.filter((q) => q.chapterId === chapter.id);
+     return {
+       n: qs.length,
+-      y: qs.filter((q) => progress.questions[q.id]?.lastResult === 1).length,
++      y: qs.filter((q) => progress.questions[q.id]?.lastResult !== undefined).length,
+       sectionId: qs[0]?.sectionId,
+     };
+   }, [idx, chapter.id, progress.questions]);

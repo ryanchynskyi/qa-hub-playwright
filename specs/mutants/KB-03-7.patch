@@ -1,0 +1,14 @@
+"Next" leaves the topic.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..9f0658fa 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -887,7 +887,7 @@ function ChapterView({
+   const siblings = idx.chaptersByTopic.get(chapter.topicId) ?? [];
+   const pos = siblings.findIndex((c) => c.id === chapter.id);
+   const prev = siblings[pos - 1];
+-  const next = siblings[pos + 1];
++  const next = idx.catalog.chapters[idx.catalog.chapters.findIndex((c) => c.id === chapter.id) + 1];
+ 
+   const quiz = useMemo(() => {
+     const qs = idx.catalog.questions.filter((q) => q.chapterId === chapter.id);

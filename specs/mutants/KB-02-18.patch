@@ -1,0 +1,14 @@
+The sheet does not mark the current chapter.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..0a59d35c 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -600,7 +600,7 @@ function ChapterSheet({
+       className="kbp-row kbp-ch"
+       data-testid="kb-picker-chapter"
+       data-key={ch.id}
+-      aria-current={ch.id === current ? 'page' : undefined}
++      aria-current={undefined}
+       onClick={onClose}
+     >
+       {n !== undefined && <span className="kbp-n">{num(n)}</span>}
