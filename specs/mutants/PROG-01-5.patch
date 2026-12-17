@@ -1,0 +1,14 @@
+The profile names the current rank as the goal.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..a5d92b43 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -62,7 +62,7 @@ export function Profile() {
+   const signedIn = state.status === 'user';
+   const name = signedIn ? state.user.displayName : t.profile.guest;
+   const initials = signedIn ? initialsOf(state.user.displayName || state.user.email) : '';
+-  const nextBand = LEVEL_TITLES.find((b) => b.from > lvl.level);
++  const nextBand = LEVEL_TITLES.find((b) => b.from >= lvl.level);
+ 
+   const history = useQuery({
+     queryKey: [

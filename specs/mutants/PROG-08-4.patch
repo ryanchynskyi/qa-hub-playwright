@@ -1,0 +1,14 @@
+A chapter at 70 % is weak.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..29a33cf3 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -313,7 +313,7 @@ export function Stats() {
+     const scores = chapterScores(cat, skillProgress, now);
+     // Quiz-based: the link sends to the quiz, so recall-only chapters do not count.
+     const weak = scores
+-      .filter((c) => c.quiz.answered >= 2 && c.quiz.correct / c.quiz.answered < WEAK_THRESHOLD)
++      .filter((c) => c.quiz.answered >= 2 && c.quiz.correct / c.quiz.answered <= WEAK_THRESHOLD)
+       .map((c) => ({
+         chapterId: c.chapterId,
+         topicId: c.topicId,

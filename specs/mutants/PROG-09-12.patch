@@ -1,0 +1,14 @@
+The XP chart covers 31 days.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..48d6f9a1 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -36,7 +36,7 @@ import { ProfileLeaderboard } from './ProfileLeaderboard';
+ import { XpChart } from './XpChart';
+ import { UserIcon } from '../lib/icons';
+ 
+-const DAYS = 30;
++const DAYS = 31;
+ 
+ function initialsOf(name: string): string {
+   return name

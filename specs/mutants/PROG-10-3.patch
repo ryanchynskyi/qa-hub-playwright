@@ -1,0 +1,14 @@
+Flawless needs 9 questions.
+diff --git a/apps/web/src/lib/achievements.ts b/apps/web/src/lib/achievements.ts
+index ded6225f..8adb208f 100644
+--- a/apps/web/src/lib/achievements.ts
++++ b/apps/web/src/lib/achievements.ts
+@@ -38,7 +38,7 @@ export type AchievementInput = Pick<
+   'questions' | 'cards' | 'articlesRead' | 'attempts' | 'stats'
+ > & { topics: readonly TopicScore[] };
+ 
+-const MIN_FLAWLESS_QUESTIONS = 10;
++const MIN_FLAWLESS_QUESTIONS = 9;
+ 
+ interface Def {
+   id: AchievementId;

@@ -1,0 +1,14 @@
+Bronze starts at 59 %.
+diff --git a/apps/web/src/lib/stats.ts b/apps/web/src/lib/stats.ts
+index 2e8118dc..a70ecaeb 100644
+--- a/apps/web/src/lib/stats.ts
++++ b/apps/web/src/lib/stats.ts
+@@ -34,7 +34,7 @@ export function lifetime(tallies: Tallies): { n: number; y: number } {
+  * the skill score (topicSkills + topicBadge).
+  */
+ const MEDAL_MIN_ANSWERS = 20;
+-const MEDAL_BRONZE = 60;
++const MEDAL_BRONZE = 59;
+ const MEDAL_SILVER = 75;
+ const MEDAL_GOLD = 90;
+ 

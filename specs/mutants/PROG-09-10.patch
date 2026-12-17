@@ -1,0 +1,14 @@
+Back always leads to the home.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..24b4f317 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -375,8 +375,6 @@ export function Stats() {
+ 
+   const goBack = (e: MouseEvent) => {
+     if (location.key === 'default') return; // opened directly: the link goes to the dashboard
+-    e.preventDefault();
+-    void navigate(-1);
+   };
+   const setTab = (id: Tab) => setParams(id === 'overview' ? {} : { tab: id }, { replace: true });
+ 

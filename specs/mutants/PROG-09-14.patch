@@ -1,0 +1,14 @@
+The tooltip shows the next day.
+diff --git a/apps/web/src/views/XpChart.tsx b/apps/web/src/views/XpChart.tsx
+index 57b02c17..c24fe86a 100644
+--- a/apps/web/src/views/XpChart.tsx
++++ b/apps/web/src/views/XpChart.tsx
+@@ -141,7 +141,7 @@ export function XpChart({ days }: { days: XpDay[] }) {
+                   data-testid="xp-chart-day"
+                   data-key={d.date}
+                   data-value={d.xp}
+-                  onPointerEnter={() => setActive(i)}
++                  onPointerEnter={() => setActive(Math.min(i + 1, days.length - 1))}
+                   onPointerLeave={() => setActive(null)}
+                 />
+               </g>

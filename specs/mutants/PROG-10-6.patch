@@ -1,0 +1,14 @@
+The list opens on «Майже».
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..7a0a99bb 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -216,7 +216,7 @@ function AchRow({
+ function Trophies({ list }: { list: Achievement[] }) {
+   const t = useT();
+   // Owner (chat 259): the list starts on «Усі N».
+-  const [filter, setFilter] = useState<AchFilter>('all');
++  const [filter, setFilter] = useState<AchFilter>('near');
+   const done = list.filter((a) => a.unlocked).length;
+   const shown = filterAchievements(list, filter);
+   const labels: Record<AchFilter, string> = {

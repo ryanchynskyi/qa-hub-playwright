@@ -1,0 +1,14 @@
+No answers read as 0 %.
+diff --git a/apps/web/src/lib/stats.ts b/apps/web/src/lib/stats.ts
+index 2e8118dc..a5920951 100644
+--- a/apps/web/src/lib/stats.ts
++++ b/apps/web/src/lib/stats.ts
+@@ -3,7 +3,7 @@ import type { Achievement } from './achievements';
+ 
+ /** Whole-number percent, or null when nothing was answered (shown as "—", never 0%). */
+ export const accuracy = (n: number, y: number): number | null =>
+-  n > 0 ? Math.round((y / n) * 100) : null;
++  n > 0 ? Math.round((y / n) * 100) : 0;
+ 
+ /** Answered/correct per local week, summed over all sections. */
+ function weekTotals(tallies: Tallies): Record<string, [number, number]> {

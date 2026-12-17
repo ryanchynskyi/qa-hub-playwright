@@ -1,0 +1,14 @@
+Silver starts at 76 %.
+diff --git a/apps/web/src/lib/stats.ts b/apps/web/src/lib/stats.ts
+index 2e8118dc..423ee29d 100644
+--- a/apps/web/src/lib/stats.ts
++++ b/apps/web/src/lib/stats.ts
+@@ -35,7 +35,7 @@ export function lifetime(tallies: Tallies): { n: number; y: number } {
+  */
+ const MEDAL_MIN_ANSWERS = 20;
+ const MEDAL_BRONZE = 60;
+-const MEDAL_SILVER = 75;
++const MEDAL_SILVER = 76;
+ const MEDAL_GOLD = 90;
+ 
+ const TIERS = [

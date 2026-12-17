@@ -1,0 +1,14 @@
+The counter counts the locked ones.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..cd03da41 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -217,7 +217,7 @@ function Trophies({ list }: { list: Achievement[] }) {
+   const t = useT();
+   // Owner (chat 259): the list starts on «Усі N».
+   const [filter, setFilter] = useState<AchFilter>('all');
+-  const done = list.filter((a) => a.unlocked).length;
++  const done = list.filter((a) => !a.unlocked).length;
+   const shown = filterAchievements(list, filter);
+   const labels: Record<AchFilter, string> = {
+     near: t.stats.trophies.near,

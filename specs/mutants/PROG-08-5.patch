@@ -1,0 +1,14 @@
+The overview lists 4 weak chapters.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..d1a471f0 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -46,7 +46,7 @@ import { PickSheet } from './TopicPick';
+ 
+ type Tab = 'overview' | 'topics' | 'ach';
+ const TABS: Tab[] = ['overview', 'topics', 'ach'];
+-const WEAK_ROWS = 3;
++const WEAK_ROWS = 4;
+ const NEAR_ROWS = 4;
+ const WEAK_PCT = WEAK_THRESHOLD * 100;
+ 

@@ -1,0 +1,14 @@
+A weak chapter opens the whole section.
+diff --git a/apps/web/src/lib/stats.ts b/apps/web/src/lib/stats.ts
+index 2e8118dc..be8332bb 100644
+--- a/apps/web/src/lib/stats.ts
++++ b/apps/web/src/lib/stats.ts
+@@ -89,7 +89,7 @@ export function chapterQuizLink(catalog: Pick<Catalog, 'questions'>, chapterId:
+       bySection.set(q.sectionId, (bySection.get(q.sectionId) ?? 0) + 1);
+   }
+   const best = [...bySection.entries()].sort((a, b) => b[1] - a[1])[0];
+-  return best ? `/quiz/${best[0]}?ch=${chapterId}` : '/quiz';
++  return best ? `/quiz/${best[0]}` : '/quiz';
+ }
+ 
+ export const SECONDS_PER_ANSWER = 40;

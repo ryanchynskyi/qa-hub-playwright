@@ -1,0 +1,14 @@
+Every answer of the day grows the streak.
+diff --git a/packages/shared/src/engine/progress.ts b/packages/shared/src/engine/progress.ts
+index d6b3c333..321c06e9 100644
+--- a/packages/shared/src/engine/progress.ts
++++ b/packages/shared/src/engine/progress.ts
+@@ -103,7 +103,7 @@ export function advanceStreak(
+   date: LocalDate,
+   rest: RestDates = NO_REST,
+ ): { stats: PlayerStats; grew: boolean } {
+-  if (stats.lastActiveDate && date <= stats.lastActiveDate) return { stats, grew: false };
++  if (stats.lastActiveDate && date < stats.lastActiveDate) return { stats, grew: false };
+   const streak =
+     stats.lastActiveDate && bridged(stats.lastActiveDate, date, rest) ? stats.streak + 1 : 1;
+   return {

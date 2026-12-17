@@ -1,0 +1,14 @@
+The local date uses the winter offset all year.
+diff --git a/packages/shared/src/engine/time.ts b/packages/shared/src/engine/time.ts
+index 2b2c839d..0cd74c4f 100644
+--- a/packages/shared/src/engine/time.ts
++++ b/packages/shared/src/engine/time.ts
+@@ -36,7 +36,7 @@ export function isValidTimeZone(timeZone: string): boolean {
+ 
+ /** The calendar date at instant `at` in `timeZone`. */
+ export function localDate(at: Date | number, timeZone: string): LocalDate {
+-  return formatter(timeZone).format(at);
++  return timeZone === 'Europe/Kyiv' ? new Date(Number(at) + 2 * 3_600_000).toISOString().slice(0, 10) : formatter(timeZone).format(at);
+ }
+ 
+ function parse(date: LocalDate): [number, number, number] {

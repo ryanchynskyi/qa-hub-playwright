@@ -1,0 +1,14 @@
+The delta points the wrong way.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..094988fa 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -355,7 +355,7 @@ export function Stats() {
+   const all = lifetime(progress.tallies);
+   const accAll = accuracy(all.n, all.y);
+   const study = studySeconds(progress, thisWeek, (at) => weekOf(at, tz));
+-  const studyDelta = studyMinutes(study.week) - studyMinutes(study.prev);
++  const studyDelta = studyMinutes(study.prev) - studyMinutes(study.week);
+   const empty = all.n === 0 && !model.topics.some((x) => x.tested);
+ 
+   const xpDays = signedIn ? (history.data ?? []) : guestXpDays(progress.xpLog, tz, now, 7);

@@ -40,9 +40,13 @@ test.describe('PROG-08 Unchecked topics and weak chapters', () => {
     'weak chapters, weakest first, and their picker (XP-010)',
     { tag: ['@REQ-PROG-08'] },
     async ({ page, api, catalog, user, signIn, stats, quiz }) => {
-      // 1. Account with results in six chapters: D is at 70 %, E has one answer
+      // 1. Account with results in six chapters: D is at 70 %, E has one answer and a badly rated
+      // card, so it has a score but too few answers for the quiz
+      const cardOf = (chapterId: string) =>
+        catalog.recallCards.find((card) => card.chapterId === chapterId)?.id;
       const chapters = quizChapters(catalog, 10);
-      const [a, b, f, c, d, e] = [0, 1, 2, 3, 4, 5].map((i) => chapters[i]!);
+      const [a, b, f, c, d] = chapters;
+      const e = chapters.slice(5).find((chapter) => cardOf(chapter.chapterId));
       await importResults(api, user.token, {
         ...results(a!.questionIds, 0, 2),
         ...results(b!.questionIds, 1, 2),
@@ -51,6 +55,7 @@ test.describe('PROG-08 Unchecked topics and weak chapters', () => {
         ...results(d!.questionIds, 7, 3),
         ...results(e!.questionIds, 0, 1),
       });
+      await api.rateCard(user.token, cardOf(e!.chapterId)!, 1);
       await signIn(user);
       await stats.goto();
       await expect(stats.root).toHaveAttribute('data-state', 'user');

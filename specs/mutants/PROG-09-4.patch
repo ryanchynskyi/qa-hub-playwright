@@ -1,0 +1,14 @@
+The tab of the address is ignored.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..1292a741 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -291,7 +291,7 @@ export function Stats() {
+   const [picker, setPicker] = useState(false);
+   const signedIn = state.status === 'user';
+   const tab: Tab =
+-    params.get('tab') === 'topics' ? 'topics' : params.get('tab') === 'ach' ? 'ach' : 'overview';
++    params.get('tab') === 'topics' ? 'overview' : params.get('tab') === 'ach' ? 'ach' : 'overview';
+ 
+   const tz = progress.timeZone;
+   const history = useQuery({

@@ -1,0 +1,14 @@
+/stats shows the size of the level as the XP left.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..eaf1efcc 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -348,7 +348,7 @@ export function Stats() {
+   if (!idx || !model) return <Loading />;
+ 
+   const lvl = levelFromXp(progress.stats.totalXp);
+-  const lvlLeft = lvl.xpForNext - lvl.xpIntoLevel;
++  const lvlLeft = lvl.xpForNext;
+   const today = localDate(now, tz);
+   const thisWeek = weekOf(now, tz);
+   const streak = currentStreak(progress.stats, today, restDates(progress));

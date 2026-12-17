@@ -1,0 +1,15 @@
+Stats comes after the games in the sheet.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index eb82fbf3..d319521f 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -1081,8 +1081,8 @@ function MoreSheet({ onClose, donate }: { onClose: () => void; donate: DonateTog
+         </div>
+         <p className="sh-grp">{t.menu.groupLearn}</p>
+         {item('/course', 'courses', t.menu.courses)}
+-        {item('/stats', 'stats', t.menu.stats)}
+         {item('/games', 'games', t.game.menuGames, gamesSeen ? undefined : t.game.menuNew)}
++        {item('/stats', 'stats', t.menu.stats)}
+         {item('/leaderboard', 'leaderboard', t.menu.leaderboard)}
+         {user && (
+           <SoonDoor

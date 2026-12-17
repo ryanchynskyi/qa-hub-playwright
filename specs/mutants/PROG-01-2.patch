@@ -1,0 +1,14 @@
+Middle QA starts at level 8.
+diff --git a/packages/shared/src/engine/levels.ts b/packages/shared/src/engine/levels.ts
+index b9fde74d..e3b93183 100644
+--- a/packages/shared/src/engine/levels.ts
++++ b/packages/shared/src/engine/levels.ts
+@@ -28,7 +28,7 @@ export interface LevelInfo {
+ export const LEVEL_TITLES: readonly { from: number; title: string }[] = [
+   { from: 1, title: 'Trainee' },
+   { from: 3, title: 'Junior QA' },
+-  { from: 7, title: 'Middle QA' },
++  { from: 8, title: 'Middle QA' },
+   { from: 13, title: 'Senior QA' },
+   { from: 20, title: 'Lead QA' },
+   { from: 30, title: 'QA Architect' },

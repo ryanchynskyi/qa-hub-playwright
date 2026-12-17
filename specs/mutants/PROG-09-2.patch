@@ -1,0 +1,14 @@
+The empty page sends to the home.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..88f89de5 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -488,7 +488,7 @@ export function Stats() {
+     >
+       <h2 className="st-k">{t.stats.weak.emptyTitle}</h2>
+       <p className="st-sm">{t.stats.weak.emptyText}</p>
+-      <Link to="/quiz" className="btn" data-testid="stats-empty-quiz">
++      <Link to="/dash" className="btn" data-testid="stats-empty-quiz">
+         {t.stats.weak.emptyCta}
+       </Link>
+     </section>

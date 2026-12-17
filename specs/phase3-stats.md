@@ -57,6 +57,9 @@ Checked against the app's code (cbe39410). These win over the rest of the plan.
   as toasts.spec.ts does, and no `@responsive` tag. Step 1: `shell.sheetLinks` 0 is `nav-courses`, 1
   is `nav-stats`. Step 4: a full load of /stats in the same page has a `default` history key only in a
   fresh tab: use `context.newPage()` and `new StatsPage(newPage)`.
+- 5.1: rate every card of the topic, not half of them: with half the mean equals the quiz share.
+- 6.2: chapter E also gets a recall rating of 1. Without it the app drops a chapter with one answer
+  earlier, and the rule "2+ quiz answers" is not tested.
 - 8.1: the rows count equals `counter` `data-total`, not 16 written by hand.
 
 **Reported, not asserted** (the app differs, or the requirement is silent): medals on /stats use
