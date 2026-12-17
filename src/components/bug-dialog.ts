@@ -14,6 +14,8 @@ export class BugDialog {
   readonly images: Locator;
   readonly submit: Locator;
   readonly close: Locator;
+  /** The element in focus, if it is inside the dialog. */
+  readonly focused: Locator;
   readonly sent: Locator;
   readonly error: Locator;
 
@@ -29,6 +31,7 @@ export class BugDialog {
     this.images = page.getByTestId('bug-image');
     this.submit = page.getByTestId('bug-submit');
     this.close = page.getByTestId('bug-close');
+    this.focused = this.dialog.locator(':focus');
     this.sent = page.getByTestId('bug-sent');
     this.error = page.getByTestId('bug-error');
   }

@@ -11,6 +11,8 @@ export class FeedbackDialog {
   readonly submit: Locator;
   readonly thanks: Locator;
   readonly close: Locator;
+  /** The element in focus, if it is inside the dialog. */
+  readonly focused: Locator;
 
   constructor(
     readonly page: Page,
@@ -23,6 +25,7 @@ export class FeedbackDialog {
     this.submit = page.getByTestId('feedback-submit');
     this.thanks = page.getByTestId('feedback-thanks');
     this.close = page.getByTestId('feedback-close');
+    this.focused = this.form.locator(':focus');
   }
 
   /** Where focus returns when the dialog closes: `nav-feedback` is gone with its menu by then. */
