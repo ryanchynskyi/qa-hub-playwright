@@ -1,0 +1,15 @@
+The buttons of the course panel are 36 px high.
+diff --git a/apps/web/src/styles/app-course-steps.css b/apps/web/src/styles/app-course-steps.css
+index 0aeed904..25428163 100644
+--- a/apps/web/src/styles/app-course-steps.css
++++ b/apps/web/src/styles/app-course-steps.css
+@@ -362,7 +362,8 @@
+ }
+ .course-foot .btn {
+   min-width: 0;
+-  min-height: var(--h-bar);
++  height: 36px;
++  min-height: 36px;
+   overflow: hidden;
+   text-align: center;
+ }

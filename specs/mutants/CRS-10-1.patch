@@ -1,0 +1,28 @@
+The API course lists every chapter of its topic, in the topic's order.
+diff --git a/packages/shared/src/course.ts b/packages/shared/src/course.ts
+index 0a88a899..098e3f0c 100644
+--- a/packages/shared/src/course.ts
++++ b/packages/shared/src/course.ts
+@@ -30,21 +30,7 @@ export const COURSES = {
+   api: {
+     slug: 'api',
+     topicId: 'api',
+-    chapterIds: [
+-      'api-cs',
+-      'api-anatomy',
+-      'api-methods',
+-      'api-status',
+-      'api-headers',
+-      'api-auth',
+-      'api-design',
+-      'api-contracts',
+-      'api-testdesign',
+-      'api-checklist',
+-      'api-security',
+-      'api-perf',
+-      'api-bugs',
+-    ],
++    chapterIds: null,
+     codeLabel: '',
+     base: '/course/api',
+   },

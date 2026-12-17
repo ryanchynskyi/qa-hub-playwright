@@ -1,0 +1,13 @@
+The scope switch of the profile does nothing.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..b8236ad6 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -372,7 +372,6 @@ function FocusScopeSetting() {
+     : [];
+   const choose = (scope: 'focus' | 'all') => {
+     if (scope === state.scope) return;
+-    setFocusScope(scope);
+     track('focus_scope', { scope });
+   };
+   return (

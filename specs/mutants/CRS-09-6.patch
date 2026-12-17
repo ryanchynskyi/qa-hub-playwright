@@ -1,0 +1,14 @@
+Course records bring XP of their own.
+diff --git a/apps/api/src/progress/service.ts b/apps/api/src/progress/service.ts
+index 568be18b..de27b480 100644
+--- a/apps/api/src/progress/service.ts
++++ b/apps/api/src/progress/service.ts
+@@ -1899,7 +1899,7 @@ export class ProgressService {
+         tasksXp,
+         alreadyImported: imported._sum.amount ?? 0,
+       });
+-      const xpGained = grants.reduce((n, g) => n + g.amount, 0);
++      const xpGained = grants.reduce((n, g) => n + g.amount, 0) + (p.courses ? 5 : 0);
+       const { stats } = player;
+       if (xpGained) {
+         await tx.userStats.update({

@@ -1,0 +1,14 @@
+Enter on the summary does nothing.
+diff --git a/apps/web/src/views/CourseDone.tsx b/apps/web/src/views/CourseDone.tsx
+index bd2674a5..9b32e8d5 100644
+--- a/apps/web/src/views/CourseDone.tsx
++++ b/apps/web/src/views/CourseDone.tsx
+@@ -55,7 +55,7 @@ function DoneView({ summary }: { summary: DoneSummary }) {
+   useKeydown((e) => {
+     if (e.key !== 'Enter' || compact) return;
+     if (e.target instanceof HTMLElement && e.target.closest('a, button')) return;
+-    void navigate('/recall');
++    void navigate;
+   });
+ 
+   const stamp = xp > 0 && (

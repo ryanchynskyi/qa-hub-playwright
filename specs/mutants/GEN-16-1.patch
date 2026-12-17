@@ -1,0 +1,15 @@
+A second yellow button stands at the end of the landing.
+diff --git a/apps/web/src/views/GuestHome.tsx b/apps/web/src/views/GuestHome.tsx
+index 61832df0..b8d0f777 100644
+--- a/apps/web/src/views/GuestHome.tsx
++++ b/apps/web/src/views/GuestHome.tsx
+@@ -134,6 +134,9 @@ export function GuestHome() {
+       </section>
+ 
+       <div className="ln-endwrap">
++        <Link to={FIRST_RUN_TARGET} data-testid="guest-home-start">
++          {g.start}
++        </Link>
+         <AuthorCard />
+       </div>
+     </div>

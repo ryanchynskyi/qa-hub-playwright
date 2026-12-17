@@ -1,0 +1,14 @@
+The phone progress line of an article counts every step.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..9e06ee7a 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -77,7 +77,7 @@ function ProgressLine({
+ }) {
+   const all = chapter.steps;
+   const articles = all.filter((s) => s.kind === 'article');
+-  const phoneList = step.kind === 'article' ? articles : all;
++  const phoneList = step.kind === 'article' ? all : all;
+   const list = compact ? phoneList : all;
+   const i = list.findIndex((s) => s.key === step.key) + 1;
+   return (

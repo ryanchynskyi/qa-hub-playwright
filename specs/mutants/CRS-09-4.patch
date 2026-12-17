@@ -1,0 +1,14 @@
+A skipped question of a guest arrives as a wrong answer.
+diff --git a/apps/api/src/progress/service.ts b/apps/api/src/progress/service.ts
+index 568be18b..ff7f21e6 100644
+--- a/apps/api/src/progress/service.ts
++++ b/apps/api/src/progress/service.ts
+@@ -1980,7 +1980,7 @@ export class ProgressService {
+               kind: 'question' as const,
+               itemId,
+               lastResult: q.lastResult,
+-              skipped: q.skipped ?? false,
++              skipped: false,
+               at: at(),
+             })),
+             ...Object.entries(c.cards).map(([itemId, t]) => ({
