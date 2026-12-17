@@ -1,0 +1,14 @@
+The quick preset takes random questions.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..a30fc2a7 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -464,7 +464,7 @@ function SetupView({
+       n: Math.min(QUICK_PRESET, levelPool.length),
+       label: t.quiz.presetShort.quick,
+       // The default run (owner, AD 2026-11-15): mistakes have their own «Помилки · N» chip.
+-      ids: () => pickIds(levelPool, progress.questions).slice(0, QUICK_PRESET),
++      ids: () => shuffled(levelPool).map((q) => q.id).slice(0, QUICK_PRESET),
+     },
+     {
+       key: 'weak',

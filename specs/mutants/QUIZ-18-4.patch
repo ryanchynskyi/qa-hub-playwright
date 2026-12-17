@@ -1,0 +1,14 @@
+A guest is a new rater on every call.
+diff --git a/apps/web/src/lib/question-ratings.ts b/apps/web/src/lib/question-ratings.ts
+index f2eb3aec..1e371e56 100644
+--- a/apps/web/src/lib/question-ratings.ts
++++ b/apps/web/src/lib/question-ratings.ts
+@@ -17,7 +17,7 @@ export type AllRatings = Record<string, MyRatings>;
+ 
+ const GUEST = 'guest';
+ /** The rater the thumbs show: the signed-in account, or this browser's guest. */
+-export const raterKey = (userId?: string) => userId ?? GUEST;
++export const raterKey = (userId?: string) => userId ?? randomUuid();
+ 
+ const votesOf = (raw: unknown): MyRatings =>
+   raw && typeof raw === 'object'

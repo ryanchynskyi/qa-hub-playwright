@@ -1,0 +1,14 @@
+The history mixes the runs of every section.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..0fa7ab24 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -504,7 +504,7 @@ function SetupView({
+   // A count larger than the filtered pool shows as "all"; the stored choice comes back with more questions.
+   const tooMany = setup.count > pool.length;
+   const shownCount = tooMany ? 0 : setup.count;
+-  const attempts = (progress.attempts[section.id] ?? []).slice(0, 3);
++  const attempts = Object.values(progress.attempts).flat().slice(0, 3);
+   // The phone row draws up to four bars, oldest left (the store keeps the newest first).
+   const recent = (progress.attempts[section.id] ?? []).slice(0, 4).reverse();
+   const [filtersOpen, setFiltersOpen] = useState(false);

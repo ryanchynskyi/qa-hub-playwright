@@ -1,0 +1,14 @@
+The chapter filter is ignored.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..fd4faddf 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -451,7 +451,7 @@ function SetupView({
+   const groups = [...new Set(questions.map((q) => q.group))];
+   const selected = new Set(setup.groups ?? groups);
+   const allGroups = !setup.groups || selected.size === groups.length;
+-  const pool = levelPool.filter((q) => selected.has(q.group));
++  const pool = levelPool;
+   // Tiles and presets count the level-filtered pool; the start button also follows chapters.
+   const weak = levelPool.filter((q) => progress.questions[q.id]?.lastResult === 0);
+   const passed = levelPool.filter((q) => progress.questions[q.id]?.lastResult === 1).length;
