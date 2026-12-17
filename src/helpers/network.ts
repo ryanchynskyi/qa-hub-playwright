@@ -63,12 +63,12 @@ export async function serveAppAt(page: Page, origin: string): Promise<void> {
 }
 
 /**
- * URLs this page asks a third party for (`umami.is`) from now on. They get an empty answer here, so
- * nothing leaves the machine.
+ * URLs this page, or a tab it opens, asks a third party for (`umami.is`) from now on. They get an
+ * empty answer here, so nothing leaves the machine.
  */
 export async function interceptHost(page: Page, host: string): Promise<string[]> {
   const urls: string[] = [];
-  await page.route(
+  await page.context().route(
     ({ hostname }) => hostname === host || hostname.endsWith(`.${host}`),
     (route) => {
       urls.push(route.request().url());

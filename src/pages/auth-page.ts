@@ -18,6 +18,8 @@ export class AuthPage {
   /** A return from Google with an error (`google_*` in `data-key`): closable, never the red block. */
   readonly notice: Locator;
   readonly noticeClose: Locator;
+  /** The link to the other form; the provider list is already there when it is used. */
+  readonly switch: Locator;
 
   constructor(readonly page: Page) {
     this.name = page.getByTestId('auth-name');
@@ -30,6 +32,7 @@ export class AuthPage {
     this.or = page.getByTestId('auth-or');
     this.notice = page.getByTestId('auth-notice');
     this.noticeClose = page.getByTestId('auth-notice-close');
+    this.switch = page.getByTestId('auth-switch');
   }
 
   /** `next`: where the app goes after signing in (`?next=`). */

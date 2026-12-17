@@ -12,9 +12,11 @@ export function newNonce(): { nonce: string; nonceHash: string } {
 
 /** This page's app runs against an API without a Google provider; the e2e API always has one. */
 export async function withoutGoogle(page: Page): Promise<void> {
-  await page.route(`${env.apiURL}auth/providers`, (route) =>
-    route.fulfill({ json: { google: false } }),
-  );
+  await page.route(`${env.apiURL}auth/providers`, async (route) => {
+    const response = await route.fetch();
+    const json = { ...((await response.json()) as object), google: false };
+    await route.fulfill({ response, json });
+  });
 }
 
 /**

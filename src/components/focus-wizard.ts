@@ -72,17 +72,23 @@ export class FocusWizard {
     await expect(this.step).toHaveAttribute('data-value', '2');
   }
 
-  /**
-   * From the guest home: the first run (5 questions, all skipped), then `first-run-setup` on its
-   * results. The wizard opens only this way: the app keeps it in memory, not in storage.
-   */
-  async openAfterFirstRun(quiz: QuizPage): Promise<void> {
+  /** From the guest home: the first run (5 questions, all skipped), up to its results. */
+  async finishFirstRun(quiz: QuizPage): Promise<void> {
     await this.homeStart.click();
     await expect(quiz.progress).toHaveAttribute('data-total', '5');
     for (let i = 0; i < 5; i++) {
       await quiz.skipQuestion();
       await quiz.goNext();
     }
+    await expect(this.firstRunSetup).toBeVisible();
+  }
+
+  /**
+   * The first run, then `first-run-setup` on its results. The wizard opens only this way: the app
+   * keeps it in memory, not in storage.
+   */
+  async openAfterFirstRun(quiz: QuizPage): Promise<void> {
+    await this.finishFirstRun(quiz);
     await this.firstRunSetup.click();
     await expect(this.step).toBeVisible();
   }

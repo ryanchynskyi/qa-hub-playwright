@@ -10,6 +10,8 @@ export class ProfilePage {
   readonly name: Locator;
   readonly stats: Locator;
   readonly xp: Locator;
+  readonly streak: Locator;
+  readonly streakBest: Locator;
   readonly guestNote: Locator;
   /** The settings card; signed in only, filled once GET /me/account answered. */
   readonly settings: Locator;
@@ -51,6 +53,8 @@ export class ProfilePage {
     this.name = page.getByTestId('profile-name');
     this.stats = page.getByTestId('profile-stats');
     this.xp = page.getByTestId('profile-xp');
+    this.streak = page.getByTestId('profile-streak');
+    this.streakBest = page.getByTestId('profile-streak-best');
     this.guestNote = page.getByTestId('profile-guest-note');
     this.settings = page.getByTestId('profile-settings');
     this.created = page.getByTestId('profile-created');
