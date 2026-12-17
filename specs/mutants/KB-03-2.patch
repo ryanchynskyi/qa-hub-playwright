@@ -1,0 +1,14 @@
+The quiz link opens the whole section.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..b1f1b26b 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -942,7 +942,7 @@ function ChapterView({
+   };
+ 
+   const topicName = idx.topicName.get(chapter.topicId);
+-  const quizHref = quiz.sectionId ? `/quiz/${quiz.sectionId}?ch=${chapter.id}` : null;
++  const quizHref = quiz.sectionId ? `/quiz/${quiz.sectionId}` : null;
+   const lastArticle = data.articles.length - 1;
+   return (
+     <div className="kbch" data-testid="chapter" data-key={chapter.id} data-topic={chapter.topicId}>

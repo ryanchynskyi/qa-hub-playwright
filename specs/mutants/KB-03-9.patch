@@ -1,0 +1,14 @@
+A chapter without questions shows "0 of 0" tests.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..6ce8d160 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -959,7 +959,7 @@ function ChapterView({
+           <span data-testid="kb-article-count" data-value={data.articles.length}>
+             {t.kb.articles(data.articles.length)}
+           </span>
+-          {quiz.n > 0 && (
++          {quiz.n >= 0 && (
+             <>
+               {' · '}
+               <span data-testid="kb-chapter-tests-stat" data-value={quiz.y} data-total={quiz.n}>

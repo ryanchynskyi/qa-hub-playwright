@@ -1,0 +1,14 @@
+A match in the title does not rank first.
+diff --git a/apps/api/src/routes/kb.ts b/apps/api/src/routes/kb.ts
+index 6bb29889..524ea07b 100644
+--- a/apps/api/src/routes/kb.ts
++++ b/apps/api/src/routes/kb.ts
+@@ -50,7 +50,7 @@ function rank(rows: SearchRow[], query: string, words: string[], limit: number):
+     .map((r) => {
+       const title = normalizeSearch(r.title);
+       const score =
+-        words.filter((w) => title.includes(w)).length * 10 +
++        words.filter((w) => title.includes(w)).length * 0 +
+         (normalizeSearch(r.chapterTitle).includes(query) ? 5 : 0);
+       return { r, score };
+     })

@@ -1,0 +1,13 @@
+The sheet stays open after a pick.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..bb0c2931 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -601,7 +601,6 @@ function ChapterSheet({
+       data-testid="kb-picker-chapter"
+       data-key={ch.id}
+       aria-current={ch.id === current ? 'page' : undefined}
+-      onClick={onClose}
+     >
+       {n !== undefined && <span className="kbp-n">{num(n)}</span>}
+       <span className="kbp-t">

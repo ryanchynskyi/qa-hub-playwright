@@ -1,0 +1,14 @@
+Back from the search does nothing.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..7c00189b 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -135,7 +135,7 @@ export function KnowledgeBase() {
+         open={pickerOpen}
+         setOpen={setPickerOpen}
+         searching={searching}
+-        onBack={clear}
++        onBack={() => {}}
+         searchOpen={searchOpen || query !== ''}
+         onSearch={() => {
+           if (searchOpen || query !== '') {

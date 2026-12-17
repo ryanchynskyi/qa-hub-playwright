@@ -1,0 +1,14 @@
+A chapter without cards offers recall.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..846c311f 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -1118,7 +1118,7 @@ function ChapterView({
+         )}
+         {chapter.topicId === 'sql' && <SqlCard place="kb" />}
+         <div className="kbend-links">
+-          {cards > 0 && (
++          {cards >= 0 && (
+             <Link
+               to={`/recall/ch/${chapter.id}`}
+               data-testid="kb-chapter-recall"

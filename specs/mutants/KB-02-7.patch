@@ -1,0 +1,14 @@
+The opened search field has no focus.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..35be139d 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -123,7 +123,7 @@ export function KnowledgeBase() {
+         query={query}
+         onChange={(q) => setSearch({ q, at: pathname })}
+         onClear={clear}
+-        focusOnMount={narrow && searchOpen}
++        focusOnMount={false}
+       />
+     ) : null;
+   return (

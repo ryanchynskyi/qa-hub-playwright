@@ -1,0 +1,14 @@
+The sidebar misses the first chapter of the topic.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..478b766b 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -158,7 +158,7 @@ export function KnowledgeBase() {
+               data-key={tp.id}
+             >
+               <summary data-testid="kb-topic-summary">{tp.name}</summary>
+-              {(idx.chaptersByTopic.get(tp.id) ?? []).map((ch) => (
++              {(idx.chaptersByTopic.get(tp.id) ?? []).slice(1).map((ch) => (
+                 <Link
+                   key={ch.id}
+                   to={`/kb/${tp.id}/${ch.id}`}

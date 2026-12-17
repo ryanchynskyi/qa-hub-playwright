@@ -1,0 +1,14 @@
+The closed sheet does not return the focus.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..703b7f46 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -575,7 +575,7 @@ function ChapterSheet({
+   useEffect(() => {
+     const opener = document.activeElement as HTMLElement | null;
+     panel.current?.focus();
+-    return () => opener?.focus({ preventScroll: true });
++    return () => void opener;
+   }, []);
+   // Long topics (API has 19 chapters): bring the current one into view.
+   useEffect(() => {

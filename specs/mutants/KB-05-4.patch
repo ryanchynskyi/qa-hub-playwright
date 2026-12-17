@@ -1,0 +1,14 @@
+The search returns 50 hits by default.
+diff --git a/packages/shared/src/api.schema.ts b/packages/shared/src/api.schema.ts
+index 515b79ea..c028b84b 100644
+--- a/packages/shared/src/api.schema.ts
++++ b/packages/shared/src/api.schema.ts
+@@ -28,7 +28,7 @@ export type CheckAnswerRequest = z.infer<typeof checkAnswerSchema>;
+ 
+ export const searchQuerySchema = z.object({
+   q: z.string().trim().min(2).max(100),
+-  limit: z.coerce.number().int().min(1).max(50).default(40),
++  limit: z.coerce.number().int().min(1).max(50).default(50),
+ });
+ 
+ const email = z

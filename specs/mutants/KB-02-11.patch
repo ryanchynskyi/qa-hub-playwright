@@ -1,0 +1,14 @@
+The sheet search sees only the current topic.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..308f8d15 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -586,7 +586,7 @@ function ChapterSheet({
+   }, [view]);
+ 
+   const hits = searching
+-    ? idx.catalog.chapters.filter((ch) =>
++    ? (idx.chaptersByTopic.get(currentTopic ?? '') ?? []).filter((ch) =>
+         matchesAll(
+           `${ch.title} ${ch.subtitle ?? ''} ${idx.topicName.get(ch.topicId) ?? ''}`,
+           words,

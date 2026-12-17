@@ -1,0 +1,13 @@
+The cross of the search field keeps the query.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..1b9311e9 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -240,7 +240,6 @@ function SearchField({
+             data-testid="kb-search-clear"
+             aria-label={t.kb.searchClear}
+             onClick={() => {
+-              onClear();
+               box.current?.focus();
+             }}
+           >

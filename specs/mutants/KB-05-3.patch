@@ -1,0 +1,14 @@
+The search is case-sensitive.
+diff --git a/apps/api/src/lib/text.ts b/apps/api/src/lib/text.ts
+index 56cbc218..3a441324 100644
+--- a/apps/api/src/lib/text.ts
++++ b/apps/api/src/lib/text.ts
+@@ -39,7 +39,7 @@ export function htmlToText(html: string): string {
+  * finds «з’єднання». Applied to both the query and the indexed text; never to stored content.
+  */
+ export function normalizeSearch(s: string): string {
+-  return s.replace(/[ʼ’‘ʹ`´′ˈ]/g, "'").toLowerCase();
++  return s.replace(/[ʼ’‘ʹ`´′ˈ]/g, "'");
+ }
+ 
+ /** ~170 chars of `text` around the first occurrence of `word`, like the legacy search. */

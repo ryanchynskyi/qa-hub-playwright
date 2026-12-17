@@ -74,7 +74,8 @@ test.describe('GEN-09 XP and level toasts on a phone', () => {
       // 2. Answer: both toasts are added in one pass, so the level toast anchors the absence
       await quiz.answerCorrectly(api);
       await expect(shell.toasts('level')).toBeVisible();
-      await expect(shell.toasts('xp')).toHaveCount(0);
+      // A toast leaves by itself after 4 s: the default wait would outlive a wrong one.
+      await expect(shell.toasts('xp')).toHaveCount(0, { timeout: 1000 });
     },
   );
 });

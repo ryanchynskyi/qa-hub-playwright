@@ -1,0 +1,13 @@
+"All chapters" of an empty search does not open the sheet.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..39edb609 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -191,7 +191,6 @@ export function KnowledgeBase() {
+               q={debounced}
+               onAllChapters={() => {
+                 clear();
+-                if (narrow) setPickerOpen(true);
+               }}
+             />
+           ) : chapter ? (
