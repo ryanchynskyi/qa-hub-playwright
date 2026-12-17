@@ -1,14 +1,14 @@
-The totals count only the votes of accounts.
+The totals count votes as questions.
 diff --git a/apps/api/src/routes/question-ratings.ts b/apps/api/src/routes/question-ratings.ts
-index d5a5e909..a15e8e03 100644
+index d5a5e909..c1fc311c 100644
 --- a/apps/api/src/routes/question-ratings.ts
 +++ b/apps/api/src/routes/question-ratings.ts
-@@ -69,7 +69,7 @@ export const questionRatingRoutes: FastifyPluginAsync = async (app) => {
+@@ -68,7 +68,7 @@ export const questionRatingRoutes: FastifyPluginAsync = async (app) => {
+         app.db.$queryRaw<{ up: number; down: number; questions: number }[]>`
            SELECT count(*) FILTER (WHERE value = 1)::int AS up,
                   count(*) FILTER (WHERE value = -1)::int AS down,
-                  count(DISTINCT "questionId")::int AS questions
--          FROM "QuestionRating"`,
-+          FROM "QuestionRating" WHERE "guestId" IS NULL`,
+-                 count(DISTINCT "questionId")::int AS questions
++                 count(*)::int AS questions
+           FROM "QuestionRating"`,
          app.db.$queryRaw<(Omit<AdminQuestionRatingItem, 'lastAt'> & { lastAt: Date })[]>`
            SELECT q.id AS "questionId", q."sectionId", q."chapterId", q.level::text AS level, q.text,
-                  count(*) FILTER (WHERE r.value = 1)::int AS up,
