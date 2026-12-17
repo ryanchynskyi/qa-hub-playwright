@@ -1,0 +1,14 @@
+An empty pool can be started.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..c071f241 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -936,7 +936,7 @@ function SetupView({
+         className="qz-p"
+         data-testid="quiz-start"
+         data-value={total}
+-        disabled={!total}
++        disabled={false}
+         onClick={() => {
+           if (activePreset) return onStart(activePreset.ids());
+           const ids = pickIds(pool, progress.questions);

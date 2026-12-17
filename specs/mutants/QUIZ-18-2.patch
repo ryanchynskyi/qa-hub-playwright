@@ -1,0 +1,14 @@
+A second click does not withdraw the vote.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..416432d6 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -1269,7 +1269,7 @@ function QuestionRating({ questionId }: { questionId: string }) {
+   const [pending, setPending] = useState(false);
+ 
+   const rate = (value: RatingValue) => {
+-    const next = vote === value ? null : value;
++    const next = value;
+     setFailed(false);
+     setPending(true);
+     track('question_rate', { value: next ?? 'none' });

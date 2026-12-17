@@ -1,0 +1,14 @@
+The weak preset starts any questions.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..17fbae29 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -472,7 +472,7 @@ function SetupView({
+       dataKey: undefined,
+       n: weak.length,
+       label: t.quiz.presetShort.weak,
+-      ids: () => shuffled(weak).map((q) => q.id),
++      ids: () => shuffled(levelPool).map((q) => q.id),
+     },
+     {
+       key: 'new',

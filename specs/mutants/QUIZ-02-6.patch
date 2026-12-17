@@ -1,0 +1,14 @@
+The filters are open on every visit.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..05533747 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -507,7 +507,7 @@ function SetupView({
+   const attempts = (progress.attempts[section.id] ?? []).slice(0, 3);
+   // The phone row draws up to four bars, oldest left (the store keeps the newest first).
+   const recent = (progress.attempts[section.id] ?? []).slice(0, 4).reverse();
+-  const [filtersOpen, setFiltersOpen] = useState(false);
++  const [filtersOpen, setFiltersOpen] = useState(true);
+ 
+   const toggleGroup = (g: string) => {
+     if (allGroups) return change({ groups: [g] });

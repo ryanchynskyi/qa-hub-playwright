@@ -1,0 +1,16 @@
+After a failed save the thumbs stay disabled.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..f34603b1 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -1276,8 +1276,8 @@ function QuestionRating({ questionId }: { questionId: string }) {
+     rateQuestion(owner, questionId, next, (id, v) =>
+       api.rateQuestion(id, v, userId ? undefined : raterId()),
+     )
+-      .catch(() => setFailed(true))
+-      .finally(() => setPending(false));
++      .then(() => setPending(false))
++      .catch(() => setFailed(true));
+   };
+   const btn = (value: RatingValue, label: string) => (
+     <button

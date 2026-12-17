@@ -1,0 +1,14 @@
+On a phone the presets stay on screen beside the open filters.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..0a468527 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -1005,7 +1005,7 @@ function SetupView({
+               {menuEl}
+             </div>
+           </div>
+-          {!filtersOpen && (
++          {(
+             <div className="qs4-md">
+               <div className="qz-k">{t.quiz.whichQuestions}</div>
+               {cardsEl}

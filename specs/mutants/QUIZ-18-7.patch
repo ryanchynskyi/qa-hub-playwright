@@ -1,0 +1,14 @@
+A withdrawal is sent as a vote.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..9f35f61e 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -1274,7 +1274,7 @@ function QuestionRating({ questionId }: { questionId: string }) {
+     setPending(true);
+     track('question_rate', { value: next ?? 'none' });
+     rateQuestion(owner, questionId, next, (id, v) =>
+-      api.rateQuestion(id, v, userId ? undefined : raterId()),
++      api.rateQuestion(id, v ?? value, userId ? undefined : raterId()),
+     )
+       .catch(() => setFailed(true))
+       .finally(() => setPending(false));

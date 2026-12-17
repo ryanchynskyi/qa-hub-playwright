@@ -1,0 +1,16 @@
+The wipe needs no account.
+diff --git a/apps/api/src/routes/me.ts b/apps/api/src/routes/me.ts
+index 9cd6fa6f..e6dd37cb 100644
+--- a/apps/api/src/routes/me.ts
++++ b/apps/api/src/routes/me.ts
+@@ -81,8 +81,8 @@ export const meRoutes: FastifyPluginAsync = async (app) => {
+   );
+ 
+   app.post<{ Params: { id: string } }>('/me/sections/:id/reset', limited, async (req, reply) => {
+-    const userId = await app.requireUser(req);
+-    await app.progress.resetSection(userId, req.params.id);
++    const userId = await app.requireUser(req).catch(() => null);
++    if (userId) await app.progress.resetSection(userId, req.params.id);
+     return reply.code(204).send();
+   });
+ };

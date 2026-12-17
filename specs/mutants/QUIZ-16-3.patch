@@ -1,0 +1,13 @@
+A wipe leaves the history of a guest.
+diff --git a/apps/web/src/progress/guest-store.ts b/apps/web/src/progress/guest-store.ts
+index 5ec23313..455a2466 100644
+--- a/apps/web/src/progress/guest-store.ts
++++ b/apps/web/src/progress/guest-store.ts
+@@ -513,7 +513,6 @@ export class GuestStore implements ProgressRepo {
+       delete questions[id];
+     }
+     const attempts = { ...this.state.attempts };
+-    delete attempts[sectionId];
+     this.commit({ ...this.state, questions, attempts, cleared });
+   }
+ 

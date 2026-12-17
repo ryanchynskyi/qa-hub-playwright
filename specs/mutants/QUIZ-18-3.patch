@@ -1,0 +1,14 @@
+The vote is forgotten on a reload.
+diff --git a/apps/web/src/lib/question-ratings.ts b/apps/web/src/lib/question-ratings.ts
+index f2eb3aec..23a4874b 100644
+--- a/apps/web/src/lib/question-ratings.ts
++++ b/apps/web/src/lib/question-ratings.ts
+@@ -41,7 +41,7 @@ export function readRatings(): AllRatings {
+ 
+ function writeRatings(r: AllRatings) {
+   try {
+-    localStorage.setItem(MY_RATINGS_KEY, JSON.stringify(r));
++    void JSON.stringify(r);
+   } catch {
+     // No storage: the vote still counts, it just is not remembered after a reload.
+   }
