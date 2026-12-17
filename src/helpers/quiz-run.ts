@@ -17,6 +17,10 @@ export const readSavedRun = (page: Page, sectionId: string): Promise<SavedRun | 
     return raw === null ? null : (JSON.parse(raw) as SavedRun);
   }, KEY + sectionId);
 
+/** The questions of the saved run, sorted: which ones it holds, not their order. Empty without a run. */
+export const savedRunIds = async (page: Page, sectionId: string): Promise<string[]> =>
+  [...((await readSavedRun(page, sectionId))?.ids ?? [])].sort();
+
 /**
  * Saves a run that started `ageMs` ago, for states a test cannot wait for (6 hours) or reach
  * between two clicks. The page must be on the app's origin; the caller reloads.
