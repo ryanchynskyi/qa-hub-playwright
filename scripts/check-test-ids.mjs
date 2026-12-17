@@ -40,7 +40,8 @@ for (const block of readFileSync(catalogFile, 'utf8').split(/\r?\n\s*\r?\n/)) {
       prose.push(line);
       continue;
     }
-    const own = ids(line.split('|')[1]);
+    // An escaped pipe is a list of states inside the cell, not the end of it.
+    const own = ids(line.split(/(?<!\\)\|/)[1]);
     for (const id of own) catalog.add(id);
     for (const id of ids(line)) if (own.some((o) => id.startsWith(`${o}-`))) catalog.add(id);
   }
