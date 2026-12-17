@@ -129,6 +129,7 @@ const result = spawnSync(
   ],
   {
     cwd: dir,
+    windowsHide: true, // no console window on the user's desktop
     stdio: [openSync(resolve(briefFile), 'r'), openSync(logFile, 'w'), openSync(logFile, 'a')],
   },
 );

@@ -185,11 +185,19 @@ async function ensureDatabaseServer() {
   // it keeps running after this stack stops. `detached` alone is not enough on Windows: whoever
   // stops the stack with `taskkill /T` (mutate.mjs, Playwright) kills by parent PID and takes the
   // database along. A launcher that exits at once leaves it without a living parent.
+  // On Windows a detached process has no console, so postgres.exe would open a visible one of its
+  // own. The detached wrapper starts the server with a hidden console, which postgres.exe inherits.
   log(`database: starting the embedded Postgres on :${DB_PORT}`);
+  const wrapper = `
+    require('node:child_process').spawn(
+      process.execPath,
+      ['--import', 'tsx', 'scripts/dev-db.ts'],
+      { stdio: 'ignore', windowsHide: true },
+    );`;
   const launcher = `
     const db = require('node:child_process').spawn(
       process.execPath,
-      ['--import', 'tsx', 'scripts/dev-db.ts'],
+      ['-e', ${JSON.stringify(wrapper)}],
       { detached: true, stdio: 'ignore', windowsHide: true },
     );
     db.unref();
