@@ -3,7 +3,15 @@
 import { expect, test } from '../../src/fixtures';
 import type { Question } from '../../src/api/schemas';
 import { readSavedRun, savedRunIds } from '../../src/helpers/quiz-run';
-import { findSection, groupsOf, sortedIds, type QuestionGroup } from '../../src/helpers/quiz-setup';
+import {
+  findSection,
+  groupsOf,
+  narrowLevel,
+  ofLevel,
+  recordAnswer,
+  sortedIds,
+  type QuestionGroup,
+} from '../../src/helpers/quiz-setup';
 
 /** Answers of each question of the group before the run: 3 never, 2 once, the rest twice. */
 const ARRANGED_ATTEMPTS = [0, 0, 0, 1, 1, 2, 2, 2, 2];
@@ -44,6 +52,32 @@ test.describe('QUIZ-05: order of a new run', () => {
         )
         .toEqual(tiers);
       expect(await savedRunIds(page, sectionId)).toEqual(sortedIds(group.questions));
+    },
+  );
+
+  // The default start of the screen picks its questions by itself, not through the filters.
+  test(
+    'the quick preset takes the never-answered questions of the chosen level first',
+    { tag: ['@REQ-QUIZ-05', '@REQ-QUIZ-04'] },
+    async ({ page, quiz, api, catalog, user, signIn }) => {
+      // 1. Fresh user, a level of 11 to 19 questions with only 10 of them never answered
+      const { sectionId, questions, found: level } = await findSection(api, catalog, narrowLevel);
+      const pool = ofLevel(questions, level);
+      for (const q of pool.slice(10)) await recordAnswer(api, user.token, q.id, 'skipped');
+
+      // 2. Choose the level, then the quick preset: it keeps the level
+      await signIn(user);
+      await quiz.goto(sectionId);
+      await quiz.openFilters();
+      await quiz.level(level).click();
+      await quiz.closeFilters();
+      await quiz.preset('quick').click();
+      await expect(quiz.preset('quick')).toHaveAttribute('data-state', 'on');
+      await expect(quiz.start).toHaveAttribute('data-value', '10');
+
+      // 3. Start: exactly the 10 never-answered ones
+      await quiz.start.click();
+      await expect.poll(() => savedRunIds(page, sectionId)).toEqual(sortedIds(pool.slice(0, 10)));
     },
   );
 });

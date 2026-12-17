@@ -1,13 +1,8 @@
 // spec: specs/phase3-quiz-setup.md
 // seed: tests/seed.spec.ts
 import { expect, test } from '../../src/fixtures';
-import type { Question } from '../../src/api/schemas';
 import { savedRunIds } from '../../src/helpers/quiz-run';
-import { findSection, recordAnswer, sortedIds } from '../../src/helpers/quiz-setup';
-
-/** Past both counts of the setup screen (10, 20). */
-const moreThanTwenty = (questions: Question[]): Question[] | undefined =>
-  questions.length > 20 ? questions : undefined;
+import { findSection, moreThanTwenty, recordAnswer, sortedIds } from '../../src/helpers/quiz-setup';
 
 test.describe('QUIZ-04: presets', () => {
   test(

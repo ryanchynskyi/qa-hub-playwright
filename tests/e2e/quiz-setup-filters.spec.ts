@@ -3,27 +3,25 @@
 import { expect, test } from '../../src/fixtures';
 import { QuestionLevel, type Question } from '../../src/api/schemas';
 import { savedRunIds } from '../../src/helpers/quiz-run';
-import { findSection, groupsOf, sortedIds, type QuestionGroup } from '../../src/helpers/quiz-setup';
-
-const ofLevel = (questions: Question[], level: QuestionLevel): Question[] =>
-  questions.filter((q) => q.level === level);
-
-/** A level with more than 10 and fewer than 20 questions: 10 fits it, 20 does not. */
-const narrowLevel = (questions: Question[]): QuestionLevel | undefined =>
-  QuestionLevel.options.find((level) => {
-    const { length } = ofLevel(questions, level);
-    return length > 10 && length < 20;
-  });
-
-/** Both counts of the setup screen (10, 20) fit. */
-const moreThanTwenty = (questions: Question[]): Question[] | undefined =>
-  questions.length > 20 ? questions : undefined;
+import {
+  findSection,
+  groupsOf,
+  moreThanTwenty,
+  narrowLevel,
+  ofLevel,
+  sortedIds,
+  type QuestionGroup,
+} from '../../src/helpers/quiz-setup';
 
 /** The groups of a section that has more than two. */
 const manyGroups = (questions: Question[]): QuestionGroup[] | undefined => {
   const groups = groupsOf(questions);
   return groups.length > 2 ? groups : undefined;
 };
+
+/** A group of exactly 10 questions, the count on the screen. */
+const groupOfTen = (questions: Question[]): QuestionGroup | undefined =>
+  groupsOf(questions).find((g) => g.questions.length === 10);
 
 /** A level the section has and one of its groups lacks. */
 const emptyGroupAtLevel = (
@@ -90,6 +88,11 @@ test.describe('QUIZ-02: filters and start', () => {
         String(g1.questions.length + g2.questions.length),
       );
 
+      // A second click on g2 takes it out again
+      await quiz.group(g2.index).click();
+      await expect(quiz.group(g2.index)).toHaveAttribute('aria-pressed', 'false');
+      await expect(quiz.start).toHaveAttribute('data-value', String(g1.questions.length));
+
       // 3. Click "all groups"
       await quiz.groupAll.click();
       await expect(quiz.groupAll).toHaveAttribute('aria-pressed', 'true');
@@ -105,7 +108,7 @@ test.describe('QUIZ-02: filters and start', () => {
   );
 
   test(
-    'counts 10 and 20 limit the run size',
+    'a count limits the run size',
     { tag: ['@REQ-QUIZ-02'] },
     async ({ page, quiz, api, catalog }) => {
       // 1. Guest, a section with more than 20 questions; open the filters
@@ -156,6 +159,23 @@ test.describe('QUIZ-02: filters and start', () => {
       await expect(quiz.count('20')).toHaveAttribute('aria-pressed', 'true');
       await expect(quiz.countNote).toHaveCount(0);
       await expect(quiz.start).toHaveAttribute('data-value', '20');
+    },
+  );
+
+  test(
+    'a count equal to the pool stays available',
+    { tag: ['@REQ-QUIZ-02'] },
+    async ({ quiz, api, catalog }) => {
+      const { sectionId, found: group } = await findSection(api, catalog, groupOfTen);
+      await quiz.goto(sectionId);
+      await quiz.openFilters();
+      await quiz.count('10').click();
+      await quiz.group(group.index).click();
+      await expect(quiz.start).toHaveAttribute('data-value', '10');
+      await expect(quiz.count('10')).toBeEnabled();
+      await expect(quiz.count('10')).toHaveAttribute('aria-pressed', 'true');
+      await expect(quiz.count('20')).toBeDisabled();
+      await expect(quiz.countNote).toHaveCount(0);
     },
   );
 
@@ -216,7 +236,7 @@ test.describe('QUIZ-02: filters and start', () => {
 });
 
 test.describe('QUIZ-02: filters and start on a phone', () => {
-  test.use({ viewport: { width: 390, height: 844 } });
+  test.use({ viewport: { width: 390, height: 844 }, device: 'phone' });
 
   test(
     'on a phone the toggle hides tiles and presets and chapters come from a sheet',

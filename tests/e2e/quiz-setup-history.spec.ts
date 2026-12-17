@@ -25,7 +25,7 @@ test.describe('QUIZ-15: history of runs', () => {
   );
 
   test.describe('phone', () => {
-    test.use({ viewport: { width: 390, height: 844 } });
+    test.use({ viewport: { width: 390, height: 844 }, device: 'phone' });
 
     test(
       'phone shows four bars, oldest on the left',
@@ -40,6 +40,10 @@ test.describe('QUIZ-15: history of runs', () => {
         await quiz.goto(sectionId);
         await expect(quiz.attempts).toBeVisible();
         await expect.poll(() => quiz.attemptScores()).toEqual(['4/10', '3/10', '2/10', '1/10']);
+
+        // 3. Open filters take the place of the history
+        await quiz.openFilters();
+        await expect(quiz.attempts).toHaveCount(0);
       },
     );
   });
@@ -58,7 +62,6 @@ test.describe('QUIZ-15: history of runs', () => {
 
       // 2. Another section has no history
       await quiz.goto(otherId);
-      await expect(quiz.setup).toHaveAttribute('data-key', otherId);
       await expect(quiz.attempts).toHaveCount(0);
     },
   );

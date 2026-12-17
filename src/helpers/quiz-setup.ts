@@ -1,5 +1,5 @@
 import type { ApiClient } from '../api/client';
-import type { Catalog, Question } from '../api/schemas';
+import { QuestionLevel, type Catalog, type Question } from '../api/schemas';
 
 /** A chapter filter of the quiz setup: `index` is the key of its chip (`quiz.group(index)`). */
 export interface QuestionGroup {
@@ -31,6 +31,20 @@ export async function findSection<T>(
   }
   throw new Error('No section of the catalog fits the test');
 }
+
+export const ofLevel = (questions: Question[], level: QuestionLevel): Question[] =>
+  questions.filter((q) => q.level === level);
+
+/** A level with more than 10 and fewer than 20 questions: 10 fits it, 20 does not. */
+export const narrowLevel = (questions: Question[]): QuestionLevel | undefined =>
+  QuestionLevel.options.find((level) => {
+    const { length } = ofLevel(questions, level);
+    return length > 10 && length < 20;
+  });
+
+/** Both counts of the setup screen (10, 20) fit. */
+export const moreThanTwenty = (questions: Question[]): Question[] | undefined =>
+  questions.length > 20 ? questions : undefined;
 
 /** The ids as a set to compare with `savedRunIds`. */
 export const sortedIds = (questions: Question[]): string[] => questions.map((q) => q.id).sort();
