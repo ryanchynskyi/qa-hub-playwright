@@ -1,0 +1,14 @@
+A prerendered page never says that the API is slow.
+diff --git a/apps/web/src/lib/prerendered.tsx b/apps/web/src/lib/prerendered.tsx
+index e5e6b5ce..cef1e716 100644
+--- a/apps/web/src/lib/prerendered.tsx
++++ b/apps/web/src/lib/prerendered.tsx
+@@ -47,7 +47,7 @@ export function PrerenderedOr({
+     return () => window.clearTimeout(timer);
+   }, [node, wantsLate, lateAfterS]);
+   if (!node) return fallback;
+-  return isLate && wantsLate ? late : <PrerenderedHost node={node} />;
++  return isLate && wantsLate && !node ? late : <PrerenderedHost node={node} />;
+ }
+ 
+ function PrerenderedHost({ node }: { node: Element }) {

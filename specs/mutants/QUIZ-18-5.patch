@@ -1,0 +1,13 @@
+A failed save keeps the unsaved vote on screen.
+diff --git a/apps/web/src/lib/question-ratings.ts b/apps/web/src/lib/question-ratings.ts
+index f2eb3aec..15e2e4dc 100644
+--- a/apps/web/src/lib/question-ratings.ts
++++ b/apps/web/src/lib/question-ratings.ts
+@@ -92,7 +92,6 @@ export async function rateQuestion(
+   try {
+     await send(id, value);
+   } catch (e) {
+-    set(before);
+     throw e;
+   }
+ }

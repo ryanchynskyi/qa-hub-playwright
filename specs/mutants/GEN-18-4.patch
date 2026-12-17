@@ -1,0 +1,13 @@
+A returning visitor gets the offer.
+diff --git a/apps/web/src/lib/en-offer.ts b/apps/web/src/lib/en-offer.ts
+index 18c9a519..55f6c41d 100644
+--- a/apps/web/src/lib/en-offer.ts
++++ b/apps/web/src/lib/en-offer.ts
+@@ -23,7 +23,6 @@ export function enOfferAtStart(visit: {
+   if (visit.saved === 'new' || visit.saved === 'open' || visit.saved === 'closed')
+     return visit.saved;
+   if (langFromPath(visit.pathname) === 'en') return 'none';
+-  if (visit.keys.some((k) => k.startsWith('qa-hub'))) return 'none';
+   // No list at all (an old browser, a bot): nothing says the visitor does not read Ukrainian.
+   if (!visit.languages.length || visit.languages.some((l) => /^uk(-|$)/i.test(l))) return 'none';
+   return 'new';

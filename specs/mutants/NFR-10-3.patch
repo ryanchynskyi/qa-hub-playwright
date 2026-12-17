@@ -1,0 +1,13 @@
+On a phone the focus leaves the appearance sheet.
+diff --git a/apps/web/src/views/A11y.tsx b/apps/web/src/views/A11y.tsx
+index 9d1e74ca..92f0b271 100644
+--- a/apps/web/src/views/A11y.tsx
++++ b/apps/web/src/views/A11y.tsx
+@@ -236,7 +236,6 @@ export function A11yPanel() {
+   const changed = (setting: string, value: string) => track('a11y_change', { setting, value });
+   const contrast = prefs.contrast ?? (systemHigh ? 'high' : 'normal');
+   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+-    if (compact) return sheetKeyDown(e, panel.current, closeA11yPanel);
+     // The popover is the last thing in the page: Tab out of it goes on next to its opener.
+     const next = popoverTabTarget(e, panel.current, opener.current);
+     if (!next) return;

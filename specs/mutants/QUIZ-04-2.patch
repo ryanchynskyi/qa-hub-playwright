@@ -1,0 +1,14 @@
+The new preset starts any questions.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..935fb9f2 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -480,7 +480,7 @@ function SetupView({
+       dataKey: 'new',
+       n: fresh.length,
+       label: t.quiz.presetShort.fresh,
+-      ids: () => shuffled(fresh).map((q) => q.id),
++      ids: () => shuffled(levelPool).map((q) => q.id),
+     },
+     {
+       key: 'all',

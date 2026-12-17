@@ -1,0 +1,13 @@
+After a wipe a guest earns the same XP again.
+diff --git a/apps/web/src/progress/guest-store.ts b/apps/web/src/progress/guest-store.ts
+index 5ec23313..6ea24a8d 100644
+--- a/apps/web/src/progress/guest-store.ts
++++ b/apps/web/src/progress/guest-store.ts
+@@ -509,7 +509,6 @@ export class GuestStore implements ProgressRepo {
+     for (const id of questionIds) {
+       const q = questions[id];
+       if (!q) continue;
+-      cleared[id] = clearQuestion(q);
+       delete questions[id];
+     }
+     const attempts = { ...this.state.attempts };

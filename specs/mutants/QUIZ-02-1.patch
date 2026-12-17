@@ -1,0 +1,14 @@
+The level filter is ignored.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..ec650743 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -447,7 +447,7 @@ function SetupView({
+   const inLevel = (q: QuizQuestion) =>
+     level === 'all' ||
+     (level === 'focus' ? !!focus && levelIncludes(focus.level, q.level) : q.level === level);
+-  const levelPool = questions.filter(inLevel);
++  const levelPool = questions.filter((q) => inLevel(q) || true);
+   const groups = [...new Set(questions.map((q) => q.group))];
+   const selected = new Set(setup.groups ?? groups);
+   const allGroups = !setup.groups || selected.size === groups.length;

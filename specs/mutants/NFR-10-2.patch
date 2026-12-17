@@ -1,0 +1,14 @@
+The appearance panel does not return the focus.
+diff --git a/apps/web/src/views/A11y.tsx b/apps/web/src/views/A11y.tsx
+index 9d1e74ca..cb1026ae 100644
+--- a/apps/web/src/views/A11y.tsx
++++ b/apps/web/src/views/A11y.tsx
+@@ -187,7 +187,7 @@ export function A11yPanel() {
+         ? from
+         : (document.querySelector<HTMLElement>('[data-testid="a11y-fab"]') ??
+           document.getElementById('main-content'));
+-      target?.focus();
++      void target;
+     };
+   }, []);
+ 

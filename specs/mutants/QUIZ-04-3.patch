@@ -1,0 +1,14 @@
+The all preset stops at 10 questions.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..1b98ac5f 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -488,7 +488,7 @@ function SetupView({
+       dataKey: 'all',
+       n: levelPool.length,
+       label: t.quiz.presetShort.all,
+-      ids: () => pickIds(levelPool, progress.questions),
++      ids: () => pickIds(levelPool, progress.questions).slice(0, 10),
+     },
+   ] as const;
+   const activePreset = presets.find((p) => p.key === setup.preset && p.n > 0);

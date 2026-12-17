@@ -1,0 +1,13 @@
+The page asks Google for a font.
+diff --git a/apps/web/index.html b/apps/web/index.html
+index acc8bfc0..9833951e 100644
+--- a/apps/web/index.html
++++ b/apps/web/index.html
+@@ -7,6 +7,7 @@
+     <!-- Above theme-init.js: that script swaps this href in the holiday season. -->
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+     <script src="/theme-init.js"></script>
++    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter" />
+     <title>QA Interview Hub — підготовка до співбесіди QA Engineer</title>
+     <meta
+       name="description"

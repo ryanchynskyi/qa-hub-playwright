@@ -1,0 +1,14 @@
+A question once answered right stays passed after a wrong answer.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..6297a82e 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -454,7 +454,7 @@ function SetupView({
+   const pool = levelPool.filter((q) => selected.has(q.group));
+   // Tiles and presets count the level-filtered pool; the start button also follows chapters.
+   const weak = levelPool.filter((q) => progress.questions[q.id]?.lastResult === 0);
+-  const passed = levelPool.filter((q) => progress.questions[q.id]?.lastResult === 1).length;
++  const passed = levelPool.filter((q) => progress.questions[q.id]?.firstCorrectAt).length;
+   const fresh = levelPool.filter((q) => !progress.questions[q.id]);
+   const presets = [
+     {

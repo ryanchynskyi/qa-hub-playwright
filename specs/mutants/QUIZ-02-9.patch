@@ -1,0 +1,14 @@
+A chosen chapter cannot be taken out again.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..a5862bd0 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -512,7 +512,7 @@ function SetupView({
+   const toggleGroup = (g: string) => {
+     if (allGroups) return change({ groups: [g] });
+     const next = new Set(selected);
+-    if (next.has(g)) next.delete(g);
++    if (next.has(g)) next.add(g);
+     else next.add(g);
+     change({ groups: next.size ? [...next] : null });
+   };

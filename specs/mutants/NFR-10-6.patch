@@ -1,0 +1,14 @@
+The donate sheet does not return the focus.
+diff --git a/apps/web/src/views/OfferSheet.tsx b/apps/web/src/views/OfferSheet.tsx
+index cc96d997..6e5eedac 100644
+--- a/apps/web/src/views/OfferSheet.tsx
++++ b/apps/web/src/views/OfferSheet.tsx
+@@ -45,7 +45,7 @@ export function OfferSheet({
+     const opener = document.activeElement;
+     panel.current?.focus();
+     return () => {
+-      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
++      if (opener instanceof HTMLElement && opener.isConnected) void opener;
+     };
+   }, [interactive]);
+ 

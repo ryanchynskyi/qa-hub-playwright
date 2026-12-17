@@ -1,0 +1,14 @@
+A slow progress load shows an empty page.
+diff --git a/apps/web/src/progress/ProgressProvider.tsx b/apps/web/src/progress/ProgressProvider.tsx
+index b1e46a50..715122fd 100644
+--- a/apps/web/src/progress/ProgressProvider.tsx
++++ b/apps/web/src/progress/ProgressProvider.tsx
+@@ -125,7 +125,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
+         </Shell>
+       );
+     }
+-    return <StartWait />;
++    return null;
+   }
+   return (
+     <GuestContext.Provider value={guest}>

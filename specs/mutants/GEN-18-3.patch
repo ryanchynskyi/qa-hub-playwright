@@ -1,0 +1,11 @@
+The cross closes the offer until the next visit only.
+diff --git a/apps/web/src/lib/en-offer.ts b/apps/web/src/lib/en-offer.ts
+index 18c9a519..7ca73050 100644
+--- a/apps/web/src/lib/en-offer.ts
++++ b/apps/web/src/lib/en-offer.ts
+@@ -71,4 +71,4 @@ export function takeFirstEnOffer(): boolean {
+ }
+ 
+ /** Switched or dismissed: the strip never comes back in this browser. */
+-export const closeEnOffer = (): void => save('closed');
++export const closeEnOffer = (): void => offer.set('closed');
