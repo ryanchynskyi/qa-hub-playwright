@@ -60,6 +60,14 @@ export class Shell {
   readonly donateSheet: Locator;
   readonly donateClose: Locator;
   readonly donateGo: Locator;
+  /** «Пізніше» of the donate sheet. */
+  readonly donateLater: Locator;
+  /** The «Ще» sheet's donate row, phones only. */
+  readonly moreDonate: Locator;
+  /** The footer's direct link, no sheet in between. */
+  readonly footerDonate: Locator;
+  /** Menu entries and dots of the removed What's New and tutorial pages: none may come back. */
+  readonly retiredLinks: Locator;
   /** `xp-total`: an account's XP in the top bar; guests have none. */
   readonly xpTotal: Locator;
 
@@ -92,6 +100,12 @@ export class Shell {
     this.donateSheet = page.getByTestId('donate-offer');
     this.donateClose = page.getByTestId('donate-offer-close');
     this.donateGo = page.getByTestId('donate-offer-go');
+    this.donateLater = page.getByTestId('donate-offer-dismiss');
+    this.moreDonate = page.getByTestId('more-donate');
+    this.footerDonate = page.getByTestId('footer-donate');
+    this.retiredLinks = page.getByTestId(
+      /^(nav-whats-new|nav-whats-new-dot|nav-more-dot|nav-tutorial|footer-tutorial)$/,
+    );
   }
 
   get isPhone(): boolean {

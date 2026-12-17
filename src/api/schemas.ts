@@ -173,6 +173,17 @@ export const User = z.object({
 });
 export type User = z.infer<typeof User>;
 
+/** GET /me/account: what the profile's settings show. */
+export const AccountInfo = User.extend({
+  createdAt: z.number().int().positive(),
+  hasPassword: z.boolean(),
+  providers: z.array(z.string()),
+  /** Until when the time zone cannot be changed again, ms; null = it can be changed now. */
+  timeZoneLockedUntil: z.number().int().nullable(),
+  showOnLeaderboard: z.boolean(),
+});
+export type AccountInfo = z.infer<typeof AccountInfo>;
+
 export const AuthResponse = z.object({
   accessToken: z.string().min(1),
   user: User,
