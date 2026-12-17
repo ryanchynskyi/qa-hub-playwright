@@ -191,6 +191,26 @@ export class Shell {
     }
   }
 
+  /** Phone: the control is whole on the screen, above the tab bar, and high enough for a thumb. */
+  async expectAboveTabbar(control: Locator): Promise<void> {
+    await expect(this.tabbar).toBeVisible();
+    await expect(control).toBeVisible();
+    await expect(control).toBeInViewport({ ratio: 1 });
+    await expect(async () => {
+      const box = (await control.boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual((await this.tabbar.boundingBox())!.y);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }).toPass({ timeout: 5_000 });
+  }
+
+  /** How many pixels the page is wider than the window; 0 without a sideways scroll. */
+  sidewaysScroll(): Promise<number> {
+    return this.page.evaluate(() => {
+      const { scrollWidth, clientWidth } = document.documentElement;
+      return scrollWidth - clientWidth;
+    });
+  }
+
   async expectSignedIn(email: string): Promise<void> {
     if (this.isPhone) await this.openMoreSheet();
     await expect(this.account).toContainText(email);

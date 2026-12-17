@@ -30,6 +30,7 @@ import { AuthPage } from '../pages/auth-page';
 import { BugHuntPage } from '../pages/bug-hunt-page';
 import { CodeReviewPage } from '../pages/code-review-page';
 import { CourseCatalogPage } from '../pages/course-catalog-page';
+import { CourseDonePage } from '../pages/course-done-page';
 import { CoursePage } from '../pages/course-page';
 import { CourseStepPage } from '../pages/course-step-page';
 import { DashboardPage } from '../pages/dashboard-page';
@@ -140,6 +141,7 @@ interface TestFixtures {
   interviews: InterviewsPage;
   courses: CourseCatalogPage;
   coursePage: CoursePage;
+  courseDone: CourseDonePage;
   courseStep: CourseStepPage;
   /**
    * Moves the e2e API's clock to `at` (ISO), back to real time after the test. Server-global:
@@ -334,6 +336,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   interviews: async ({ page }, use) => use(new InterviewsPage(page)),
   courses: async ({ page }, use) => use(new CourseCatalogPage(page)),
   coursePage: async ({ page }, use) => use(new CoursePage(page)),
+  courseDone: async ({ page }, use) => use(new CourseDonePage(page)),
   courseStep: async ({ page }, use) => use(new CourseStepPage(page)),
   serverClock: async ({ api }, use) => {
     assertNotProd('serverClock');

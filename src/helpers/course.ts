@@ -5,6 +5,30 @@ import { CourseSlug, type Catalog, type CourseRecord } from '../api/schemas';
 /** Guests use the first chapters only (`COURSE_GUEST_CHAPTERS`, $APP_DIR packages/shared/src/course.ts). */
 export const GUEST_CHAPTERS = 2;
 
+/** The chapters of the API course in their order (`COURSES.api`, the same file): not the topic's. */
+export const API_COURSE_CHAPTERS = [
+  'api-cs',
+  'api-anatomy',
+  'api-methods',
+  'api-status',
+  'api-headers',
+  'api-auth',
+  'api-design',
+  'api-contracts',
+  'api-testdesign',
+  'api-checklist',
+  'api-security',
+  'api-perf',
+  'api-bugs',
+] as const;
+
+/** XP of a first read and of a first right answer by level ($APP_DIR .../engine/xp.ts). */
+export const ARTICLE_XP = 2;
+export const FIRST_CORRECT_XP = { junior: 5, middle: 10, senior: 15 } as const;
+
+/** Rows on the course summary before «Ще N», unless more chapters have mistakes (`DONE_MIN_ROWS`). */
+export const SUMMARY_ROWS = 6;
+
 /** One chapter of the Playwright course as the step screens build it, all ids in catalog order. */
 export interface CourseChapter {
   id: string;
@@ -133,6 +157,33 @@ export function courseRecord(chapters: CourseChapter[], at: number): CourseRecor
     cards: stamped(chapters.flatMap((c) => c.cards)),
     articlesRead: stamped(chapters.flatMap((c) => c.articles)),
   };
+}
+
+/** The same record with these questions answered wrong. */
+export function withMistakes(record: CourseRecord, questionIds: string[]): CourseRecord {
+  const wrong = questionIds.map((id) => [id, { lastResult: 0 as const, skipped: false }]);
+  return { ...record, questions: { ...record.questions, ...Object.fromEntries(wrong) } };
+}
+
+/** The article whose code has the longest line: `n` is its place in the chapter, as in the route. */
+export async function longestCodeArticle(
+  api: ApiClient,
+  chapters: CourseChapter[],
+): Promise<{ chapter: CourseChapter; n: number; length: number }> {
+  const found = await Promise.all(
+    chapters.map(async (chapter) =>
+      (await api.chapter(chapter.id)).articles.map(({ html }, i) => {
+        const lines = [...html.matchAll(/<pre[^>]*>([\s\S]*?)<\/pre>/g)].flatMap(([, code]) =>
+          code!
+            .replace(/<[^>]+>/g, '')
+            .replace(/&\w+;/g, '_')
+            .split('\n'),
+        );
+        return { chapter, n: i + 1, length: Math.max(0, ...lines.map((l) => l.length)) };
+      }),
+    ),
+  );
+  return found.flat().reduce((best, next) => (next.length > best.length ? next : best));
 }
 
 /** Moves course records into the account: a finished chapter or course in one request. */
