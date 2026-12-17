@@ -7,7 +7,7 @@ Win over everything below. Scenario numbers are the ones in the titles (1.1, 2.1
 **Already in src/, use these names** (read the files first):
 
 - `RecallPage` (src/pages/recall-page.ts): the Prerequisites names, plus `h1` (every h1 of the page),
-  `removedIntro` (the three removed ids), `howSteps`, `lowTheory(id)`, `progressLink(topicId)`,
+  `intro` (setup paragraphs), `howSteps`, `lowTheory(id)`, `progressLink(topicId)`,
   `expectPool({ total, fresh, due, learning, know })`, `goto(scope)` with `''`, `'all'`, `'due'`, a topic id or
   `'ch/<id>'` (waits for the setup or the caught-up page), `rateNext(rating)` and `session(ratings)` (both return ids).
   There is no `progressToggle`: use `progressRows`.
@@ -26,6 +26,12 @@ Win over everything below. Scenario numbers are the ones in the titles (1.1, 2.1
   beside a real server clock is a state no user has. Only the guest scenarios (6.1, 6.2, 8.2) use `page.clock`.
 - URLs: `toHaveURL('recall/<id>')` (baseURL is applied).
 - Order the assertions so that the one which kills the mutant is an `expect` on a visible state.
+
+**After the generator run**
+
+- `removedIntro` became `intro` (paragraphs of the setup, count 0): `check:ids` refuses ids that are not in test-ids.md, also in
+  an absence check. `sheet` is found by its dialog role for the same reason (`recall-sheet` is only mentioned in a note).
+- 6.1 is split into "before the day" and "once due", two ratings each: a third finished session brings the donate sheet.
 
 **Per scenario**
 

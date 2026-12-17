@@ -75,6 +75,10 @@ export function cardGroups(cards: RecallCard[], by: 'topicId' | 'chapterId'): Ca
   return ids.map((id) => ({ id, cards: cards.filter((c) => c[by] === id) }));
 }
 
+/** Topics with cards, the smallest first. */
+export const topicsBySize = (cards: RecallCard[]): CardGroup[] =>
+  cardGroups(cards, 'topicId').sort((a, b) => a.cards.length - b.cards.length);
+
 /** The first topic or chapter whose cards fit the test: `(cards) => cards.length === 1`. */
 export function findGroup(
   cards: RecallCard[],

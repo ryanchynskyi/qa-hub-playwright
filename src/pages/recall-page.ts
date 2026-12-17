@@ -32,8 +32,11 @@ export class RecallPage {
   readonly setup: Locator;
   /** Every h1 of the page (there must be exactly one); it is visually hidden and has no test id. */
   readonly h1: Locator;
-  /** Setup texts the redesign removed: `recall-subtitle`, `recall-intro`, `recall-settings`. */
-  readonly removedIntro: Locator;
+  /**
+   * Running text of the wide setup: none since the redesign removed the intro block. By role: its
+   * ids left the app's catalog, so `check:ids` would not let a locator name them.
+   */
+  readonly intro: Locator;
   /** Phone setup: the how-to steps of the first session. No test id; the only list of the setup. */
   readonly howSteps: Locator;
   /** Phone setup: «Змінити», opens the presets, the due switch and the count. */
@@ -43,8 +46,9 @@ export class RecallPage {
   readonly topicList: Locator;
   /** The due switch (`role=switch`): due cards only within the scope. */
   readonly dueSwitch: Locator;
-  /** Phones: the picker in the strip and the sheet it opens. */
+  /** Phones: the picker in the strip. */
   readonly picker: Locator;
+  /** The sheet the picker opens. By role: its id has no row of its own in test-ids.md. */
   readonly sheet: Locator;
   /** Caught-up page: «Нові картки · N» starts N fresh cards (`data-value`). */
   readonly nextNew: Locator;
@@ -58,6 +62,8 @@ export class RecallPage {
   /** Value = different cards rated in the session. */
   readonly doneCount: Locator;
   readonly knowCount: Locator;
+  /** Mean rating, for screen readers only. */
+  readonly average: Locator;
   readonly xpGain: Locator;
   readonly verdict: Locator;
   readonly lowRows: Locator;
@@ -88,17 +94,14 @@ export class RecallPage {
     this.commentsOpen = page.getByTestId('comments-open');
     this.setup = page.getByTestId('recall-setup');
     this.h1 = page.getByRole('heading', { level: 1 });
-    this.removedIntro = page
-      .getByTestId('recall-subtitle')
-      .or(page.getByTestId('recall-intro'))
-      .or(page.getByTestId('recall-settings'));
+    this.intro = this.setup.getByRole('paragraph');
     this.howSteps = this.setup.getByRole('listitem');
     this.setToggle = page.getByTestId('recall-set-toggle');
     this.learning = page.getByTestId('recall-learning');
     this.topicList = page.getByTestId('recall-topics');
     this.dueSwitch = byTestId(page, 'recall-topic', 'due');
     this.picker = page.getByTestId('recall-topic-picker');
-    this.sheet = page.getByTestId('recall-sheet');
+    this.sheet = page.getByRole('dialog');
     this.nextNew = page.getByTestId('recall-next-new');
     this.weakQuiz = page.getByTestId('recall-weak-quiz');
     this.scope = page.getByTestId('recall-scope');
@@ -106,6 +109,7 @@ export class RecallPage {
     this.progressRows = page.getByTestId('recall-progress-row');
     this.doneCount = page.getByTestId('recall-done-count');
     this.knowCount = page.getByTestId('recall-know-count');
+    this.average = page.getByTestId('recall-avg');
     this.xpGain = page.getByTestId('recall-xp-gain');
     this.verdict = page.getByTestId('recall-verdict');
     this.lowRows = page.getByTestId('recall-low-row');
