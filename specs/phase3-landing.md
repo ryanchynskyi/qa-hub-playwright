@@ -47,7 +47,9 @@ Scenarios:
 6. S10–S14 go to `tests/e2e/a11y.spec.ts` instead of headings.spec.ts. S13: hold the request with
    `holdRequests(page, /\/quiz\/check$/)`. S14: on every screen assert the named field visible, then
    `expect(await shell.fieldSizes()).toEqual(['16px'])`.
-7. The review view has two h1 (finding 1): reported as an app defect, no test until it is fixed.
+7. No `stickyCta`: `landing-sticky-cta` is not an id of the app any more, so its absence proves nothing. S9 scrolls to
+   the author card instead and checks that the one `landing.start` left the screen.
+8. The review view has two h1 (finding 1): reported as an app defect, no test until it is fixed.
 
 ## Ambiguities and findings (app vs requirement)
 

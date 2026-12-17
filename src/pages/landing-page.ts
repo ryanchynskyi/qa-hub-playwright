@@ -13,8 +13,6 @@ export class LandingPage {
   readonly steps: Locator;
   readonly login: Locator;
   readonly authorCard: Locator;
-  /** The button that followed the scroll; the short landing dropped it. */
-  readonly stickyCta: Locator;
   /** Every link and button of the landing. */
   readonly controls: Locator;
 
@@ -26,7 +24,6 @@ export class LandingPage {
     this.steps = page.getByTestId('guest-home-step');
     this.login = page.getByTestId('landing-login');
     this.authorCard = page.getByTestId('author-card');
-    this.stickyCta = page.getByTestId('landing-sticky-cta');
     this.controls = this.root.locator('a, button');
   }
 

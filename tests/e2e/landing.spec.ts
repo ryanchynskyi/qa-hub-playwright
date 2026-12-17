@@ -28,10 +28,8 @@ test.describe('GEN-16 Guest landing', () => {
         .poll(() => attrs(landing.steps, 'data-key'))
         .toEqual(['quiz', 'setup', 'recall']);
 
-      // 3. One yellow button, no sticky one, no animations
-      await landing.authorCard.scrollIntoViewIfNeeded();
+      // 3. One yellow button, no animations
       await expect(landing.start).toHaveCount(1);
-      await expect(landing.stickyCta).toHaveCount(0);
       expect(await landing.animations()).toEqual([]);
     },
   );
@@ -77,6 +75,12 @@ test.describe('GEN-16 Guest landing', () => {
         expect(await landing.controls.count()).toBeGreaterThan(0);
         expect(await shell.smallestSide(landing.controls)).toBeGreaterThanOrEqual(44);
         expect(await shell.sidewaysScroll()).toBe(0);
+
+        // 4. The button stays in the hero: nothing yellow follows the scroll
+        await landing.authorCard.scrollIntoViewIfNeeded();
+        await expect(landing.authorCard).toBeInViewport();
+        await expect(landing.start).toHaveCount(1);
+        await expect(landing.start).not.toBeInViewport();
       },
     );
   });
