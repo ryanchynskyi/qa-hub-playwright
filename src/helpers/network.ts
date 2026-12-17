@@ -1,8 +1,8 @@
 import type { Page, Route } from '@playwright/test';
 import { env } from '../config/env';
 
-/** `500`: the server answers with an error; `abort`: the connection drops; `delayMs`: a slow answer. */
-export type Fault = 500 | 'abort' | { delayMs: number };
+/** `500`: the server answers with an error; `404`: a question a deploy removed; `abort`: the connection drops; `delayMs`: a slow answer. */
+export type Fault = 500 | 404 | 'abort' | { delayMs: number };
 
 /**
  * Breaks one API endpoint for this page until the returned `restore` is called: `breakApi(page,
@@ -17,6 +17,13 @@ export async function breakApi(
   const url = `${env.apiURL}${path}`;
   const handler = async (route: Route): Promise<void> => {
     if (fault === 500) return route.fulfill({ status: 500, json: { error: 'injected' } });
+    // The body of the app's own 404 (apps/api/src/routes/quiz.ts): the shared stack cannot lose a
+    // question in the middle of a run.
+    if (fault === 404)
+      return route.fulfill({
+        status: 404,
+        json: { error: 'not_found', message: 'Unknown question' },
+      });
     if (fault === 'abort') return route.abort('connectionfailed');
     await new Promise((resolve) => setTimeout(resolve, fault.delayMs));
     return route.fallback();

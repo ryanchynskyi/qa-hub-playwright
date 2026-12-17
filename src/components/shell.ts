@@ -41,6 +41,10 @@ export class Shell {
   readonly topbar: Locator;
   /** The h1 of a rendered view: the prerendered page and the loading screen have none in here. */
   readonly viewTitle: Locator;
+  /** Every h1 of the page, the hidden ones too. */
+  readonly headings: Locator;
+  /** `<meta name=viewport>`: its `content` says whether the page can be zoomed. */
+  readonly viewport: Locator;
   /** «Вигляд» button; full-screen pages have neither it nor the rail. */
   readonly a11yFab: Locator;
   /** The «Вигляд» panel: a popover on desktop, a modal sheet on phones. */
@@ -78,6 +82,8 @@ export class Shell {
     this.streak = page.getByTestId('streak');
     this.topbar = page.getByTestId('topbar');
     this.viewTitle = page.getByTestId('main').getByRole('heading', { level: 1 });
+    this.headings = page.getByRole('heading', { level: 1 });
+    this.viewport = page.locator('meta[name="viewport"]');
     this.a11yFab = page.getByTestId('a11y-fab');
     this.xpTotal = page.getByTestId('xp-total');
     this.a11yPanel = page.getByTestId('a11y-panel');
@@ -201,6 +207,25 @@ export class Shell {
       expect(box.y + box.height).toBeLessThanOrEqual((await this.tabbar.boundingBox())!.y);
       expect(box.height).toBeGreaterThanOrEqual(44);
     }).toPass({ timeout: 5_000 });
+  }
+
+  /** The text sizes the fields of the page use now; under 16 px iOS zooms into a focused field. */
+  fieldSizes(): Promise<string[]> {
+    return this.page
+      .locator('input, textarea, select')
+      .evaluateAll((fields) => [...new Set(fields.map((f) => getComputedStyle(f).fontSize))]);
+  }
+
+  /** The smallest side of these controls, in CSS pixels. */
+  async smallestSide(controls: Locator): Promise<number> {
+    return controls.evaluateAll((els) =>
+      Math.min(
+        ...els.flatMap((el) => {
+          const { width, height } = el.getBoundingClientRect();
+          return [width, height];
+        }),
+      ),
+    );
   }
 
   /** How many pixels the page is wider than the window; 0 without a sideways scroll. */

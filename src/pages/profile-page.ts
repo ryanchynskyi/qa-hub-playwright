@@ -15,6 +15,12 @@ export class ProfilePage {
   readonly deleteButton: Locator;
   /** «Мій фокус»: `data-value` = the number of chosen topics; only while a focus is set. */
   readonly focusTopics: Locator;
+  /** The switch «Мій фокус / Усі теми»: `data-value` = focus or all. */
+  readonly focusScope: Locator;
+  readonly focusEdit: Locator;
+  /** Opens the dialog with the name and the time zone (`zone`, a select). */
+  readonly nameOpen: Locator;
+  readonly zone: Locator;
   readonly feedback: Locator;
   readonly feedbackItems: Locator;
   readonly feedbackEmpty: Locator;
@@ -29,6 +35,10 @@ export class ProfilePage {
     this.deleteConfirm = page.getByTestId('profile-delete-confirm');
     this.deleteButton = page.getByTestId('profile-delete');
     this.focusTopics = page.getByTestId('profile-focus-topics');
+    this.focusScope = page.getByTestId('profile-focus-scope');
+    this.focusEdit = page.getByTestId('profile-focus-edit');
+    this.nameOpen = page.getByTestId('profile-name-open');
+    this.zone = page.getByTestId('profile-zone');
     this.feedback = page.getByTestId('profile-feedback');
     this.feedbackItems = page.getByTestId('profile-feedback-item');
     this.feedbackEmpty = page.getByTestId('profile-feedback-empty');
@@ -56,6 +66,13 @@ export class ProfilePage {
   async goto(): Promise<void> {
     await this.page.goto('profile');
     await expect(this.card).toBeVisible();
+  }
+
+  /** Opens the profile and turns the focus on or off («Усі теми») for this device. */
+  async chooseScope(scope: 'focus' | 'all'): Promise<void> {
+    await this.goto();
+    await byTestId(this.page, 'profile-focus-scope-option', scope).click();
+    await expect(this.focusScope).toHaveAttribute('data-value', scope);
   }
 
   /** The password form lives in a dialog that exists only while open (test-ids.md, Profile). */

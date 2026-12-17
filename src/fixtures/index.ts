@@ -40,6 +40,7 @@ import { HardestPage } from '../pages/hardest-page';
 import { InterviewPage } from '../pages/interview-page';
 import { InterviewsPage } from '../pages/interviews-page';
 import { KbPage } from '../pages/kb-page';
+import { LandingPage } from '../pages/landing-page';
 import { LeaderboardPage } from '../pages/leaderboard-page';
 import { NotFoundPage } from '../pages/not-found-page';
 import { PlanPage } from '../pages/plan-page';
@@ -119,6 +120,7 @@ interface TestFixtures {
   /** HARDEST_MIN_ANSWERS + 1 accounts, for the hardest-questions list. */
   crowd: string[];
   dashboard: DashboardPage;
+  landing: LandingPage;
   whyPanel: WhyPanel;
   quiz: QuizPage;
   hardest: HardestPage;
@@ -314,6 +316,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   enOffer: async ({ page }, use) => use(new EnOffer(page)),
   importBanner: async ({ page }, use) => use(new ImportBanner(page)),
   dashboard: async ({ page }, use) => use(new DashboardPage(page)),
+  landing: async ({ page }, use) => use(new LandingPage(page)),
   whyPanel: async ({ page }, use) => use(new WhyPanel(page)),
   quiz: async ({ page }, use) => use(new QuizPage(page)),
   hardest: async ({ page }, use) => use(new HardestPage(page)),

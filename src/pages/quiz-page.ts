@@ -43,6 +43,15 @@ export class QuizPage {
   readonly questionText: Locator;
   /** The check failed (`role=alert`). */
   readonly error: Locator;
+  /** «Питання видалено»: the server no longer knows the question, the run went on without it. */
+  readonly removed: Locator;
+  /** What a screen reader hears after the answer; no test id. */
+  readonly liveRegion: Locator;
+  /** «Мій фокус» / «Усі теми» above the topic list; only with an active focus, on wide screens. */
+  readonly topicTabs: Locator;
+  /** Phone: opens the sheet of topics, which has a search field. */
+  readonly topicPicker: Locator;
+  readonly sheetSearch: Locator;
   readonly options: Locator;
   readonly verdict: Locator;
   readonly xpGain: Locator;
@@ -93,6 +102,11 @@ export class QuizPage {
     this.question = page.getByTestId('question');
     this.questionText = this.question.getByTestId('quiz-question-text');
     this.error = page.getByTestId('quiz-error');
+    this.removed = page.getByTestId('quiz-question-removed');
+    this.liveRegion = this.question.locator('[aria-live="polite"]');
+    this.topicTabs = page.getByTestId('quiz-topic-tab');
+    this.topicPicker = page.getByTestId('quiz-topic-picker');
+    this.sheetSearch = page.getByTestId('quiz-sheet-search');
     this.options = this.question.getByTestId('quiz-option');
     this.verdict = this.question.getByTestId('quiz-verdict');
     this.rating = this.question.getByTestId('quiz-rating');
@@ -132,7 +146,8 @@ export class QuizPage {
     return byTestId(this.page, 'quiz-section', sectionId);
   }
 
-  level(key: QuestionLevel | 'all'): Locator {
+  /** `focus`: up to the level of the focus, only with an active one. */
+  level(key: QuestionLevel | 'all' | 'focus'): Locator {
     return byTestId(this.page, 'quiz-level', key);
   }
 
