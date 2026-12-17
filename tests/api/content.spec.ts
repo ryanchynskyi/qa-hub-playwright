@@ -94,6 +94,8 @@ test.describe('knowledge base search', { tag: ['@prod-safe'] }, () => {
     async ({ api }) => {
       expect(await api.search('join')).not.toEqual([]);
       expect(await api.search('join zzqqxx')).toEqual([]);
+      // Words, not a phrase: no article has them in this order.
+      expect(await api.search('join left')).not.toEqual([]);
     },
   );
 
@@ -114,6 +116,8 @@ test.describe('knowledge base search', { tag: ['@prod-safe'] }, () => {
     const lower = await ids('первинний ключ');
     expect(lower).not.toEqual([]);
     expect(await ids('ПЕРВИННИЙ КЛЮЧ')).toEqual(lower);
+    // The texts have this one with a capital only, so the index must fold the case too.
+    expect(await ids('тестова піраміда')).not.toEqual([]);
   });
 
   test('40 articles at most without a limit', { tag: ['@REQ-KB-05'] }, async ({ api }) => {

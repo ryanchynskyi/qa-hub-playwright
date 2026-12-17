@@ -49,15 +49,18 @@ test.describe('KB-03: the chapter card', () => {
 
       // 1. Open the second sql chapter
       await kb.gotoChapter('sql', chapterId);
+      await expect(kb.endCard).toBeVisible();
       await expect(kb.quizLink).toBeVisible();
       await expect(kb.quizLink).toHaveAttribute('data-key', sectionId);
       await expect(kb.quizMetaLink).toBeVisible();
       await expect(kb.quizMetaLink).toHaveAttribute('data-key', sectionId);
+      const quizHref = new RegExp(`/quiz/${sectionId}\\?ch=${chapterId}$`);
+      await expect(kb.quizMetaLink).toHaveAttribute('href', quizHref);
       await expect(kb.recallLink).toHaveAttribute('data-value', String(cards));
 
       // 2. Click `quizLink`
       await kb.quizLink.click();
-      await expect(page).toHaveURL(new RegExp(`/quiz/${sectionId}\\?ch=${chapterId}$`));
+      await expect(page).toHaveURL(quizHref);
 
       // 3. Go back, click `recallLink`
       await page.goBack();
@@ -115,7 +118,7 @@ test.describe('KB-03: the chapter card', () => {
       // 2. Click `nextChapter`
       await expect(kb.nextChapter).toBeVisible();
       await kb.nextChapter.click();
-      await expect(page).toHaveURL(new RegExp(`/kb/sql/${second}$`));
+      await expect(page).toHaveURL(`kb/sql/${second}`);
       await expect(kb.chapter).toHaveAttribute('data-key', second);
       await expect(kb.prevChapter).toHaveAttribute('data-key', first);
 
