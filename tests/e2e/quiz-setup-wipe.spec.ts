@@ -76,17 +76,20 @@ test.describe('QUIZ-16: wiping a section', () => {
       await expect(quiz.xpGain).toBeVisible();
       await quiz.goNext();
       await quiz.answerCorrectly(api);
+      await quiz.goNext(); // the results: the run goes to the history
       await expect.poll(() => guestXp(page)).toBeGreaterThan(0);
       const xp = await guestXp(page);
 
       // 2. Wipe the section: the answers go, the XP stays
       await quiz.goto(sectionId);
+      await expect(quiz.attempt).toHaveCount(1);
       await quiz.menu.click();
       await quiz.wipe.click();
       await expect(quiz.wipe).toHaveAttribute('data-state', 'armed');
       await quiz.wipe.click();
       await expect(quiz.stats).toHaveAttribute('data-passed', '0');
       await expect(quiz.stats).toHaveAttribute('data-failed', '0');
+      await expect(quiz.attempts).toHaveCount(0);
       await expect.poll(() => guestXp(page)).toBe(xp);
 
       // 3. The same chapter again: the first answer earns nothing

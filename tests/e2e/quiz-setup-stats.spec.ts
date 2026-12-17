@@ -62,6 +62,11 @@ test.describe('QUIZ-03: passed / failed / new tiles', () => {
       await expect(quiz.stats).toHaveAttribute('data-passed', '1');
       await expect(quiz.stats).toHaveAttribute('data-failed', '0');
       await expect(quiz.stats).toHaveAttribute('data-new', String(ofA.length - 1));
+
+      // 3. Filter by level B: the passed question is not in it
+      await quiz.level(other.level).click();
+      await expect(quiz.stats).toHaveAttribute('data-passed', '0');
+      await expect(quiz.stats).toHaveAttribute('data-failed', '1');
     },
   );
 });
