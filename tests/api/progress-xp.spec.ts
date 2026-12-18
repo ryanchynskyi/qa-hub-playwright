@@ -1,6 +1,7 @@
 // spec: specs/phase3-stats.md (API tests)
 import { expect, test } from '../../src/fixtures';
 import { importResults } from '../../src/helpers/stats';
+import { xpWithoutTasks } from '../../src/helpers/xp';
 
 test.describe('PROG-01 Levels on the server', () => {
   test(
@@ -36,7 +37,8 @@ test.describe('PROG-06 XP bookkeeping on the server', () => {
     'answers, a rating and an article each add XP, and the total is the sum of the grants',
     { tag: ['@REQ-PROG-06'] },
     async ({ api, user, catalog }) => {
-      const total = async () => (await api.progress(user.token)).stats.totalXp;
+      // Any of the three actions can also complete a random daily task: its reward is left out.
+      const total = async () => xpWithoutTasks(await api.progress(user.token));
       const { id, level } = catalog.questions[0]!;
       const card = catalog.recallCards[0]!;
       const chapter = catalog.chapters.find((c) => c.articleCount > 0)!;
@@ -48,16 +50,16 @@ test.describe('PROG-06 XP bookkeeping on the server', () => {
       const answered = await total();
       expect(answered - imported).toBe({ junior: 5, middle: 10, senior: 15 }[level] + 10);
 
-      // 2. A recall rating
+      // 2. A new card rated 4 or 5
       await api.rateCard(user.token, card.id, 5);
       const rated = await total();
-      expect(rated).toBeGreaterThan(answered);
+      expect(rated - answered).toBe(5);
 
       // 3. A first article read
       const { articles } = await api.chapter(chapter.id);
       await api.readArticle(user.token, articles[0]!.id);
+      expect((await total()) - rated).toBe(2);
       const { stats, xpLog } = await api.progress(user.token);
-      expect(stats.totalXp).toBeGreaterThan(rated);
 
       // 4. Nothing is granted outside the log
       expect(xpLog.reduce((sum, grant) => sum + grant.amount, 0)).toBe(stats.totalXp);

@@ -11,8 +11,9 @@ test.describe('PROG-07 Topic skill and medals', () => {
     'topic skill is the mean of the quiz share and the recall score',
     { tag: ['@REQ-PROG-07'] },
     async ({ api, catalog, user, signIn, dashboard, whyPanel }) => {
-      // 1. Account: half of the topic's questions right, a finished run, every recall card rated 5
-      // (all cards, not half: with half, the mean and the quiz share alone round to the same value)
+      // 1. Account: half of the topic's questions right, a finished run; of the recall cards a
+      // quarter rated 5, a quarter 3, a quarter 1, the rest unrated. Unrated cards count as 0 and a
+      // rating r as (r - 1) / 4: `/ rated` or `r / 5` would give another value.
       const cards = await api.recallCards();
       const { topicId, sectionId } = singleSectionTopics(catalog).find((t) =>
         cards.some((c) => c.topicId === t.topicId),
@@ -21,15 +22,19 @@ test.describe('PROG-07 Topic skill and medals', () => {
       const half = Math.floor(ids.length / 2);
       await importResults(api, user.token, results(ids, half, 0));
       await importRuns(api, user.token, [{ sectionId, daysAgo: 1, n: 10, y: 5 }]);
-      for (const card of cards.filter((c) => c.topicId === topicId)) {
-        await api.rateCard(user.token, card.id, 5);
+      const topicCards = cards.filter((c) => c.topicId === topicId);
+      const quarter = Math.floor(topicCards.length / 4);
+      const ratings = [5, 3, 1].flatMap((rating) => Array<number>(quarter).fill(rating));
+      for (const [i, rating] of ratings.entries()) {
+        await api.rateCard(user.token, topicCards[i]!.id, rating);
       }
 
       // 2. «Чому N?» shows the mean of the two parts
       await signIn(user);
       await dashboard.goto();
       await whyPanel.show();
-      const skill = Math.round(((half / ids.length + 1) / 2) * 100);
+      const recall = ratings.reduce((sum, r) => sum + (r - 1) / 4, 0) / topicCards.length;
+      const skill = Math.round(((half / ids.length + recall) / 2) * 100);
       await expect(whyPanel.topic(topicId)).toHaveAttribute('data-value', String(skill));
       await expect(whyPanel.topic(topicId)).toHaveAttribute('data-state', 'tested');
     },

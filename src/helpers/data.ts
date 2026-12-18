@@ -49,3 +49,6 @@ export function localDate(days = 0, timeZone = 'Europe/Kyiv'): string {
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 }
+
+/** Noon of a winter date in Kyiv (UTC+2), epoch ms: far from both midnights for `page.clock`. */
+export const noon = (date: string): number => Date.parse(`${date}T12:00:00+02:00`);

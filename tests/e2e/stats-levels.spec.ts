@@ -56,7 +56,7 @@ test.describe('PROG-01 Levels, rank names, level bar', () => {
         // 1. Guest: open dash, the guest store exists
         await dashboard.goto();
         await expect(dashboard.root).toBeVisible();
-        await expect.poll(() => readGuest(page)).not.toBeNull();
+        await expect.poll(async () => (await readGuest(page))?.daily?.date).toBeTruthy();
 
         // 2. One XP below the threshold: still the previous level, 1 XP left
         await seedGuest(page, { stats: stats(start - 1) });
@@ -93,7 +93,7 @@ test.describe('PROG-01 Levels, rank names, level bar', () => {
       const total = 1234;
       await dashboard.goto();
       await expect(dashboard.root).toBeVisible();
-      await expect.poll(() => readGuest(page)).not.toBeNull();
+      await expect.poll(async () => (await readGuest(page))?.daily?.date).toBeTruthy();
       await seedGuest(page, { stats: stats(total) });
       await profile.goto();
 
@@ -101,6 +101,11 @@ test.describe('PROG-01 Levels, rank names, level bar', () => {
       await expect(profile.xp).toHaveAttribute('data-value', String(total));
       await expect(profile.streak).toHaveAttribute('data-value', '2');
       await expect(profile.streakBest).toHaveAttribute('data-value', '5');
+
+      // Level 4 starts at 830 XP and takes 696: 404 into it, 58 %
+      await expect(profile.level).toHaveAttribute('data-value', '4');
+      await expect(profile.levelXp).toHaveAttribute('data-value', '404');
+      await expect(profile.levelProgress).toHaveAttribute('data-value', '58');
     },
   );
 
@@ -111,7 +116,7 @@ test.describe('PROG-01 Levels, rank names, level bar', () => {
       // 1. Guest with 500 XP: 136 of the 466 XP of level 3
       await dashboard.goto();
       await expect(dashboard.root).toBeVisible();
-      await expect.poll(() => readGuest(page)).not.toBeNull();
+      await expect.poll(async () => (await readGuest(page))?.daily?.date).toBeTruthy();
       await seedGuest(page, {
         stats: { totalXp: 500, streak: 0, longestStreak: 0, lastActiveDate: null },
       });

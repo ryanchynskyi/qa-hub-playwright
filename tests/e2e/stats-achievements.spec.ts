@@ -27,6 +27,10 @@ test.describe('PROG-10 Achievements', () => {
       for (const description of await stats.descriptions.all()) {
         await expect(description).toHaveText(/\S/);
       }
+      await expect(stats.names).toHaveCount(total);
+      for (const name of await stats.names.all()) {
+        await expect(name).toHaveText(/\S/);
+      }
       for (const row of await stats.rows.all()) {
         const value = await numberValue(row);
         const target = Number(await row.getAttribute('data-target'));

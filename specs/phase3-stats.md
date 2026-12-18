@@ -30,7 +30,7 @@ Checked against the app's code (cbe39410). These win over the rest of the plan.
 - A guest has no level, XP or streak in the top bar; those checks need an account.
 - Midnight tests start at 23:55, not 23:59, and move with `page.clock.fastForward('06:00')` (six
   minutes): a slow page load must not cross midnight by itself.
-- "No reload" is proved by `performance.timeOrigin`: the same value before and after.
+- "No reload" is proved by `markLoad(page)` (src/helpers/reload.ts), not by `performance.timeOrigin`.
 - No content counts: K, N, the number of achievements come from the catalog or from the page itself
   (`counter` `data-total` = number of rows).
 
@@ -65,6 +65,25 @@ Checked against the app's code (cbe39410). These win over the rest of the plan.
 **Reported, not asserted** (the app differs, or the requirement is silent): medals on /stats use
 accuracy while first-bronze/first-gold use the skill score; the level bar shows 100 % at 1 XP before the
 level; "Статистика" is the second row of the "Ще" sheet after Courses, not after Cards (XP-011).
+
+**After the review** (D:/projects/qa-patch/review-stats.md):
+
+- 1.1: the stat tiles test (1234 XP) also checks the profile bar away from 0: level 4, 404 XP into
+  it, 58 %. Every threshold row checks the bar at 0 only.
+- 2.4 (new): one guest in `Asia/Tokyo` crosses midnight at 23:55 + 6 min Tokyo time, when Kyiv is at
+  16:55: a day hard-coded to Kyiv stays on the old date. Chromium reports Kyiv as `Europe/Kiev`; the
+  app's `Intl` handles both names the same, so that is not a bug.
+- 5.1: of the topic's recall cards a quarter is rated 5, a quarter 3, a quarter 1, the rest unrated;
+  the expected skill is computed from `(rating - 1) / 4` over all cards. With every card rated 5 the
+  recall score was 1 whatever the formula.
+- 6.2 step 3: the mutant that drops `totalXp` from the `xp-history` query key is not written. The
+  query has the default `staleTime` 0, so /stats refetches on every mount and shows the new total
+  either way; only the instant before the refetch differs. The claim is not proven by any test.
+- API test of PROG-06: exact grants (rating 5 on a new card +5, first article +2) through
+  `xpWithoutTasks`, which now also leaves out `daily_all_done`.
+- 9.3: an article read on Tuesday adds its 3 minutes to this week (1380 s, delta -15 min).
+- 10.1: every achievement row has a non-empty name (`stats.names`). The bar inside a row has no test
+  id and is not checked.
 
 **API tests** (written by the main session): PROG-01 and PROG-06 in tests/api/progress-xp.spec.ts;
 the account's streak in tests/clock/streak.spec.ts (server clock). The 300 XP cap of an import is not

@@ -2,10 +2,9 @@
 // seed: tests/seed.spec.ts
 
 import { expect, test } from '../../src/fixtures';
+import { noon } from '../../src/helpers/data';
 import { seedGuest } from '../../src/helpers/guest-storage';
 import { attrs } from '../../src/helpers/locators';
-
-const noon = (date: string) => Date.parse(`${date}T12:00:00+02:00`);
 
 test.describe('PROG-09 The /stats page and the XP chart', () => {
   test(

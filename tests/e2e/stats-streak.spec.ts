@@ -3,10 +3,9 @@
 
 import type { Page } from '@playwright/test';
 import { expect, test } from '../../src/fixtures';
+import { noon } from '../../src/helpers/data';
 import { readGuest, seedGuest } from '../../src/helpers/guest-storage';
 import { markLoad } from '../../src/helpers/reload';
-
-const noon = (date: string) => new Date(`${date}T12:00:00+02:00`);
 
 const streak = async (page: Page) => (await readGuest(page))?.stats?.streak;
 
@@ -92,7 +91,7 @@ test.describe('PROG-05 Streak', () => {
       await page.clock.install({ time: noon('2027-03-10') });
       await dashboard.goto();
       await expect(dashboard.root).toBeVisible();
-      await expect.poll(() => readGuest(page)).not.toBeNull();
+      await expect.poll(async () => (await readGuest(page))?.daily?.date).toBeTruthy();
       await seedGuest(page, {
         stats: { totalXp: 0, streak: 6, longestStreak: 6, lastActiveDate: '2027-03-09' },
       });
@@ -122,7 +121,7 @@ test.describe('PROG-05 Streak', () => {
       await page.clock.install({ time: new Date('2027-03-10T23:55:00+02:00') });
       await dashboard.goto();
       await expect(dashboard.root).toBeVisible();
-      await expect.poll(() => readGuest(page)).not.toBeNull();
+      await expect.poll(async () => (await readGuest(page))?.daily?.date).toBeTruthy();
       await seedGuest(page, {
         stats: { totalXp: 0, streak: 3, longestStreak: 5, lastActiveDate: '2027-03-09' },
       });

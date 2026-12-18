@@ -7,7 +7,9 @@ import type { Catalog, Progress } from '../api/schemas';
  */
 export const xpWithoutTasks = ({ stats, xpLog }: Progress): number =>
   stats.totalXp -
-  xpLog.filter((g) => g.reason === 'daily_task').reduce((sum, g) => sum + g.amount, 0);
+  xpLog
+    .filter((g) => g.reason === 'daily_task' || g.reason === 'daily_all_done')
+    .reduce((sum, g) => sum + g.amount, 0);
 
 /** XP from `level` to the next one, written from the requirement (PROG-01), not from the app. */
 const xpToNext = (level: number): number => Math.round(100 * level ** 1.4);

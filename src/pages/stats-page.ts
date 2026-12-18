@@ -46,6 +46,8 @@ export class StatsPage {
   readonly counter: Locator;
   readonly rows: Locator;
   readonly descriptions: Locator;
+  /** The name of each row. */
+  readonly names: Locator;
 
   constructor(readonly page: Page) {
     this.root = page.getByTestId('stats');
@@ -76,6 +78,8 @@ export class StatsPage {
     this.counter = page.getByTestId('achievements-counter');
     this.rows = this.achievements.getByTestId('achievement');
     this.descriptions = this.achievements.getByTestId('achievement-desc');
+    // The name has no test id: it is the only bold text of a row.
+    this.names = this.rows.locator('b');
   }
 
   tab(key: StatsTab): Locator {

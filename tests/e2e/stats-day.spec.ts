@@ -115,4 +115,23 @@ test.describe("PROG-04 The user's day ends at local midnight", () => {
       },
     );
   }
+
+  test.describe('in another time zone', () => {
+    test.use({ timezoneId: 'Asia/Tokyo' });
+
+    test(
+      "the day ends at the user's midnight, not Kyiv's",
+      { tag: ['@REQ-PROG-04'] },
+      async ({ page, dashboard }) => {
+        // 1. Guest in Tokyo five minutes before midnight: in Kyiv it is 16:55 of the same day
+        await page.clock.install({ time: new Date('2027-03-10T23:55:00+09:00') });
+        await dashboard.goto();
+        await expect.poll(() => dailyDate(page)).toBe('2027-03-10');
+
+        // 2. Six minutes later it is the next day in Tokyo only
+        await page.clock.fastForward('06:00');
+        await expect.poll(() => dailyDate(page)).toBe('2027-03-11');
+      },
+    );
+  });
 });

@@ -2,10 +2,9 @@
 // seed: tests/seed.spec.ts
 
 import { expect, test } from '../../src/fixtures';
+import { noon } from '../../src/helpers/data';
 import { seedGuest } from '../../src/helpers/guest-storage';
 import { StatsPage } from '../../src/pages/stats-page';
-
-const noon = (date: string) => Date.parse(`${date}T12:00:00+02:00`);
 
 test.describe('PROG-09 The /stats page and the XP chart', () => {
   test(
@@ -63,7 +62,7 @@ test.describe('PROG-09 The /stats page and the XP chart', () => {
     'tiles, week chart, study time and its delta (XP-010, XP-012)',
     { tag: ['@REQ-PROG-09'] },
     async ({ page, dashboard, stats }) => {
-      // 1. Guest on Wednesday 2027-03-10 with two weeks of tallies
+      // 1. Guest on Wednesday 2027-03-10 with two weeks of tallies and an article read on Tuesday
       await page.clock.install({ time: noon('2027-03-10') });
       await dashboard.goto();
       await expect(dashboard.root).toBeVisible();
@@ -72,6 +71,7 @@ test.describe('PROG-09 The /stats page and the XP chart', () => {
         tallies: {
           sql: { n: 87, y: 51, weeks: { '2027-03-08': [30, 21], '2027-03-01': [57, 30] } },
         },
+        articlesRead: { 'pw-article': noon('2027-03-09') },
         xpLog: [
           { reason: 'recall', amount: 999, at: noon('2027-03-07') },
           { reason: 'recall', amount: 120, at: noon('2027-03-08') },
@@ -104,15 +104,16 @@ test.describe('PROG-09 The /stats page and the XP chart', () => {
       await expect(stats.weekDay('2027-03-08')).toHaveAttribute('aria-label', 'пн: 120 XP');
       await expect(stats.weekDay('2027-03-08')).toHaveAttribute('title', 'пн: 120 XP');
 
-      // 3. 30 answers of 40 s this week against 57 last week
-      await expect(stats.time).toHaveAttribute('data-value', '1200');
-      await expect(stats.time).toHaveText('≈ 20 хв');
-      await expect(stats.timeDelta).toHaveAttribute('data-value', '-18');
-      await expect(stats.timeDelta).toHaveText('▼ 18 хв від минулого тижня');
+      // 3. 30 answers of 40 s and an article of 3 min this week against 57 answers last week
+      await expect(stats.time).toHaveAttribute('data-value', '1380');
+      await expect(stats.time).toHaveText('≈ 23 хв');
+      await expect(stats.timeDelta).toHaveAttribute('data-value', '-15');
+      await expect(stats.timeDelta).toHaveText('▼ 15 хв від минулого тижня');
 
       // 4. Above an hour the minutes are rounded to 5
       await seedGuest(page, {
         tallies: { sql: { n: 100, y: 60, weeks: { '2027-03-08': [100, 60] } } },
+        articlesRead: {},
       });
       await page.reload();
       await expect(stats.time).toHaveAttribute('data-value', '4000');
