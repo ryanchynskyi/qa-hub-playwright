@@ -1,0 +1,14 @@
+A current topic beyond the first six is folded away.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..06db12b9 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -114,7 +114,7 @@ export function KnowledgeBase() {
+   }
+ 
+   const topics = idx.catalog.topics;
+-  const kept = topics.filter((tp, i) => i < TOPICS_SHOWN || tp.id === chapter?.topicId);
++  const kept = topics.filter((tp, i) => i < TOPICS_SHOWN);
+   const folded = topics.length - kept.length;
+   const searchOpen = searchOpenAt === pathname;
+   const chapterField =

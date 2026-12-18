@@ -17,3 +17,6 @@
 - [Copy key lists](copy-key-lists.md) — keys/ids in an expect come whole from test-ids or the walk
 - [Throwaway account cleanup](throwaway-account-cleanup.md) — keep email in localStorage, token via /auth/refresh; delete every account before the report
 - [Every checklist id](every-checklist-id.md) — each id of the brief, ranges expanded, has a scenario or a line saying why not
+- [Root is not recovery](root-is-not-recovery.md) — a retry is proved by the content, when the error card lies inside the same root
+- [Every entry of a start](every-entry-of-a-start.md) — several buttons that start the same thing are several code paths: a scenario for each
+- [The build has the code](build-has-the-code.md) — "nothing is sent" needs a control case where it is sent

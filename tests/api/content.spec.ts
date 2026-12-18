@@ -88,6 +88,51 @@ test.describe('knowledge base search', { tag: ['@prod-safe'] }, () => {
     expect(hits.length).toBeLessThanOrEqual(5);
   });
 
+  test(
+    'every word of the query must be in the article',
+    { tag: ['@REQ-KB-05'] },
+    async ({ api }) => {
+      expect(await api.search('join')).not.toEqual([]);
+      expect(await api.search('join zzqqxx')).toEqual([]);
+      // Words, not a phrase: no article has them in this order.
+      expect(await api.search('join left')).not.toEqual([]);
+    },
+  );
+
+  test(
+    'articles with the word in the title come first',
+    { tag: ['@REQ-KB-05'] },
+    async ({ api }) => {
+      const hits = await api.search('join', 50);
+      const inTitle = hits.map((hit) => hit.title.toLowerCase().includes('join'));
+      expect(inTitle).toContain(true);
+      expect(inTitle).toContain(false);
+      expect(inTitle.lastIndexOf(true)).toBeLessThan(inTitle.indexOf(false));
+    },
+  );
+
+  test('Cyrillic letters match in any case', { tag: ['@REQ-KB-05'] }, async ({ api }) => {
+    const ids = async (q: string) => (await api.search(q)).map((hit) => hit.articleId);
+    const lower = await ids('первинний ключ');
+    expect(lower).not.toEqual([]);
+    expect(await ids('ПЕРВИННИЙ КЛЮЧ')).toEqual(lower);
+    // The texts have this one with a capital only, so the index must fold the case too.
+    expect(await ids('тестова піраміда')).not.toEqual([]);
+  });
+
+  test('40 articles at most without a limit', { tag: ['@REQ-KB-05'] }, async ({ api }) => {
+    expect((await api.search('the', 50)).length).toBeGreaterThan(40);
+    expect(await api.search('the')).toHaveLength(40);
+  });
+
+  test('English searches the English texts', { tag: ['@REQ-KB-06'] }, async ({ api }) => {
+    const [first] = await api.search('primary key', undefined, 'en');
+    expect(first?.title).toMatch(/primary key/i);
+    // The same word is in the Ukrainian texts, and only there.
+    expect(await api.search('первинний ключ')).not.toEqual([]);
+    expect(await api.search('первинний ключ', undefined, 'en')).toEqual([]);
+  });
+
   const invalid = [
     { name: 'query shorter than 2 characters', query: 'q=j' },
     { name: 'limit above 50', query: 'q=join&limit=51' },

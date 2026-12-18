@@ -1,0 +1,14 @@
+A capped list looks complete.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..277a7e90 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -789,7 +789,7 @@ function SearchResults({
+       {(hits.length > 0 || sections.length === 0) && (
+         <h2 className="kbres-n" data-testid="search-count" data-value={hits.length}>
+           {t.kb.found(hits.length)}
+-          {hits.length === 40 ? '+' : ''}
++          {''}
+         </h2>
+       )}
+       {hits.map((h) => (

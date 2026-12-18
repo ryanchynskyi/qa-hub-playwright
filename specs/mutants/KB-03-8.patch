@@ -1,0 +1,14 @@
+"Previous" opens the same chapter again.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..f61a7704 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -1150,7 +1150,7 @@ function ChapterView({
+       </div>
+       <div className="kbnav">
+         {prev ? (
+-          <Link to={`/kb/${chapter.topicId}/${prev.id}`} data-testid="kb-prev" data-key={prev.id}>
++          <Link to={`/kb/${chapter.topicId}/${chapter.id}`} data-testid="kb-prev" data-key={prev.id}>
+             <span className="kbnav-d">← {t.kb.prevChapter}</span>
+             <span className="kbnav-t">{prev.title}</span>
+           </Link>

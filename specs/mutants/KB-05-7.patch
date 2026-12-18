@@ -1,0 +1,14 @@
+Chapter hits are case-sensitive.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..874d3e14 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -713,7 +713,7 @@ type SectionHit = {
+ 
+ /** Topics (by name) and chapters (by title and subtitle) matched on the loaded catalog. */
+ function sectionHits(idx: CatalogIndex, q: string): SectionHit[] {
+-  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
++  const words = q.split(/\s+/).filter(Boolean);
+   if (!words.length) return [];
+   const out: SectionHit[] = [];
+   for (const tp of idx.catalog.topics) {

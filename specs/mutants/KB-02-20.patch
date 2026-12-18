@@ -1,0 +1,14 @@
+Escape does not close the sheet.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..a5850f55 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -624,7 +624,7 @@ function ChapterSheet({
+         tabIndex={-1}
+         data-testid="kb-picker-sheet"
+         data-view={view}
+-        onKeyDown={(e) => sheetKeyDown(e, panel.current, onClose)}
++        onKeyDown={(e) => sheetKeyDown(e, panel.current, () => {})}
+       >
+         <div className="kbsheet-head">
+           <h2 data-testid="kb-picker-title">{t.kb.pickChapter}</h2>

@@ -1,0 +1,14 @@
+Opening a topic does not fold the current one.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..61ab7e76 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -653,7 +653,7 @@ function ChapterSheet({
+           {view === 'topics' &&
+             idx.catalog.topics.map((tp) => {
+               const chapters = idx.chaptersByTopic.get(tp.id) ?? [];
+-              const isOpen = tp.id === topic;
++              const isOpen = tp.id === topic || tp.id === currentTopic;
+               return (
+                 <div key={tp.id}>
+                   <button

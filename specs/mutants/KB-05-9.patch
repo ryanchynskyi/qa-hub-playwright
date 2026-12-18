@@ -1,0 +1,14 @@
+One matching word is enough.
+diff --git a/apps/api/src/routes/kb.ts b/apps/api/src/routes/kb.ts
+index 6bb29889..0144d894 100644
+--- a/apps/api/src/routes/kb.ts
++++ b/apps/api/src/routes/kb.ts
+@@ -132,7 +132,7 @@ export const kbRoutes: FastifyPluginAsync = async (app) => {
+     const { lang } = langQuerySchema.parse(req.query);
+     const query = normalizeSearch(q);
+     const words = query.split(/\s+/);
+-    const rows = (await searchIndex(lang)).filter((r) => words.every((w) => r.search.includes(w)));
++    const rows = (await searchIndex(lang)).filter((r) => words.some((w) => r.search.includes(w)));
+     return rank(rows, query, words, limit);
+   });
+ };

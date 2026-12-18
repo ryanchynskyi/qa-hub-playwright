@@ -3,10 +3,10 @@
 import type { Catalog } from '../../src/api/schemas';
 import { EnOffer } from '../../src/components/en-offer';
 import { expect, test } from '../../src/fixtures';
+import { chaptersOf } from '../../src/helpers/kb';
 import { readStorage } from '../../src/helpers/storage';
 
-const firstSqlChapter = (catalog: Catalog): string =>
-  catalog.chapters.filter((c) => c.topicId === 'sql').sort((a, b) => a.order - b.order)[0]!.id;
+const firstSqlChapter = (catalog: Catalog): string => chaptersOf(catalog, 'sql')[0]!.id;
 
 test.describe('GEN-18 Available in English offer: a new English-browser visitor', () => {
   test.use({ locale: 'en-US', visitor: 'fresh' });

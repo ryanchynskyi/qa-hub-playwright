@@ -1,0 +1,14 @@
+The sidebar shows 7 topics.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..66dbc485 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -42,7 +42,7 @@ function articleLevel(a: { level?: string | null }): string | null {
+ const openedStore = createStore<ReadonlySet<string>>(new Set());
+ 
+ /** The sidebar lists this many topics; the current one is always among them, the rest fold. */
+-const TOPICS_SHOWN = 6;
++const TOPICS_SHOWN = 7;
+ 
+ const num = (i: number) => String(i + 1).padStart(2, '0');
+ 
