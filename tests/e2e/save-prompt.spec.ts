@@ -178,25 +178,28 @@ test.describe('FB-11 Save box in the other places', () => {
       api,
       catalog,
       user,
-      authedPage: _signedIn,
+      authedPage: page,
       leaderboard,
       dashboard,
       recall,
       savePrompt,
     }) => {
       await earnXp(api, user.token, catalog);
-      // All of today's tasks done: the state that brings a guest the streak box.
-      await finishDailyTasks(api, user.token, catalog);
 
       // 1. Open the leaderboard
       await leaderboard.goto();
       await expect(leaderboard.table).toBeVisible();
       await expect(leaderboard.guestCta).toHaveCount(0);
 
-      // 2. Open the dashboard
+      // 2. Open the dashboard: tasks still open, the state that brings a guest the quiet row
       await dashboard.goto();
       await expect(dashboard.root).toBeVisible();
       await expect(savePrompt.guestRow).toHaveCount(0);
+
+      // All of today's tasks done: the state that brings a guest the streak box instead of the row.
+      await finishDailyTasks(api, user.token, catalog);
+      await page.reload();
+      await expect(dashboard.root).toBeVisible();
       await expect(savePrompt.box('streak')).toHaveCount(0);
 
       // 3. Finish a short Recall session
