@@ -14,3 +14,4 @@ for a session again, so `signIn(user)` through the API has no effect on that pag
 **Why:** two tests of phase3-courses were red on the first run for this reason; the plan had the order.
 **How to apply:** sign in before the first `goto` (`authedPage`, or `signIn(user)` first), or through
 the form (`auth.goto('login')`, `auth.login(user)`) when the guest visit is part of the scenario.
+Logging in with `fetch` inside the page also leaves the app a guest: sign in through `/login` (2026-12-17, phase3-social planner walk).
