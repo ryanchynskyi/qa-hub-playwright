@@ -1,0 +1,14 @@
+A recall rating of 4 or 5 grants 4 XP.
+diff --git a/packages/shared/src/engine/xp.ts b/packages/shared/src/engine/xp.ts
+index c4418ba6..0234ceb0 100644
+--- a/packages/shared/src/engine/xp.ts
++++ b/packages/shared/src/engine/xp.ts
+@@ -6,7 +6,7 @@ export const XP_RULES = {
+   /** A question answered correctly again: at most once per question per local day. */
+   repeatCorrect: 1,
+   recallDue: 3,
+-  recallDueGood: 5, // rating 4 or 5
++  recallDueGood: 4, // rating 4 or 5
+   articleFirstRead: 2,
+   /** Once per section per local day: a retake still records, but pays no bonus. */
+   quizBonus: 20,
