@@ -38,6 +38,7 @@ test.describe('PROG-10 Achievements', () => {
         await expect(row).toContainText(`${Math.min(value, target)}/${target}`);
       }
       await expect(stats.achievement('level-3')).toContainText('2/3');
+      await expect(stats.achievementBar('level-3')).toHaveAttribute('style', /width: 67%/);
 
       // 2. «Майже»: at least halfway and locked
       await stats.filter('near').click();

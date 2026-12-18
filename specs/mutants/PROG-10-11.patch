@@ -1,0 +1,14 @@
+The bar of an achievement row stays empty.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..f546f987 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -202,7 +202,7 @@ function AchRow({
+         <small data-testid={desc ? 'achievement-desc' : undefined}>{text.desc}</small>
+         <div className="st-pr">
+           <span className="st-bx st-bx-s">
+-            <i className="gold" style={{ width: `${Math.round((cur / a.target) * 100)}%` }} />
++            <i className="gold" style={{ width: '0%' }} />
+           </span>
+           <span>
+             {cur}/{a.target}

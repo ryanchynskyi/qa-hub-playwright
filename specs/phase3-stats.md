@@ -82,8 +82,8 @@ level; "Статистика" is the second row of the "Ще" sheet after Course
 - API test of PROG-06: exact grants (rating 5 on a new card +5, first article +2) through
   `xpWithoutTasks`, which now also leaves out `daily_all_done`.
 - 9.3: an article read on Tuesday adds its 3 minutes to this week (1380 s, delta -15 min).
-- 10.1: every achievement row has a non-empty name (`stats.names`). The bar inside a row has no test
-  id and is not checked.
+- 10.1: every achievement row has a non-empty name (`stats.names`), and the bar of `level-3` (2/3) is
+  filled to 67 % (`stats.achievementBar(id)`, located by class: the bar has no test id).
 
 **API tests** (written by the main session): PROG-01 and PROG-06 in tests/api/progress-xp.spec.ts;
 the account's streak in tests/clock/streak.spec.ts (server clock). The 300 XP cap of an import is not

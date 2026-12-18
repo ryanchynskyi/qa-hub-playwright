@@ -112,6 +112,11 @@ export class StatsPage {
     return byTestId(this.achievements, 'achievement', id);
   }
 
+  /** The progress bar of a row: no test id, its fill is the inline width of the bar's only `i`. */
+  achievementBar(id: string): Locator {
+    return this.achievement(id).locator('.st-bx i');
+  }
+
   async goto(tab: StatsTab = 'overview'): Promise<void> {
     await this.page.goto(tab === 'overview' ? 'stats' : `stats?tab=${tab}`);
     await expect(this.root).toHaveAttribute('data-tab', tab);
