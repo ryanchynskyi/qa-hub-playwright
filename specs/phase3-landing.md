@@ -50,6 +50,9 @@ Scenarios:
 7. No `stickyCta`: `landing-sticky-cta` is not an id of the app any more, so its absence proves nothing. S9 scrolls to
    the author card instead and checks that the one `landing.start` left the screen.
 8. The review view has two h1 (finding 1): reported as an app defect, no test until it is fixed.
+9. After the review, S13: the answer is wrong on purpose, and the live region must contain the right option's
+   text without backticks (`QuestionCard.tsx`, `announced`); "not empty" let a region that always says
+   «Правильно» pass (mutant NFR-13-10).
 
 ## Ambiguities and findings (app vs requirement)
 

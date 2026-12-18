@@ -1,0 +1,14 @@
+«Назад» of an API course article leads into the Playwright course.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..851327be 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -478,7 +478,7 @@ function ArticleStep({
+         />
+       </article>
+       <Foot
+-        back={prev ? { to: stepHref(chapter.id, prev, def.base), key: prev.key } : undefined}
++        back={prev ? { to: stepHref(chapter.id, prev, '/course/playwright'), key: prev.key } : undefined}
+         next={{ to: nextHref, key: next?.key ?? 'result', label: nextLabel }}
+       />
+     </div>

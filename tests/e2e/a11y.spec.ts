@@ -75,25 +75,29 @@ test.describe('NFR-13 Headings, live region, zoom and field size', () => {
   test(
     'the live region is empty before the answer and gets the verdict only after quiz/check responds',
     { tag: ['@REQ-NFR-13'] },
-    async ({ page, quiz, catalog }) => {
+    async ({ page, quiz, catalog, api }) => {
       // 1. A quick run: the region is there and empty
-      await quiz.gotoQuick(catalog.sections[0]!.id);
+      const section = catalog.sections[0]!.id;
+      await quiz.gotoQuick(section);
       await expect(quiz.liveRegion).toHaveCount(1);
       await expect(quiz.liveRegion).toHaveText('');
+      const id = await quiz.currentQuestionId();
+      const right = await api.correctIndex(id);
+      const { options } = (await api.questions(section)).find((q) => q.id === id)!;
 
-      // 2. While the check is pending nothing is announced
+      // 2. While the check of a wrong answer is pending nothing is announced
       const release = await holdRequests(page, /\/quiz\/check$/);
       const sent = recordUrls(page, 'quiz/check');
-      await quiz.optionAt(1).click();
+      await quiz.option(right === 0 ? 1 : 0).click();
       await expect.poll(() => sent.length).toBe(1);
       await expect(quiz.liveRegion).toHaveText('');
       await expect(quiz.verdict).toHaveCount(0);
 
-      // 3. The response brings the verdict into the same region
+      // 3. The response brings the verdict and the right option (its text without backticks)
       await release();
-      await expect(quiz.verdict).toBeVisible();
+      await expect(quiz.verdict).toHaveAttribute('data-state', 'wrong');
       await expect(quiz.liveRegion).toHaveCount(1);
-      await expect(quiz.liveRegion).not.toHaveText('');
+      await expect(quiz.liveRegion).toContainText(options[right]!.replaceAll('`', ''));
     },
   );
 

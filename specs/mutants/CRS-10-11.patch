@@ -1,0 +1,14 @@
+A card rated inside the API course is recorded to the Playwright course.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..2ec49308 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -948,7 +948,7 @@ function CardsStep({
+     if (!run.shown || run.pending) return;
+     setRun((r) => ({ ...r, pending: true, error: null }));
+     try {
+-      await store.rate(card, rating, def.slug);
++      await store.rate(card, rating, 'playwright');
+       if (run.i + 1 >= ids.length) {
+         void navigate(`${def.base}/${chapter.id}/result`);
+         return;

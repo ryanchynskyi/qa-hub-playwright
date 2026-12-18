@@ -169,7 +169,7 @@ export function withMistakes(record: CourseRecord, questionIds: string[]): Cours
 export async function longestCodeArticle(
   api: ApiClient,
   chapters: CourseChapter[],
-): Promise<{ chapter: CourseChapter; n: number; length: number }> {
+): Promise<{ chapter: CourseChapter; n: number }> {
   const found = await Promise.all(
     chapters.map(async (chapter) =>
       (await api.chapter(chapter.id)).articles.map(({ html }, i) => {

@@ -1,7 +1,8 @@
 // spec: specs/phase3-courses.md
 // seed: tests/seed.spec.ts
 import { expect, test } from '../../src/fixtures';
-import { API_COURSE_CHAPTERS } from '../../src/helpers/course';
+import { answerInCourse, API_COURSE_CHAPTERS } from '../../src/helpers/course';
+import { attrs } from '../../src/helpers/locators';
 import { articleStep } from '../../src/pages/course-step-page';
 
 test.describe('CRS-10 The API course', () => {
@@ -49,13 +50,19 @@ test.describe('CRS-10 The API course', () => {
     async ({ page, coursePage, courseStep, api }) => {
       const second = (await api.chapter('api-cs')).articles[1]!.id;
 
-      // 1. The chip of article 2 opens it under /course/api
+      // 1. The panel CTA and the chip of article 2 lead under /course/api
       await coursePage.goto('api');
+      await expect(coursePage.panelCta).toHaveAttribute('href', '/course/api/api-cs/article/1');
       const chip = coursePage.step('api-cs', articleStep(second));
       await expect(chip).toBeVisible();
       await chip.click();
       await expect(page).toHaveURL('course/api/api-cs/article/2');
       await expect(courseStep.article).toHaveAttribute('data-key', second);
+      // every outline item and «Назад» stay in the chapter of the API course
+      const hrefs = await attrs(courseStep.outlineItems, 'href');
+      expect(hrefs.length, 'outline items').toBeGreaterThan(2);
+      for (const href of hrefs) expect(href).toMatch(/^\/course\/api\/api-cs\/[a-z]+(\/\d+)?$/);
+      await expect(courseStep.back).toHaveAttribute('href', '/course/api/api-cs/article/1');
 
       // 2. «Далі» stays in the API course
       await expect(courseStep.next).toBeVisible();
@@ -125,6 +132,52 @@ test.describe('CRS-10 The API course', () => {
       await expect(courses.cta('api')).toHaveAttribute('data-state', 'continue');
       await expect(courses.cta('playwright')).toHaveAttribute('data-state', 'start');
       await expect(courses.progress('playwright')).toHaveAttribute('data-value', '0');
+    },
+  );
+
+  test(
+    'Тест and Картки of the API course record to it and leave to its own steps',
+    { tag: '@REQ-CRS-10' },
+    async ({ page, courseStep, quiz, recall, api, catalog, user, signIn }) => {
+      // the app's order: catalog order, questions with code make Практика, the rest Тест
+      const withCode = new Set(
+        (await api.questions('api')).filter((q) => q.code !== '').map((q) => q.id),
+      );
+      const plain = catalog.questions
+        .filter((q) => q.chapterId === 'api-cs' && !withCode.has(q.id))
+        .map((q) => q.id);
+      const cards = catalog.recallCards.filter((c) => c.chapterId === 'api-cs').map((c) => c.id);
+      const [lastQuestion, lastCard] = [plain.at(-1)!, cards.at(-1)!];
+      // all but the last of each are done inside the API course, so the steps open at the last one
+      for (const id of plain.slice(0, -1)) await answerInCourse(api, user.token, id, 'api');
+      for (const id of cards.slice(0, -1)) await api.rateCard(user.token, id, 5, 'api');
+      await signIn(user);
+
+      // 1. The last Тест question, answered in the UI, lands in the API course's record
+      await courseStep.gotoStep('api-cs', 'test', 'api');
+      await expect(quiz.question).toHaveAttribute('data-key', lastQuestion);
+      await expect(courseStep.finish).toHaveAttribute('href', '/course/api/api-cs/result');
+      await quiz.answerCorrectly(api);
+      await expect
+        .poll(async () => (await api.progress(user.token)).courses.api?.questions)
+        .toHaveProperty([lastQuestion]);
+
+      // 2. Leaving the Тест goes to the Картки of the same chapter
+      await quiz.next.click();
+      await expect(page).toHaveURL('course/api/api-cs/cards');
+
+      // 3. The last card, rated in the UI, lands in the record and leads to the chapter result
+      await expect(recall.card).toHaveAttribute('data-key', lastCard);
+      await recall.showAnswer();
+      await recall.rate(5).click();
+      await expect(page).toHaveURL('course/api/api-cs/result');
+      await expect
+        .poll(async () => (await api.progress(user.token)).courses.api?.cards)
+        .toHaveProperty([lastCard]);
+
+      // 4. The result's buttons stay in the API course (articles unread: the yellow one opens the first)
+      await expect(courseStep.next).toHaveAttribute('href', '/course/api/api-cs/article/1');
+      await expect(courseStep.summaryLink).toHaveAttribute('href', '/course/api/done');
     },
   );
 });

@@ -1,0 +1,14 @@
+«Завершити» of an API course Тест opens a Playwright course result.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..8015095c 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -768,7 +768,7 @@ function RunStep({
+                   </Link>
+                 )
+               ) : (
+-                <Link to={resultHref} className="btn ghost" data-testid="course-finish">
++                <Link to={`/course/playwright/${chapter.id}/result`} className="btn ghost" data-testid="course-finish">
+                   {t.run.finish}
+                 </Link>
+               )}

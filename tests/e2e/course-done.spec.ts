@@ -21,9 +21,9 @@ const scoredTotal = (course: CourseChapter[]) =>
 
 const anyQuestion = (c: CourseChapter) => c.plain[0] ?? c.code[0]!;
 
-/** The first chapter from place 4 on with a code question that is not one of `taken`. */
+/** The first chapter from place 4 on with a code question and a Тест that is not one of `taken`. */
 const codeChapter = (course: CourseChapter[], taken: CourseChapter[]) =>
-  course.slice(3).find((c) => c.code.length > 0 && !taken.includes(c))!;
+  course.slice(3).find((c) => c.code.length > 0 && c.plain.length > 0 && !taken.includes(c))!;
 
 test.describe('CRS-07 Course summary /course/<slug>/done', () => {
   test(
@@ -83,7 +83,8 @@ test.describe('CRS-07 Course summary /course/<slug>/done', () => {
       await expect(courseDone.score).toHaveAttribute('data-total', String(total));
       await expect(courseDone.score).toContainText(`${Math.round((correct / total) * 100)}%`);
 
-      // 3. XP: every article read plus the one first right answer
+      // 3. XP: every article read plus the one first right answer. Articles count even when they
+      // earned no XP: the app's documented shortcut (`chapterXp`, apps/web/src/lib/course.ts).
       const articles = course.flatMap((c) => c.articles).length;
       const level = catalog.questions.find((q) => q.id === right)!.level;
       await expect(courseDone.xp).toHaveAttribute(
@@ -104,6 +105,7 @@ test.describe('CRS-07 Course summary /course/<slug>/done', () => {
 
       // 5. Enter with nothing focused opens /recall
       await expect(courseDone.recall).toBeVisible();
+      await expect(courseDone.recall).toHaveAttribute('href', '/recall');
       await page.keyboard.press('Enter');
       await expect(page).toHaveURL('recall');
     },

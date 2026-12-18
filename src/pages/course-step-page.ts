@@ -108,8 +108,9 @@ export class CourseStepPage {
   async gotoStep(
     chapterId: string,
     step: 'practice' | 'test' | 'cards' | 'result' | 'retry',
+    slug: CourseSlug = 'playwright',
   ): Promise<void> {
-    await this.page.goto(`course/playwright/${chapterId}/${step}`);
+    await this.page.goto(`course/${slug}/${chapterId}/${step}`);
   }
 
   /**

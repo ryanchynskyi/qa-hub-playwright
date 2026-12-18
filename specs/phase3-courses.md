@@ -86,6 +86,17 @@ Scenarios:
 10. 3.3 step 1 checks `courseStep.next` of article 1 only.
 11. `course_done` (analytics, once per browser) has no scenario: nothing is sent under WebDriver (NFR-06), and the key
     in localStorage alone would not prove the event.
+12. After the review: 2.2 also asserts the hrefs that carry `def.base` — `course-panel-cta` of the guest's
+    course page, every `course-outline-item` and `course-back` of article 2. New 2.5 «Тест and Картки of the API
+    course record to it and leave to its own steps» @REQ-CRS-10: the record of 2.4 held for articles only, but
+    `CourseStep` passes `def.slug` also to `store.answer` and `store.rate`. The user answers all Тест
+    questions of api-cs but the last and rates all cards but the last through the API (course `api`), so the
+    steps open at the last one (catalog order, as `buildCourse`); the UI answer and rating each land in
+    `progress.courses.api`; `course-finish` → `/course/api/api-cs/result`; leaving the Тест opens
+    `/course/api/api-cs/cards`, the last rating `…/result`; there `course-next` → article 1 and
+    `course-summary-link` → `/course/api/done`. Mutants CRS-10-10…19.
+13. 1.2 also asserts the href of `course-done-recall` (Enter has its own `navigate`), mutant CRS-07-13. 1.3:
+    `codeChapter` also needs a Тест (`plain`), else its row score would come from Практика.
 
 ## Where the app differs from the requirement, and ambiguities
 
