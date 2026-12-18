@@ -21,7 +21,12 @@ Already covered, do not re-plan: <spec files and what they test>.
 
 Rules: test ids only from $APP_DIR/docs/test-ids.md; tag each scenario @REQ-<ID>; data and
 answers through the ApiClient (src/api/client.ts), never hard-coded content; note every place
-where the app differs from the requirement.
+where the app differs from the requirement. UI scenarios only for what the user must see; what the
+API alone proves goes to "API tests". One @REQ per scenario, at most 5 steps; anything beyond the
+requirement goes to "Ideas". Generated data (daily tasks, plan cards): read how the code picks it and
+plan the setup that gives the wanted form, never a retry or skip branch; if no setup exists, record it
+in Ambiguities. Server rejections (400/404/409) and response shapes: sign in, then `fetch('/api/…',
+{ credentials: 'include' })` in browser_evaluate (a body-less POST without a JSON content-type).
 Past quiz runs: `importRuns` (src/helpers/runs.ts) puts them on any day without the server clock; they
 fill the home's week and topic rows, grant no XP and do not move readiness or `skill-*`, which count
 answers (`finishRun`).
