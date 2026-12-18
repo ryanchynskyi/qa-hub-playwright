@@ -6,6 +6,9 @@ import { expect, test } from '../../src/fixtures';
 import { attrs } from '../../src/helpers/locators';
 import { ProjectsPage } from '../../src/pages/projects-page';
 
+// The owner's project texts are private and CI reports are public: a failure keeps no trace or screenshot.
+test.use({ trace: 'off', screenshot: 'off' });
+
 /**
  * Whether `el` shows `text`, spaces collapsed as in `toContainText`. A boolean for `expect.poll`:
  * a failure must not print the owner's private text.

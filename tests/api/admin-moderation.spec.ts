@@ -5,6 +5,9 @@ import { expect, test } from '../../src/fixtures';
 import { ownerComment } from '../../src/helpers/comments';
 import { uniqueText } from '../../src/helpers/data';
 
+// The owner's project texts are private and CI reports are public: a failure keeps no trace or screenshot.
+test.use({ trace: 'off', screenshot: 'off' });
+
 test.describe('GET /admin/chat/bans', () => {
   test(
     'a ban puts the account on the list, an unban takes it off',
