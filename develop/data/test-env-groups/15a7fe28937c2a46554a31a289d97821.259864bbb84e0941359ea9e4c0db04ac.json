@@ -1,0 +1,1 @@
+{"id":"15a7fe28937c2a46554a31a289d97821.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/quiz-reset.spec.ts › POST /me/sections/:id/reset › a guest gets 401","name":"a guest gets 401","status":"passed","testResultsByEnv":{"default":"58b35581d51121ded42f48240f694ba4"}}
