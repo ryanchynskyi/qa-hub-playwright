@@ -1,0 +1,14 @@
+The score is the share of rated cards.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..8d1950a5 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -674,7 +674,7 @@ function SetupView({
+         {[...scored]
+           .sort((x, y) => x.recall.score - y.recall.score)
+           .map((r) => {
+-            const p = Math.round(r.recall.score * 100);
++            const p = Math.round((r.recall.rated / r.recall.total) * 100);
+             const hot = r.topicId === weakRecall;
+             return (
+               <div

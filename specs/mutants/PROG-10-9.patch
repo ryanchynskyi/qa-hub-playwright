@@ -1,0 +1,14 @@
+A row shows the progress without its target.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..0ff83ded 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -205,7 +205,7 @@ function AchRow({
+             <i className="gold" style={{ width: `${Math.round((cur / a.target) * 100)}%` }} />
+           </span>
+           <span>
+-            {cur}/{a.target}
++            {cur}
+           </span>
+         </div>
+       </div>

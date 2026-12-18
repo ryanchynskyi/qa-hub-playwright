@@ -1,0 +1,14 @@
+«Вивчаю» counts the known cards too.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..a7104fb8 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -222,7 +222,7 @@ function SetupView({
+   // New + due + known + learning = every card of the scope (see `recallBuckets`).
+   const buckets = recallBuckets(scopeCards, cardProgress, now);
+   const know = buckets.know.length;
+-  const learning = buckets.learning.length;
++  const learning = all.later.length;
+   const reviewed = all.due.length + all.later.length;
+ 
+   const rows = useMemo(() => topicSkills(idx.catalog, skill, now), [idx, skill, now]);

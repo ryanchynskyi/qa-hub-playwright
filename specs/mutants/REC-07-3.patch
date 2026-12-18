@@ -1,0 +1,14 @@
+Exactly 80 % is the middle verdict.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..5bb665f5 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -79,7 +79,7 @@ export function finalRatings<T extends { card: { id: string } }>(got: T[]): T[]
+ 
+ export function verdictKey(know: number, n: number): 'avgHigh' | 'avgMid' | 'avgLow' {
+   const share = n ? know / n : 0;
+-  return share >= 0.8 ? 'avgHigh' : share >= 0.5 ? 'avgMid' : 'avgLow';
++  return share > 0.8 ? 'avgHigh' : share >= 0.5 ? 'avgMid' : 'avgLow';
+ }
+ 
+ /**

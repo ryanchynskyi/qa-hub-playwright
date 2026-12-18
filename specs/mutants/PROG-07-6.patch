@@ -1,0 +1,14 @@
+The medal follows the rounded accuracy.
+diff --git a/apps/web/src/lib/stats.ts b/apps/web/src/lib/stats.ts
+index 2e8118dc..9ec27dc2 100644
+--- a/apps/web/src/lib/stats.ts
++++ b/apps/web/src/lib/stats.ts
+@@ -54,7 +54,7 @@ export function accuracyMedal(n: number, y: number) {
+   if (n < MEDAL_MIN_ANSWERS) {
+     return { badge: null, next: null, answersLeft: MEDAL_MIN_ANSWERS - n };
+   }
+-  const pct = (y / n) * 100;
++  const pct = Math.round((y / n) * 100);
+   const earned = [...TIERS].reverse().find((t) => pct >= t.at);
+   const next = TIERS.find((t) => pct < t.at);
+   return {

@@ -1,0 +1,13 @@
+Fields are 15 px on a phone.
+diff --git a/apps/web/src/styles/app-forms.css b/apps/web/src/styles/app-forms.css
+index b4ad43b4..f0ba541d 100644
+--- a/apps/web/src/styles/app-forms.css
++++ b/apps/web/src/styles/app-forms.css
+@@ -899,6 +899,6 @@ input.ck:checked::before {
+   input,
+   textarea,
+   select {
+-    font-size: 16px !important;
++    font-size: 15px !important;
+   }
+ }

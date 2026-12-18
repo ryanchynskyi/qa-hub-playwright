@@ -1,0 +1,14 @@
+The strongest topic comes first.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..be9d7dd0 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -672,7 +672,7 @@ function SetupView({
+       <div className="qz-k">{t.recall.progress}</div>
+       <div className="rk-prows" data-testid="recall-table">
+         {[...scored]
+-          .sort((x, y) => x.recall.score - y.recall.score)
++          .sort((x, y) => y.recall.score - x.recall.score)
+           .map((r) => {
+             const p = Math.round(r.recall.score * 100);
+             const hot = r.topicId === weakRecall;

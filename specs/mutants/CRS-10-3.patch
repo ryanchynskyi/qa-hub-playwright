@@ -1,0 +1,14 @@
+«Далі» of an API article leads into the Playwright course.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..45c540cf 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -448,7 +448,7 @@ function ArticleStep({
+   if (error) return <LoadError error={error} retry={() => void refetch()} />;
+   if (html === undefined) return <Loading />;
+ 
+-  const nextHref = next ? stepHref(chapter.id, next, def.base) : `${def.base}/${chapter.id}/result`;
++  const nextHref = next ? stepHref(chapter.id, next) : `${def.base}/${chapter.id}/result`;
+   const nextLabel = t.stepView.next(next ? stepName(t, next) : t.stepView.result);
+   const articleTotal = chapter.steps.filter((s) => s.kind === 'article').length;
+   const level = article?.level ? article.level[0]!.toUpperCase() + article.level.slice(1) : null;

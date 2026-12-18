@@ -1,0 +1,14 @@
+The gap to an unearned medal can read 0.
+diff --git a/apps/web/src/lib/stats.ts b/apps/web/src/lib/stats.ts
+index 2e8118dc..add8ea0a 100644
+--- a/apps/web/src/lib/stats.ts
++++ b/apps/web/src/lib/stats.ts
+@@ -61,7 +61,7 @@ export function accuracyMedal(n: number, y: number) {
+     badge: earned?.tier ?? null,
+     // Measured from the shown (rounded) percentage so the two numbers add up to the tier; a
+     // value that rounds up to the tier without earning it still reads 1.
+-    next: next ? { tier: next.tier as Tier, left: Math.max(1, next.at - Math.round(pct)) } : null,
++    next: next ? { tier: next.tier as Tier, left: next.at - Math.round(pct) } : null,
+     answersLeft: 0,
+   };
+ }

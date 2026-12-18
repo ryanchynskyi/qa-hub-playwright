@@ -1,0 +1,14 @@
+The offer covers a running quiz.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..31e38fec 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -1108,7 +1108,7 @@ function RunView({
+ 
+   // The auto donate/reply sheets would cover «Далі»: they wait for the result screen.
+   useEffect(() => {
+-    offersPaused.set(true);
++    offersPaused.set(false);
+     return () => offersPaused.set(false);
+   }, []);
+ 

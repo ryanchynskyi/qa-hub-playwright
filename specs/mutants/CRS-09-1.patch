@@ -1,0 +1,13 @@
+An import replaces the course items the account already has.
+diff --git a/apps/api/src/progress/service.ts b/apps/api/src/progress/service.ts
+index 568be18b..b6cc1f4a 100644
+--- a/apps/api/src/progress/service.ts
++++ b/apps/api/src/progress/service.ts
+@@ -2012,6 +2012,7 @@ export class ProgressService {
+       card: new Set(cs.map((r) => r.id)),
+       article: new Set(as.map((r) => r.id)),
+     };
++    await tx.courseItem.deleteMany({ where: { userId } });
+     await tx.courseItem.createMany({
+       data: entries.filter((e) => known[e.kind].has(e.itemId)).map((e) => ({ userId, ...e })),
+       skipDuplicates: true,

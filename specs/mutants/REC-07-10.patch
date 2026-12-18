@@ -1,0 +1,13 @@
+«Ще сесія» does nothing.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..47480124 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -702,7 +702,6 @@ function ResultView({
+             type="button"
+             className={low.length ? 'qz-g' : 'qz-p'}
+             data-testid="recall-again"
+-            onClick={onEnd}
+           >
+             {t.recall.again}
+           </button>

@@ -175,6 +175,17 @@ export const User = z.object({
 });
 export type User = z.infer<typeof User>;
 
+/** GET /me/account: what the profile's settings show. */
+export const AccountInfo = User.extend({
+  createdAt: z.number().int().positive(),
+  hasPassword: z.boolean(),
+  providers: z.array(z.string()),
+  /** Until when the time zone cannot be changed again, ms; null = it can be changed now. */
+  timeZoneLockedUntil: z.number().int().nullable(),
+  showOnLeaderboard: z.boolean(),
+});
+export type AccountInfo = z.infer<typeof AccountInfo>;
+
 export const AuthResponse = z.object({
   accessToken: z.string().min(1),
   user: User,
@@ -245,10 +256,10 @@ const Daily = z.object({ date: z.string(), tasks: z.array(DailyTask) }).nullable
 export const DailyCount = z.object({ dailyTaskCount: z.number().int(), daily: Daily });
 export type DailyCount = z.infer<typeof DailyCount>;
 
-/** GET /kb/chapters/:id: only the article ids tests read. */
+/** GET /kb/chapters/:id: only the article parts tests read. */
 export const KbChapter = z.object({
   id: z.string(),
-  articles: z.array(z.object({ id: z.string() })),
+  articles: z.array(z.object({ id: z.string(), html: z.string() })),
 });
 export type KbChapter = z.infer<typeof KbChapter>;
 
@@ -288,6 +299,8 @@ export const Progress = z.object({
   stats: z.object({
     totalXp: z.number().int().nonnegative(),
     streak: z.number().int().nonnegative(),
+    longestStreak: z.number().int().nonnegative(),
+    lastActiveDate: z.string().nullable(),
   }),
   /** sectionId → finished runs, newest first. */
   attempts: z.record(

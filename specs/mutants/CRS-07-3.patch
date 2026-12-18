@@ -1,0 +1,14 @@
+Chapters with mistakes are not listed first.
+diff --git a/apps/web/src/lib/course.ts b/apps/web/src/lib/course.ts
+index 561e3479..ad1a1012 100644
+--- a/apps/web/src/lib/course.ts
++++ b/apps/web/src/lib/course.ts
+@@ -147,7 +147,7 @@ export function courseDoneSummary(
+   const total = rows.reduce((n, r) => n + r.total, 0);
+   const failed = rows.filter((r) => r.fails > 0);
+   return {
+-    rows: [...failed, ...rows.filter((r) => r.fails === 0)],
++    rows,
+     visible: Math.max(failed.length, Math.min(DONE_MIN_ROWS, rows.length)),
+     correct,
+     total,

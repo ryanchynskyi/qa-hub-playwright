@@ -1,0 +1,14 @@
+The run goes on without saying why the question changed.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..d7ac1a78 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -1155,7 +1155,7 @@ function RunView({
+           update((r) => ({ ...r, ids, i: ids.length, pending: false, done: true }));
+         } else {
+           const order = optionOrder(byId.get(ids[run.i]!)!);
+-          update((r) => ({ ...r, ids, order, pending: false, removed: true }));
++          update((r) => ({ ...r, ids, order, pending: false, removed: false }));
+         }
+         return;
+       }

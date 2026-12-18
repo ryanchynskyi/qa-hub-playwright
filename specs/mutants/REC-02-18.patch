@@ -1,0 +1,13 @@
+The desktop caught-up page has no «До дашборду» chip.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..9f1213bc 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -531,7 +531,6 @@ function SetupView({
+               <CloseIcon />
+             </Link>
+             <p className="qz-crumb">{t.recall.scopeDue}</p>
+-            {dash}
+           </div>
+         )}
+         <div className={compact ? 'rk-caught' : 'rk-caught rk-cwrap'}>

@@ -1,0 +1,13 @@
+The level bar is measured from zero XP.
+diff --git a/packages/shared/src/engine/levels.ts b/packages/shared/src/engine/levels.ts
+index b9fde74d..e10fb648 100644
+--- a/packages/shared/src/engine/levels.ts
++++ b/packages/shared/src/engine/levels.ts
+@@ -55,6 +55,6 @@ export function levelFromXp(totalXp: number): LevelInfo {
+     title: titleForLevel(level),
+     xpIntoLevel,
+     xpForNext,
+-    progress: xpIntoLevel / xpForNext,
++    progress: xp / (floor + xpForNext),
+   };
+ }

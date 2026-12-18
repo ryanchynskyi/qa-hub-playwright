@@ -1,0 +1,14 @@
+Above an hour the minutes look exact.
+diff --git a/apps/web/src/lib/stats.ts b/apps/web/src/lib/stats.ts
+index 2e8118dc..ed965f74 100644
+--- a/apps/web/src/lib/stats.ts
++++ b/apps/web/src/lib/stats.ts
+@@ -131,7 +131,7 @@ export function studySeconds(
+ /** Whole minutes, rounded to the nearest 5 above an hour so the estimate does not look exact. */
+ export function studyMinutes(seconds: number) {
+   const m = Math.round(seconds / 60);
+-  return m >= 60 ? Math.round(m / 5) * 5 : m;
++  return m;
+ }
+ 
+ /** Guests: XP per local day (oldest first, `days` entries ending today) from the local XP log. */

@@ -1,0 +1,14 @@
+The weakest topic is marked above the goal too.
+diff --git a/apps/web/src/views/QuizTopics.tsx b/apps/web/src/views/QuizTopics.tsx
+index 9ddaeaed..c0214058 100644
+--- a/apps/web/src/views/QuizTopics.tsx
++++ b/apps/web/src/views/QuizTopics.tsx
+@@ -21,7 +21,7 @@ function splitByFocus(sections: CatalogSection[], focus: Focus | null) {
+  */
+ export function weakestTopic(skills: Iterable<[string, number | null]>): string | null {
+   let weak: string | null = null;
+-  let low = Math.round(WEAK_THRESHOLD * 100);
++  let low = 101;
+   for (const [id, v] of skills) {
+     if (v !== null && v < low) {
+       low = v;

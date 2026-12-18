@@ -1,0 +1,14 @@
+«Далі» of an answered question slides under the tab bar.
+diff --git a/apps/web/src/styles/app-common.css b/apps/web/src/styles/app-common.css
+index b1e0ffe0..b80c5c59 100644
+--- a/apps/web/src/styles/app-common.css
++++ b/apps/web/src/styles/app-common.css
+@@ -203,7 +203,7 @@
+   }
+   .qactions {
+     position: sticky;
+-    bottom: calc(var(--h-tab) + 1px + env(safe-area-inset-bottom));
++    bottom: 0;
+     margin: 16px -16px -16px;
+     padding: 12px 16px;
+     background: var(--surface);

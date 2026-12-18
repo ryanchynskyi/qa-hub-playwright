@@ -1,0 +1,14 @@
+An unknown article of the API course goes to Playwright.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..e6961962 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -882,7 +882,7 @@ export function CourseArticleStep() {
+   if (chapterLocked(chapter, guest))
+     return <LockedStep chapter={chapter} total={course.chapters.length} />;
+   const step = articleStep(chapter, n);
+-  if (!step) return <Navigate to={def.base} replace />;
++  if (!step) return <Navigate to="/course/playwright" replace />;
+ 
+   return (
+     <div className="course-shell" data-testid="course-step-view">

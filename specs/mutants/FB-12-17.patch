@@ -1,0 +1,14 @@
+An old refusal without a time is forgotten.
+diff --git a/apps/web/src/lib/donate.ts b/apps/web/src/lib/donate.ts
+index 6d119187..b5857f83 100644
+--- a/apps/web/src/lib/donate.ts
++++ b/apps/web/src/lib/donate.ts
+@@ -79,7 +79,7 @@ function writeDonateState(v: string): void {
+ 
+ /** Whether a finished quiz may bring the offer up at `now`. */
+ export function donateAllowed(state: DonateState, now: number): boolean {
+-  if (state === DONATE_HANDLED) return false;
++  if (state === DONATE_HANDLED) return true;
+   if (state === null) return true;
+   if ('acceptedAt' in state) return now - state.acceptedAt >= DONATE_ACCEPT_TTL_MS;
+   return now - state.laterAt >= DONATE_SNOOZE_MS;

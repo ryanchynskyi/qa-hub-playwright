@@ -1,0 +1,16 @@
+The numbers of questions and cards are swapped.
+diff --git a/apps/web/src/views/GuestHome.tsx b/apps/web/src/views/GuestHome.tsx
+index 61832df0..0611dbba 100644
+--- a/apps/web/src/views/GuestHome.tsx
++++ b/apps/web/src/views/GuestHome.tsx
+@@ -45,8 +45,8 @@ export function GuestHome() {
+ 
+   const articles = catalog?.chapters.reduce((sum, c) => sum + c.articleCount, 0);
+   const stats = [
+-    ['questions', catalog?.questions.length],
+-    ['cards', catalog?.recallCards.length],
++    ['questions', catalog?.recallCards.length],
++    ['cards', catalog?.questions.length],
+     ['articles', articles],
+     ['topics', catalog?.topics.length],
+   ] as const;

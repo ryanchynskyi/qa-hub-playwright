@@ -1,0 +1,14 @@
+An answer is worth 30 seconds.
+diff --git a/apps/web/src/lib/stats.ts b/apps/web/src/lib/stats.ts
+index 2e8118dc..cbadf6a4 100644
+--- a/apps/web/src/lib/stats.ts
++++ b/apps/web/src/lib/stats.ts
+@@ -92,7 +92,7 @@ export function chapterQuizLink(catalog: Pick<Catalog, 'questions'>, chapterId:
+   return best ? `/quiz/${best[0]}?ch=${chapterId}` : '/quiz';
+ }
+ 
+-export const SECONDS_PER_ANSWER = 40;
++export const SECONDS_PER_ANSWER = 30;
+ export const SECONDS_PER_CARD = 20;
+ export const SECONDS_PER_ARTICLE = 180;
+ 

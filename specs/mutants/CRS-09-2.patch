@@ -1,0 +1,14 @@
+Unknown ids of a guest land in the course record.
+diff --git a/apps/api/src/progress/service.ts b/apps/api/src/progress/service.ts
+index 568be18b..3f14f7a6 100644
+--- a/apps/api/src/progress/service.ts
++++ b/apps/api/src/progress/service.ts
+@@ -2013,7 +2013,7 @@ export class ProgressService {
+       article: new Set(as.map((r) => r.id)),
+     };
+     await tx.courseItem.createMany({
+-      data: entries.filter((e) => known[e.kind].has(e.itemId)).map((e) => ({ userId, ...e })),
++      data: entries.filter((e) => known[e.kind]).map((e) => ({ userId, ...e })),
+       skipDuplicates: true,
+     });
+   }

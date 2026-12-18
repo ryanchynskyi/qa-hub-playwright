@@ -1,0 +1,14 @@
+A topic row does not navigate.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..1f168018 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -322,7 +322,7 @@ function SetupView({
+       r && r.recall.rated ? Math.round(r.recall.score * 100) : null,
+       x.id === weakRecall,
+       topic === x.id,
+-      () => go(`/recall/${x.id}`),
++      () => setSheet(false),
+     );
+   };
+   const chapterRow = chapter && (

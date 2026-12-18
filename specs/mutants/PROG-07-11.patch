@@ -1,0 +1,14 @@
+A rating counts as rating / 5, so 1 is not 0.
+diff --git a/packages/shared/src/engine/skill.ts b/packages/shared/src/engine/skill.ts
+index 772d64e8..a4de286f 100644
+--- a/packages/shared/src/engine/skill.ts
++++ b/packages/shared/src/engine/skill.ts
+@@ -110,7 +110,7 @@ function aggregate(content: SkillContent, progress: SkillProgress, now: number)
+       if (p) {
+         r.rated++;
+         r.sum += p.rating;
+-        r.scoreSum += (p.rating - 1) / 4;
++        r.scoreSum += p.rating / 5;
+         if (isCardDue(p, now)) r.due++;
+       }
+     }

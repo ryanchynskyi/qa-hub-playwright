@@ -1,0 +1,14 @@
+The strongest weak chapter comes first.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..673d1e8e 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -322,7 +322,7 @@ export function Stats() {
+         pct: Math.round((c.quiz.correct / c.quiz.answered) * 100),
+         answered: c.quiz.answered,
+       }))
+-      .sort((a, b) => a.ratio - b.ratio || b.answered - a.answered);
++      .sort((a, b) => b.ratio - a.ratio || b.answered - a.answered);
+     const topics: TopicRow[] = cat.topics.map((tp) => {
+       const tl = byTopic[tp.id];
+       return {

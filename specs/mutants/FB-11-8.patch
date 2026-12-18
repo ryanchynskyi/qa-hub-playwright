@@ -1,0 +1,14 @@
+An account sees the streak box.
+diff --git a/apps/web/src/views/SavePrompt.tsx b/apps/web/src/views/SavePrompt.tsx
+index 8aee7259..3873d212 100644
+--- a/apps/web/src/views/SavePrompt.tsx
++++ b/apps/web/src/views/SavePrompt.tsx
+@@ -63,7 +63,7 @@ export function SavePrompt({ place }: { place: SavePlace }) {
+     (q) => q.attempts > 0 && !q.skipped,
+   ).length;
+   // The quiz result's offer names what would be lost: with nothing answered it stays away.
+-  const show = guest && !closed && (place !== 'quiz' || answered > 0);
++  const show = (guest || place === 'streak') && !closed && (place !== 'quiz' || answered > 0);
+   useEffect(() => {
+     if (show) track('save_prompt_shown', { place });
+   }, [show, place]);

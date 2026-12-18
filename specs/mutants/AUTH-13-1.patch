@@ -1,0 +1,14 @@
+A guest sees the account settings card.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..d2475e98 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -343,7 +343,7 @@ function Settings({ signedIn }: { signedIn: boolean }) {
+   const account = useQuery({ queryKey: ['account'], queryFn: api.account, enabled: signedIn });
+   const info = signedIn ? account.data : undefined;
+   return (
+-    <section className="card pf-set" data-testid={signedIn ? 'profile-settings' : undefined}>
++    <section className="card pf-set" data-testid="profile-settings">
+       {info && <NameAndZone info={info} />}
+       {info && <LeaderboardSetting info={info} />}
+       {info && <SignInMethods info={info} />}

@@ -1,0 +1,14 @@
+The phone score has no total.
+diff --git a/apps/web/src/views/CourseDone.tsx b/apps/web/src/views/CourseDone.tsx
+index bd2674a5..0988e3d8 100644
+--- a/apps/web/src/views/CourseDone.tsx
++++ b/apps/web/src/views/CourseDone.tsx
+@@ -100,7 +100,7 @@ function DoneView({ summary }: { summary: DoneSummary }) {
+             {compact ? (
+               <span>
+                 <b>{correct}</b>
+-                <b className="of">/{total}</b>
++                <b className="of" />
+               </span>
+             ) : (
+               <b>{summary.pct}%</b>

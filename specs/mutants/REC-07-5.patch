@@ -1,0 +1,14 @@
+«Повторити слабкі» takes every card.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..871b2f94 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -712,7 +712,7 @@ function ResultView({
+               className="qz-p"
+               data-testid="recall-redo"
+               data-value={low.length}
+-              onClick={() => onRedo(shuffled(low.map((x) => x.card)))}
++              onClick={() => onRedo(shuffled(finals.map((x) => x.card)))}
+             >
+               {t.recall.redo(low.length)}
+             </button>

@@ -1,0 +1,14 @@
+«Знаю» pays like «Частково».
+diff --git a/packages/shared/src/engine/items.ts b/packages/shared/src/engine/items.ts
+index 004c2124..0b1147e8 100644
+--- a/packages/shared/src/engine/items.ts
++++ b/packages/shared/src/engine/items.ts
+@@ -161,7 +161,7 @@ export function applyRecall(
+   const grants: XpGrant[] = wasDue
+     ? [
+         {
+-          amount: rating >= 4 ? XP_RULES.recallDueGood : XP_RULES.recallDue,
++          amount: rating > 5 ? XP_RULES.recallDueGood : XP_RULES.recallDue,
+           reason: 'recall',
+           refId: cardId,
+         },

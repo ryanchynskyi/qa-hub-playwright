@@ -1,0 +1,14 @@
+The skill ignores the recall.
+diff --git a/packages/shared/src/engine/skill.ts b/packages/shared/src/engine/skill.ts
+index 772d64e8..7272e36f 100644
+--- a/packages/shared/src/engine/skill.ts
++++ b/packages/shared/src/engine/skill.ts
+@@ -133,7 +133,7 @@ export function topicSkills(
+       quiz,
+       recall,
+       tested: quiz.answered > 0 || recall.rated > 0,
+-      skill: (quizPart + recall.score) / 2,
++      skill: quizPart,
+     };
+   });
+ }

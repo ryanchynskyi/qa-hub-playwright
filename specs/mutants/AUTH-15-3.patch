@@ -1,0 +1,14 @@
+The zone of this device is not filled in.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..6605c901 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -556,7 +556,7 @@ function NameForm({
+             type="button"
+             className="linkbtn"
+             data-testid="profile-zone-device"
+-            onClick={() => setZone(browserZone)}
++            onClick={() => setZone(info.timeZone)}
+           >
+             {t.profile.zoneFromDevice(browserZone)}
+           </button>

@@ -1,0 +1,13 @@
+✕ of the outline sheet does nothing.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..50e0eb25 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -253,7 +253,6 @@ function OutlineSheet({
+             aria-label={t.stepView.closeOutline}
+             data-testid="course-outline-close"
+             autoFocus
+-            onClick={onClose}
+           >
+             <CloseIcon />
+           </button>

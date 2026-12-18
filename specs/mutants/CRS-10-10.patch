@@ -1,0 +1,14 @@
+A Тест answer inside the API course is recorded to the Playwright course.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..967cd250 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -628,7 +628,7 @@ function RunStep({
+     const choice = run.order[k]!;
+     setRun((r) => ({ ...r, pending: true, error: null, removed: false }));
+     try {
+-      const { check, result } = await store.answer(q, def.topicId, choice, def.slug);
++      const { check, result } = await store.answer(q, def.topicId, choice, 'playwright');
+       // Only the answer's own XP here; task/streak bonuses get their own notifications.
+       const xp = result.grants
+         .filter((g) => g.reason === 'answer_first_correct' || g.reason === 'answer_repeat')

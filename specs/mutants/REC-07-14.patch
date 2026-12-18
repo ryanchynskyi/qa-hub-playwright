@@ -1,0 +1,13 @@
+The AI-soon row shows on the back of a card.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..ff5a0e06 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -347,6 +347,7 @@ export function RecallCardPanel({
+             <h3 className="qz-k rk-how">{t.recall.howWell}</h3>
+             {rates}
+             <p className="qkeys qz-keys">{t.recall.rateKeys}</p>
++            <SoonDoor event="ai_recall_soon" label={t.soon.recall} note={t.soon.recallNote} testId="recall-ai-soon" className="rk-soon" />
+           </div>
+         </>
+       )}

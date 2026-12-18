@@ -1,0 +1,14 @@
+A finished run reaches the home only after a reload.
+diff --git a/apps/web/src/progress/server-store.ts b/apps/web/src/progress/server-store.ts
+index a09d12a2..de12d131 100644
+--- a/apps/web/src/progress/server-store.ts
++++ b/apps/web/src/progress/server-store.ts
+@@ -156,7 +156,7 @@ export class ServerStore implements ProgressRepo {
+     if (u.course && u.articleRead && !s.courses[u.course]?.articlesRead[u.articleRead.id]) {
+       next.courses = withCourseItem(s.courses, u.course, 'articlesRead', u.articleRead.id, u.at);
+     }
+-    if (u.attempt) {
++    if (u.attempt && !u.attempt) {
+       const list = [u.attempt.attempt, ...(s.attempts[u.attempt.sectionId] ?? [])];
+       next.attempts = { ...s.attempts, [u.attempt.sectionId]: list.slice(0, ATTEMPTS_SHOWN) };
+       const { sectionId, attempt, week } = u.attempt;

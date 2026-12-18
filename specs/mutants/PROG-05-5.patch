@@ -1,0 +1,14 @@
+The streak bonus grows until day 8.
+diff --git a/packages/shared/src/engine/xp.ts b/packages/shared/src/engine/xp.ts
+index c4418ba6..1c047d92 100644
+--- a/packages/shared/src/engine/xp.ts
++++ b/packages/shared/src/engine/xp.ts
+@@ -15,7 +15,7 @@ export const XP_RULES = {
+   dailyAllDone: 50,
+   /** Streak bonus = perDay × min(streak, cap), granted when the streak grows. */
+   streakPerDay: 10,
+-  streakCap: 7,
++  streakCap: 8,
+   /** Most XP an account can ever get from imported saves (a crafted save can't buy rank). */
+   importXpCap: 300,
+ } as const;

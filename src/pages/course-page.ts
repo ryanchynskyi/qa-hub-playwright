@@ -5,6 +5,7 @@ import { byTestId } from '../helpers/locators';
 /** `/course/<slug>`: the programme of chapters, the desktop panel and the reset dialog. */
 export class CoursePage {
   readonly root: Locator;
+  readonly title: Locator;
   readonly chapters: Locator;
   readonly panelCta: Locator;
   readonly progress: Locator;
@@ -18,6 +19,8 @@ export class CoursePage {
 
   constructor(readonly page: Page) {
     this.root = page.getByTestId('course-page');
+    // The only h1 of the page; it has no test id.
+    this.title = this.root.getByRole('heading', { level: 1 });
     this.chapters = page.getByTestId('course-chapter');
     this.panelCta = page.getByTestId('course-panel-cta');
     this.progress = page.getByTestId('course-progress');

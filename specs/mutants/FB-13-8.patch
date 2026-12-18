@@ -1,0 +1,13 @@
+The footer link has no noopener.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index eb82fbf3..2a0db70f 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -1457,7 +1457,6 @@ function Footer({ section }: { section: string }) {
+               className="footer-tg"
+               href={DONATE_URLS[lang]}
+               target="_blank"
+-              rel="noopener"
+               data-testid="footer-donate"
+               onClick={() => track('donate_click', donateProps('footer', lang))}
+             >

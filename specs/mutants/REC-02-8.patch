@@ -1,0 +1,13 @@
+The setup loads the text of the cards.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..ff399241 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -55,6 +55,7 @@ export function Recall() {
+   const { data: cards, error, refetch } = useRecallIndex();
+   const qc = useQueryClient();
+   const startingRef = useRef(false);
++  void fetchRecallCards(qc, getLang());
+   const [starting, setStarting] = useState(false);
+   const [startErr, setStartErr] = useState<unknown>(null);
+   const stored = sessionStore.use();

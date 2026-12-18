@@ -1,0 +1,14 @@
+An unfinished course shows its summary.
+diff --git a/apps/web/src/views/CourseDone.tsx b/apps/web/src/views/CourseDone.tsx
+index bd2674a5..c02b7fdf 100644
+--- a/apps/web/src/views/CourseDone.tsx
++++ b/apps/web/src/views/CourseDone.tsx
+@@ -202,7 +202,7 @@ export function CourseDone() {
+   const shared = useProgress().questions;
+   if (error) return <LoadError error={error} retry={retry} />;
+   if (!course) return <Loading />;
+-  if (!courseSummary(course, progress, guest).finished) return <Navigate to={def.base} replace />;
++  if (guest) return <Navigate to={def.base} replace />;
+   const levels: Record<string, Level> = Object.fromEntries(questions.map((x) => [x.id, x.level]));
+   return <DoneView summary={courseDoneSummary(course, progress, levels, shared)} />;
+ }

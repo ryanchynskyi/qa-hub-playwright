@@ -1,0 +1,14 @@
+After the sign-in of the landing the visitor is not sent home.
+diff --git a/apps/web/src/views/GuestHome.tsx b/apps/web/src/views/GuestHome.tsx
+index 61832df0..93c4b4b2 100644
+--- a/apps/web/src/views/GuestHome.tsx
++++ b/apps/web/src/views/GuestHome.tsx
+@@ -11,7 +11,7 @@ import { useKeydown } from '../lib/ui';
+ import { AuthorCard } from './Author';
+ 
+ const STEPS = ['quiz', 'setup', 'recall'] as const;
+-const LOGIN = '/login?next=%2F';
++const LOGIN = '/login';
+ 
+ function Arrow() {
+   return <span aria-hidden>→</span>;

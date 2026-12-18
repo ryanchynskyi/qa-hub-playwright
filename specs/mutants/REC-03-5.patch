@@ -1,0 +1,14 @@
+A reviewed card is tagged new.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..f9376ae5 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -160,7 +160,7 @@ export function RecallCardPanel({
+     <span
+       className={board ? 'rk-last' : 'lvl'}
+       data-testid="recall-last"
+-      data-state={p ? 'reviewed' : 'new'}
++      data-state="new"
+       data-value={p?.rating}
+     >
+       {board && !compact ? capital(last) : last}

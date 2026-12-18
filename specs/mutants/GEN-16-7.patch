@@ -1,0 +1,14 @@
+A signed-in account without progress gets the landing.
+diff --git a/apps/web/src/views/DashboardEntry.tsx b/apps/web/src/views/DashboardEntry.tsx
+index 83852821..5b92b356 100644
+--- a/apps/web/src/views/DashboardEntry.tsx
++++ b/apps/web/src/views/DashboardEntry.tsx
+@@ -51,7 +51,7 @@ export function DashboardEntry() {
+ 
+   // A brand-new guest gets the home (inside the shell, no catalog needed); after the first-run
+   // results, the focus wizard (alone). Everyone else gets the dashboard.
+-  if (gate && wizardFrom === null && !signedIn) {
++  if (gate && wizardFrom === null) {
+     const Home = loadedHome;
+     if (Home) return <Home />;
+     return (

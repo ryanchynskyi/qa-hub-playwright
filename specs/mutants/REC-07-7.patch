@@ -1,0 +1,14 @@
+The theory link of a weak card opens the topic.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..817bf863 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -667,7 +667,7 @@ function ResultView({
+                     </span>
+                     <Link
+                       className="qz-lnk tap-grow"
+-                      to={`/kb/${x.card.topicId}/${x.card.chapterId}`}
++                      to={`/kb/${x.card.topicId}`}
+                       data-testid="recall-low-theory"
+                     >
+                       {t.common.theory}: {idx.chapter.get(x.card.chapterId)?.title} →

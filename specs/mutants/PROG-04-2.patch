@@ -1,0 +1,14 @@
+The same day makes a new task set on every check.
+diff --git a/packages/shared/src/engine/progress.ts b/packages/shared/src/engine/progress.ts
+index d6b3c333..cb62dba5 100644
+--- a/packages/shared/src/engine/progress.ts
++++ b/packages/shared/src/engine/progress.ts
+@@ -38,7 +38,7 @@ export function ensureDaily(
+   today: LocalDate,
+   generate: (date: LocalDate) => DailyTask[],
+ ): DailyState {
+-  if (current && today <= current.date) return current;
++  if (current && today < current.date) return current;
+   return { date: today, tasks: generate(today) };
+ }
+ 

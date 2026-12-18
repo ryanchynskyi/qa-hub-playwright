@@ -1,0 +1,13 @@
+Due cards are not sorted by rating.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..53455a8b 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -187,7 +187,6 @@ function SetupView({
+       else if (p.dueAt <= now) due.push(c);
+       else later.push(c);
+     }
+-    due.sort((x, y) => cardProgress[x.id]!.rating - cardProgress[y.id]!.rating);
+     later.sort((x, y) => cardProgress[x.id]!.dueAt - cardProgress[y.id]!.dueAt);
+     return { due, fresh: shuffled(fresh), later };
+   }, [scopeCards, cardProgress, now]);

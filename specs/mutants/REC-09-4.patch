@@ -1,0 +1,14 @@
+The topic name opens all topics.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..fe2b40c2 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -688,7 +688,7 @@ function SetupView({
+               >
+                 <Link
+                   className="t tap-grow"
+-                  to={`/recall/${r.topicId}`}
++                  to="/recall/all"
+                   data-testid="recall-progress-link"
+                   data-state={hot ? 'weak' : undefined}
+                 >

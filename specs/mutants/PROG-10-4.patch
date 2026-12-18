@@ -1,0 +1,14 @@
+Flawless ignores the mistakes.
+diff --git a/apps/web/src/lib/achievements.ts b/apps/web/src/lib/achievements.ts
+index ded6225f..56ce72ed 100644
+--- a/apps/web/src/lib/achievements.ts
++++ b/apps/web/src/lib/achievements.ts
+@@ -64,7 +64,7 @@ function metrics(p: AchievementInput): Metrics {
+   const badges = p.topics.filter((t) => t.tested).map((t) => topicBadge(t.skill));
+   return {
+     attempts: all.length,
+-    flawless: all.filter((a) => a.n >= MIN_FLAWLESS_QUESTIONS && a.y === a.n).length,
++    flawless: all.filter((a) => a.n >= MIN_FLAWLESS_QUESTIONS && a.y < a.n).length,
+     longestStreak: p.stats.longestStreak,
+     correct: Object.values(p.questions).filter((q) => q.firstCorrectAt !== null).length,
+     bronze: badges.filter((b) => b !== null).length,

@@ -1,0 +1,14 @@
+The table lists days without XP.
+diff --git a/apps/web/src/views/XpChart.tsx b/apps/web/src/views/XpChart.tsx
+index 57b02c17..c22bf0b1 100644
+--- a/apps/web/src/views/XpChart.tsx
++++ b/apps/web/src/views/XpChart.tsx
+@@ -181,7 +181,7 @@ export function XpChart({ days }: { days: XpDay[] }) {
+             </thead>
+             <tbody>
+               {days
+-                .filter((d) => d.xp > 0)
++                .filter((d) => d.xp >= 0)
+                 .map((d) => (
+                   <tr key={d.date} data-testid="xp-chart-row" data-key={d.date} data-value={d.xp}>
+                     <td>{d.date}</td>

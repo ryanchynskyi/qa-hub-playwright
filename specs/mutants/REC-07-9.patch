@@ -1,0 +1,14 @@
+«Завершити» drops the result.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..2b4b4343 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -536,7 +536,7 @@ function RunView({ idx, s, scope }: { idx: CatalogIndex; s: Session; scope: stri
+   const stop = () => {
+     // Ending early after some ratings shows the result page too: that is a finished session.
+     if (s.got.length) track('recall_finish', { cards: sizeBucket(finalRatings(s.got).length) });
+-    sessionStore.set({ ...s, items: s.items.slice(0, s.i) });
++    sessionStore.set(null);
+   };
+ 
+   return (

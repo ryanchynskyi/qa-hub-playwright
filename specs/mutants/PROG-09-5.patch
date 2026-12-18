@@ -1,0 +1,14 @@
+The week starts on Sunday.
+diff --git a/packages/shared/src/engine/tallies.ts b/packages/shared/src/engine/tallies.ts
+index d0ec144e..5c97261a 100644
+--- a/packages/shared/src/engine/tallies.ts
++++ b/packages/shared/src/engine/tallies.ts
+@@ -34,7 +34,7 @@ export const UNDATED_WEEK = '2019-12-30';
+ /** The Monday of the week that contains `date`. */
+ export function mondayOf(date: LocalDate): LocalDate {
+   // 1970-01-05 was a Monday.
+-  const sinceMonday = ((daysBetween('1970-01-05', date) % 7) + 7) % 7;
++  const sinceMonday = ((daysBetween('1970-01-04', date) % 7) + 7) % 7;
+   return addDays(date, -sinceMonday);
+ }
+ 

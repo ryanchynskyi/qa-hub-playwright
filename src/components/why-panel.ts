@@ -32,6 +32,10 @@ export class WhyPanel {
     this.topics = page.getByTestId('topics').locator('[data-testid^="skill-"]');
   }
 
+  topic(topicId: string): Locator {
+    return this.topics.and(this.page.locator(`[data-key="${topicId}"]`));
+  }
+
   async show(): Promise<void> {
     await this.open.click();
     await expect(this.root).toBeVisible();

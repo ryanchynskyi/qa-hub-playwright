@@ -1,0 +1,14 @@
+«Відкриті» lists the locked ones.
+diff --git a/apps/web/src/lib/stats.ts b/apps/web/src/lib/stats.ts
+index 2e8118dc..97b93d2c 100644
+--- a/apps/web/src/lib/stats.ts
++++ b/apps/web/src/lib/stats.ts
+@@ -77,7 +77,7 @@ export type AchFilter = 'near' | 'unlocked' | 'all';
+ 
+ export function filterAchievements(list: readonly Achievement[], filter: AchFilter) {
+   if (filter === 'near') return nearAchievements(list);
+-  if (filter === 'unlocked') return list.filter((a) => a.unlocked);
++  if (filter === 'unlocked') return list.filter((a) => !a.unlocked);
+   return [...list];
+ }
+ 

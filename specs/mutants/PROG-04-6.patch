@@ -1,0 +1,14 @@
+A guest's day follows Kyiv, not the browser's zone.
+diff --git a/apps/web/src/progress/guest-store.ts b/apps/web/src/progress/guest-store.ts
+index 5ec23313..647ff648 100644
+--- a/apps/web/src/progress/guest-store.ts
++++ b/apps/web/src/progress/guest-store.ts
+@@ -78,7 +78,7 @@ export interface GuestStoreDeps {
+   newId?: () => string;
+ }
+ 
+-const browserTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
++const browserTimeZone = () => 'Europe/Kyiv';
+ const randomId = () => randomUuid();
+ 
+ export function emptyState(guestId: string, timeZone: string): ProgressState {

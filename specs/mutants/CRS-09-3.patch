@@ -1,0 +1,21 @@
+A guest's time from the future is kept.
+diff --git a/apps/api/src/progress/service.ts b/apps/api/src/progress/service.ts
+index 568be18b..a93b878d 100644
+--- a/apps/api/src/progress/service.ts
++++ b/apps/api/src/progress/service.ts
+@@ -1987,13 +1987,13 @@ export class ProgressService {
+               course,
+               kind: 'card' as const,
+               itemId,
+-              at: at(t),
++              at: new Date(t),
+             })),
+             ...Object.entries(c.articlesRead).map(([itemId, t]) => ({
+               course,
+               kind: 'article' as const,
+               itemId,
+-              at: at(t),
++              at: new Date(t),
+             })),
+           ]
+         : [],

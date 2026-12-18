@@ -1,0 +1,14 @@
+The profile level bar is always empty.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..dad4b442 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -138,7 +138,7 @@ export function Profile() {
+             aria-valuenow={Math.round(lvl.progress * 100)}
+             aria-label={t.nav.levelLabel}
+             data-testid="profile-level-progress"
+-            data-value={Math.round(lvl.progress * 100)}
++            data-value={0}
+           >
+             <span style={{ width: `${lvl.progress * 100}%` }} />
+           </div>

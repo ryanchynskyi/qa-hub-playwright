@@ -1,0 +1,14 @@
+Guests may open three chapters, not two.
+diff --git a/packages/shared/src/course.ts b/packages/shared/src/course.ts
+index 0a88a899..8d9a6881 100644
+--- a/packages/shared/src/course.ts
++++ b/packages/shared/src/course.ts
+@@ -90,7 +90,7 @@ export const COURSE_LIST: readonly CourseDef[] = [
+   COURSES.pentest,
+ ];
+ /** Guests can use the first chapters; the rest is a sign-up nudge, not a paywall. */
+-export const COURSE_GUEST_CHAPTERS = 2;
++export const COURSE_GUEST_CHAPTERS = 3;
+ 
+ /** The course's chapter rows (catalog or raw content), in course order. */
+ export function courseChapters<T extends { id: string; topicId: string; order: number }>(

@@ -1,0 +1,14 @@
+A Recall session does not count for the offer.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..74f8430c 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -515,7 +515,7 @@ function RunView({ idx, s, scope }: { idx: CatalogIndex; s: Session; scope: stri
+       });
+       if (s.i + 1 >= items.length) {
+         // the last card of the session
+-        noteSessionFinishForDonate(signedIn);
++        void noteSessionFinishForDonate;
+         track('recall_finish', {
+           cards: sizeBucket(finalRatings([...s.got, { card, rating }]).length),
+         });

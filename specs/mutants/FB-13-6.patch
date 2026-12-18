@@ -1,0 +1,14 @@
+A tap beside the sheet closes it on a phone.
+diff --git a/apps/web/src/views/OfferSheet.tsx b/apps/web/src/views/OfferSheet.tsx
+index cc96d997..54ce05a7 100644
+--- a/apps/web/src/views/OfferSheet.tsx
++++ b/apps/web/src/views/OfferSheet.tsx
+@@ -84,7 +84,7 @@ export function OfferSheet({
+ 
+   return (
+     <BodyPortal>
+-      <div className="dsheet-scrim" data-testid={`${testId}-scrim`} aria-hidden />
++      <div className="dsheet-scrim" data-testid={`${testId}-scrim`} aria-hidden onClick={onDismiss} />
+       <aside
+         ref={panel}
+         tabIndex={interactive ? -1 : undefined}

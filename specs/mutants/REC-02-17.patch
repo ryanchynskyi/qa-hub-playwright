@@ -1,0 +1,14 @@
+The desktop start bar is not sticky: «Почати» falls below the first screen.
+diff --git a/apps/web/src/styles/recall.css b/apps/web/src/styles/recall.css
+index 6d42b118..6ee94d4e 100644
+--- a/apps/web/src/styles/recall.css
++++ b/apps/web/src/styles/recall.css
+@@ -767,7 +767,7 @@
+   /* `.qz-dsk` (quiz.css) makes the same bar static with the same specificity: the extra class wins
+      whatever the stylesheet order is */
+   .qz-dsk.rk-dsk .qz-bar.setup {
+-    position: sticky;
++    position: static;
+     bottom: 0;
+     z-index: 5;
+     padding-block: var(--s4);

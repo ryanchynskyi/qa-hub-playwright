@@ -1,0 +1,14 @@
+A lapsed streak is still shown.
+diff --git a/packages/shared/src/engine/progress.ts b/packages/shared/src/engine/progress.ts
+index d6b3c333..65334f1e 100644
+--- a/packages/shared/src/engine/progress.ts
++++ b/packages/shared/src/engine/progress.ts
+@@ -94,7 +94,7 @@ export function currentStreak(
+ ): number {
+   const last = stats.lastActiveDate;
+   if (!last || last > today) return 0;
+-  return last === today || bridged(last, today, rest) ? stats.streak : 0;
++  return stats.streak;
+ }
+ 
+ /** Counts `date` as an active day. `grew` is false when it was already counted. */
