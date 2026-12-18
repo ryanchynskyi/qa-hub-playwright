@@ -1,0 +1,14 @@
+A course step shows a removed question as a failed check.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..052180f0 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -636,7 +636,7 @@ function RunStep({
+       setRun((r) => ({ ...r, pending: false, answer: { choice, check, xp } }));
+       setTimeout(() => nextRef.current?.focus({ preventScroll: true }), 0);
+     } catch (e) {
+-      if (e instanceof HttpError && e.status === 404) {
++      if (e instanceof HttpError && e.status === 410) {
+         // Removed by a deploy after the page loaded: drop it, no verdict, no XP.
+         const ids = run.ids.filter((id) => id !== q.id);
+         if (run.i >= ids.length) {

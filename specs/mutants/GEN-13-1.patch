@@ -1,0 +1,12 @@
+«Усі теми» leaves every view narrowed to the focus.
+diff --git a/apps/web/src/lib/focus.ts b/apps/web/src/lib/focus.ts
+index 91906290..83880252 100644
+--- a/apps/web/src/lib/focus.ts
++++ b/apps/web/src/lib/focus.ts
+@@ -211,5 +211,5 @@ export function setFocusScope(scope: FocusState['scope']): void {
+ 
+ /** The focus that narrows views right now, or null when none is set or "all topics" is on. */
+ export function activeFocus(s: FocusState): Focus | null {
+-  return s.focus && s.scope === 'focus' ? s.focus : null;
++  return s.focus;
+ }

@@ -1,0 +1,14 @@
+The XP chip does not count the first right answers.
+diff --git a/apps/web/src/lib/course.ts b/apps/web/src/lib/course.ts
+index 561e3479..b8a342a9 100644
+--- a/apps/web/src/lib/course.ts
++++ b/apps/web/src/lib/course.ts
+@@ -74,7 +74,7 @@ export function chapterXp(
+       for (const id of s.ids) {
+         const level = levels[id];
+         if (level && progress.questions[id] && firstCorrect[id]?.firstCorrectAt != null) {
+-          xp += XP_RULES.firstCorrect[level];
++          xp += 0;
+         }
+       }
+     }

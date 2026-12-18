@@ -254,10 +254,10 @@ const Daily = z.object({ date: z.string(), tasks: z.array(DailyTask) }).nullable
 export const DailyCount = z.object({ dailyTaskCount: z.number().int(), daily: Daily });
 export type DailyCount = z.infer<typeof DailyCount>;
 
-/** GET /kb/chapters/:id: only the article ids tests read. */
+/** GET /kb/chapters/:id: only the article parts tests read. */
 export const KbChapter = z.object({
   id: z.string(),
-  articles: z.array(z.object({ id: z.string() })),
+  articles: z.array(z.object({ id: z.string(), html: z.string() })),
 });
 export type KbChapter = z.infer<typeof KbChapter>;
 

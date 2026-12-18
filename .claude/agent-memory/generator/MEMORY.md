@@ -19,3 +19,4 @@
 - [Every member gets a value](every-member-gets-a-value.md) — each tab, kind or breakdown line is asserted by its own value, not by the container or one example
 - [A wait is not proof](wait-is-not-proof.md) — record the requests and `expect.poll` the list; a bare `waitForRequest` dies by timeout
 - [Optimistic, then settled](optimistic-then-settled.md) — after an optimistic click assert again once the server has answered
+- [Sign in before goto](sign-in-before-goto.md) — after a guest visit the API signIn leaves the page a guest

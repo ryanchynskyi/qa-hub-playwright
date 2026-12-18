@@ -1,0 +1,14 @@
+Recall keeps the focus under «Усі теми».
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..b4417881 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -153,7 +153,7 @@ function SetupView({
+   const t = useT();
+   const now = useNow();
+   const compact = useIsCompact();
+-  const focus = activeFocus(useFocus());
++  const focus = useFocus().focus;
+   const sheetMeta = useSheetMeta(focus);
+   const [sheet, setSheet] = useState(false);
+   const [more, setMore] = useState<boolean | null>(null);

@@ -1,0 +1,13 @@
+The quiz has no h1.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..e8c06475 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -130,7 +130,6 @@ export function Quiz() {
+ 
+   return (
+     <>
+-      <h1 className="sr-only">{t.nav.quiz}</h1>
+       <SectionView key={section.id} idx={idx} section={section} />
+     </>
+   );

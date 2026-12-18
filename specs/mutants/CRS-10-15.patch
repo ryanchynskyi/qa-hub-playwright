@@ -1,0 +1,14 @@
+The last card of the API course leads to a Playwright course result.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..0176a7db 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -950,7 +950,7 @@ function CardsStep({
+     try {
+       await store.rate(card, rating, def.slug);
+       if (run.i + 1 >= ids.length) {
+-        void navigate(`${def.base}/${chapter.id}/result`);
++        void navigate(`/course/playwright/${chapter.id}/result`);
+         return;
+       }
+       setRun((r) => ({ ...r, i: r.i + 1, shown: false, pending: false }));

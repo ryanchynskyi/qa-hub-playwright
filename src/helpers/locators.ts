@@ -13,7 +13,10 @@ export function byTestId(scope: Page | Locator, id: string, key?: string | numbe
 }
 
 /** The attribute of every item, in DOM order. */
-export const attrs = (items: Locator, name: 'data-key' | 'data-value'): Promise<string[]> =>
+export const attrs = (
+  items: Locator,
+  name: 'data-key' | 'data-value' | 'href',
+): Promise<string[]> =>
   items.evaluateAll((els, attr) => els.map((el) => el.getAttribute(attr)!), name);
 
 /**

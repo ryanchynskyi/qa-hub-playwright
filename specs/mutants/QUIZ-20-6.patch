@@ -1,0 +1,14 @@
+The notice stays after the next answer.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..f744112c 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -1115,7 +1115,7 @@ function RunView({
+   const choose = async (k: number | null) => {
+     if (run.answer || run.pending) return;
+     const choice = k === null ? null : run.order[k]!;
+-    update((r) => ({ ...r, pending: true, error: null, removed: false }));
++    update((r) => ({ ...r, pending: true, error: null }));
+     try {
+       const { check, result } = await store.answer(q, topicId, choice);
+       const verdict: Verdict =

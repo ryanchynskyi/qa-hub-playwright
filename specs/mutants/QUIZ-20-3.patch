@@ -1,0 +1,14 @@
+A run whose last question was removed stays open.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..b17c6447 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -1150,7 +1150,7 @@ function RunView({
+       if (e instanceof HttpError && e.status === 404) {
+         // Removed by a deploy after the run began: drop it, no verdict, no XP.
+         const ids = run.ids.filter((id) => id !== q.id);
+-        if (run.i >= ids.length) {
++        if (run.i > ids.length) {
+           finish(ids);
+           update((r) => ({ ...r, ids, i: ids.length, pending: false, done: true }));
+         } else {

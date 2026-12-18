@@ -1,0 +1,14 @@
+«Ще N» does not open the rest of the rows.
+diff --git a/apps/web/src/views/CourseDone.tsx b/apps/web/src/views/CourseDone.tsx
+index bd2674a5..2f9f333f 100644
+--- a/apps/web/src/views/CourseDone.tsx
++++ b/apps/web/src/views/CourseDone.tsx
+@@ -42,7 +42,7 @@ function DoneView({ summary }: { summary: DoneSummary }) {
+   const base = def.base;
+   const name = courseInfo(t, def.slug).catalogName;
+   const { rows, cells, stats, correct, total, xp } = summary;
+-  const shown = open ? rows : rows.slice(0, summary.visible);
++  const shown = rows.slice(0, summary.visible);
+   const hidden = rows.length - summary.visible;
+   const bad = cells.filter(Boolean).length;
+ 

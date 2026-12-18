@@ -1,0 +1,16 @@
+The live region speaks before the server has answered.
+diff --git a/apps/web/src/views/QuestionCard.tsx b/apps/web/src/views/QuestionCard.tsx
+index c27950f8..3ac5daae 100644
+--- a/apps/web/src/views/QuestionCard.tsx
++++ b/apps/web/src/views/QuestionCard.tsx
+@@ -92,7 +92,9 @@ export function QuestionCard({
+     ? verdict === 'y'
+       ? t.quiz.verdict.y
+       : `${t.quiz.verdict[verdict]}. ${t.quiz.correctOption}: ${(q.options[a.check.correctIndex] ?? '').replaceAll('`', '')}`
+-    : '';
++    : pending
++      ? t.quiz.verdict.y
++      : '';
+ 
+   // «Why not the others» (layout B): after the check the chosen and the correct option show their
+   // note under the text; the other options' notes fold under one toggle. The notes come only with

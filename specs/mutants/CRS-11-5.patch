@@ -1,0 +1,14 @@
+The course panel slides under the tab bar.
+diff --git a/apps/web/src/styles/app-course-steps.css b/apps/web/src/styles/app-course-steps.css
+index 0aeed904..77e2dc85 100644
+--- a/apps/web/src/styles/app-course-steps.css
++++ b/apps/web/src/styles/app-course-steps.css
+@@ -383,7 +383,7 @@
+   }
+   .course-foot {
+     position: sticky;
+-    bottom: calc(var(--h-tab) + 1px + env(safe-area-inset-bottom));
++    bottom: 0;
+     grid-template-columns: 3fr 4fr;
+     gap: 0;
+     margin: var(--s6) calc(-1 * var(--px)) 0;

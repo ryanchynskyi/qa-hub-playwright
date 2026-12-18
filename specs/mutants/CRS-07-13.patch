@@ -1,0 +1,14 @@
+The yellow button of the course summary links to the catalog, not to /recall.
+diff --git a/apps/web/src/views/CourseDone.tsx b/apps/web/src/views/CourseDone.tsx
+index bd2674a5..300dbe9f 100644
+--- a/apps/web/src/views/CourseDone.tsx
++++ b/apps/web/src/views/CourseDone.tsx
+@@ -184,7 +184,7 @@ function DoneView({ summary }: { summary: DoneSummary }) {
+         <Link to="/course" className="btn ghost" data-testid="course-done-catalog">
+           {d.catalog}
+         </Link>
+-        <Link to="/recall" className="btn primary" data-testid="course-done-recall">
++        <Link to="/course" className="btn primary" data-testid="course-done-recall">
+           <span className="foot-t">{d.recall}</span>
+           <span className="foot-a"> →</span>
+           <kbd className="enter" aria-hidden>
