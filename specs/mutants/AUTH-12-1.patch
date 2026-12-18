@@ -1,0 +1,14 @@
+The Google button shows without a provider.
+diff --git a/apps/web/src/views/AuthPage.tsx b/apps/web/src/views/AuthPage.tsx
+index 43c710ee..9aec289d 100644
+--- a/apps/web/src/views/AuthPage.tsx
++++ b/apps/web/src/views/AuthPage.tsx
+@@ -172,7 +172,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
+                 ? t.auth.loginLead
+                 : t.auth.registerLead}
+           </p>
+-          {providers.data?.google && !inAppForm && (
++          {providers.data && !inAppForm && (
+             <>
+               <GoogleButton next={next} remember={remember} testId="google-signin">
+                 {isLogin ? t.auth.googleLogin : t.auth.googleRegister}

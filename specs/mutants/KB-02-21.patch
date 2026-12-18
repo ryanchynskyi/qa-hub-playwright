@@ -1,0 +1,14 @@
+The script takes the phone layout at 899 px, the styles at 900 px.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..ff97db7e 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -59,7 +59,7 @@ export function KnowledgeBase() {
+   const [pickerOpen, setPickerOpen] = useState(false);
+   // Phones: the search field of a chapter page opens from the strip's icon (per page, like `search`).
+   const [searchOpenAt, setSearchOpenAt] = useState<string | null>(null);
+-  const narrow = useMediaQuery('(max-width: 900px)');
++  const narrow = useMediaQuery('(max-width: 899px)');
+   const query = search.at === pathname ? search.q : '';
+   const debounced = useDebounced(query.trim(), 250);
+   const t = useT();

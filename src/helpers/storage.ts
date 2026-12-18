@@ -23,3 +23,7 @@ export async function seedFocus(
     { track: 'manual', level, topics, scope: 'focus' },
   );
 }
+
+/** Sets a raw value, for states a test cannot wait for (a week ago); the app reads most on load. */
+export const writeStorage = (page: Page, key: string, value: string): Promise<void> =>
+  page.evaluate(([k, v]) => localStorage.setItem(k, v), [key, value] as const);

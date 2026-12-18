@@ -1,0 +1,14 @@
+The notice cannot be closed.
+diff --git a/apps/web/src/views/AuthPage.tsx b/apps/web/src/views/AuthPage.tsx
+index 43c710ee..d5f87cce 100644
+--- a/apps/web/src/views/AuthPage.tsx
++++ b/apps/web/src/views/AuthPage.tsx
+@@ -155,7 +155,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
+                 data-testid="auth-notice-close"
+                 aria-label={t.common.close}
+                 title={t.common.close}
+-                onClick={() => setNotice(null)}
++                onClick={() => setNotice(notice)}
+               >
+                 ×
+               </button>

@@ -1,0 +1,13 @@
+/whats-new opens the dashboard.
+diff --git a/apps/web/src/main.tsx b/apps/web/src/main.tsx
+index dba90b78..8814181d 100644
+--- a/apps/web/src/main.tsx
++++ b/apps/web/src/main.tsx
+@@ -182,6 +182,7 @@ const routes: RouteObject[] = [
+           { path: 'sql/:n', lazy: views.sqlTask },
+           { path: 'admin', lazy: views.admin },
+           { path: 'projects', lazy: views.projects },
++          { path: 'whats-new', lazy: views.dash },
+           // An unknown address says so (the old silent jump to /dash hid typos and dead links).
+           { path: '*', lazy: views.notFound },
+         ],

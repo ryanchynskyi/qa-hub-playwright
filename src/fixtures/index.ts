@@ -19,6 +19,7 @@ import { FeedbackDialog } from '../components/feedback-dialog';
 import { FocusWizard } from '../components/focus-wizard';
 import { ImportBanner } from '../components/import-banner';
 import { ReplyOffer } from '../components/reply-offer';
+import { SavePrompt } from '../components/save-prompt';
 import { Shell } from '../components/shell';
 import { WhyPanel } from '../components/why-panel';
 import { env } from '../config/env';
@@ -102,6 +103,7 @@ interface TestFixtures {
   bugDialog: BugDialog;
   feedbackDialog: FeedbackDialog;
   replyOffer: ReplyOffer;
+  savePrompt: SavePrompt;
   /** An unused email for a Google-only account; the account is deleted after the test. */
   googleEmail: string;
   /**
@@ -284,6 +286,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   bugDialog: async ({ page, shell }, use) => use(new BugDialog(page, shell)),
   feedbackDialog: async ({ page, shell }, use) => use(new FeedbackDialog(page, shell)),
   replyOffer: async ({ page }, use) => use(new ReplyOffer(page)),
+  savePrompt: async ({ page }, use) => use(new SavePrompt(page)),
 
   googleEmail: async ({ api }, use) => {
     // The fake Google exists only on the e2e server.

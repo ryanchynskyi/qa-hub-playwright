@@ -1,0 +1,14 @@
+A cancelled Google sign-in says only that Google failed.
+diff --git a/apps/web/src/i18n/auth.tsx b/apps/web/src/i18n/auth.tsx
+index 4f530576..35ef94f5 100644
+--- a/apps/web/src/i18n/auth.tsx
++++ b/apps/web/src/i18n/auth.tsx
+@@ -7,7 +7,7 @@ export const authUk = {
+     invalid_email: 'Введи email у форматі name@example.com.',
+     bad_form: 'Перевір введені дані й спробуй ще раз.',
+     rate_limited: 'Забагато спроб. Спробуй пізніше.',
+-    google_cancelled: 'Вхід через Google скасовано. Спробуй ще раз або увійди з email.',
++    google_cancelled: 'Не вдалося увійти через Google.',
+     google_state: 'Сесія входу через Google застаріла. Спробуй ще раз.',
+     google_email_unverified: 'Google не підтвердив цей email, тож увійти з ним не можна.',
+     google_disabled: 'Вхід через Google зараз недоступний.',

@@ -37,7 +37,7 @@ test.describe('KB-02: sidebar, phone strip and picker sheet', () => {
       // 2. Click the link of the second sql chapter
       await expect(kb.chapterLink(second)).toBeVisible();
       await kb.chapterLink(second).click();
-      await expect(page).toHaveURL(new RegExp(`/kb/sql/${second}$`));
+      await expect(page).toHaveURL(`kb/sql/${second}`);
       await expect(kb.chapter).toHaveAttribute('data-key', second);
       await expect(kb.chapterLink(second)).toHaveAttribute('aria-current', 'page');
       await expect(kb.chapterLink(first)).not.toHaveAttribute('aria-current');
@@ -65,6 +65,7 @@ test.describe('KB-02: sidebar, phone strip and picker sheet', () => {
       // 3. Click `topicsMore` again
       await kb.topicsMore.click();
       await expect(kb.topics).toHaveCount(6);
+      await expect(kb.topicsMore).toHaveAttribute('aria-expanded', 'false');
     },
   );
 
@@ -96,6 +97,7 @@ test.describe('KB-02: sidebar, phone strip and picker sheet', () => {
       await kb.gotoChapter('sql', chaptersOf(catalog, 'sql')[0]!.id);
       await expect(kb.sidebar).toBeVisible();
       await expect(kb.chapterSelect).toBeHidden();
+      await expect(kb.search).toBeVisible();
 
       // 2. Viewport 900 px wide
       await page.setViewportSize({ width: 900, height: 800 });
@@ -103,6 +105,11 @@ test.describe('KB-02: sidebar, phone strip and picker sheet', () => {
       await expect(kb.back).toBeVisible();
       await expect(kb.chapterSelect).toBeVisible();
       await expect(kb.searchOpen).toBeVisible();
+      await expect(kb.search).toHaveCount(0);
+
+      // 3. Open the sheet at 900 px: the script has the same breakpoint as the styles
+      await kb.chapterSelect.click();
+      await expect(kb.picker).toBeVisible();
     },
   );
 });

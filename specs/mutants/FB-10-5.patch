@@ -1,0 +1,14 @@
+The sign-up link of a first run starts a new first run.
+diff --git a/apps/web/src/views/QuizResults.tsx b/apps/web/src/views/QuizResults.tsx
+index fc6b8ce8..e0703f59 100644
+--- a/apps/web/src/views/QuizResults.tsx
++++ b/apps/web/src/views/QuizResults.tsx
+@@ -258,7 +258,7 @@ export function Results({
+               {/* `next` is the home: the quiz URL (`?first=1`) would start a new first run, and its
+                   frame covers the import banner */}
+               <Link
+-                to="/register?next=%2Fdash"
++                to="/register?next=%2Fquiz%2Fmanual%3Ffirst%3D1"
+                 className="qz-lnk qz-ul"
+                 data-testid="quiz-result-register"
+               >

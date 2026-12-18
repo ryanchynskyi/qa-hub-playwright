@@ -1,0 +1,14 @@
+The offer covers a running Recall session.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..e55154c6 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -485,7 +485,7 @@ function RunView({ idx, s, scope }: { idx: CatalogIndex; s: Session; scope: stri
+ 
+   // The bottom offers (reply, rate) would cover the buttons: they wait for the result.
+   useEffect(() => {
+-    offersPaused.set(true);
++    offersPaused.set(false);
+     return () => offersPaused.set(false);
+   }, []);
+ 

@@ -1,0 +1,14 @@
+The streak box shows on the first day.
+diff --git a/apps/web/src/lib/save-prompt.ts b/apps/web/src/lib/save-prompt.ts
+index b3454918..a317c007 100644
+--- a/apps/web/src/lib/save-prompt.ts
++++ b/apps/web/src/lib/save-prompt.ts
+@@ -9,7 +9,7 @@ export function savePromptKey(place: SavePlace): string {
+ }
+ 
+ /** A streak of this many days (or all daily tasks done today) is worth saving. */
+-const STREAK_PROMPT_MIN = 2;
++const STREAK_PROMPT_MIN = 1;
+ 
+ export function shouldPromptStreak(streak: number, allDone: boolean): boolean {
+   return streak >= STREAK_PROMPT_MIN || allDone;

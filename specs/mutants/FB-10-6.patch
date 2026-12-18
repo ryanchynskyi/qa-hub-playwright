@@ -1,0 +1,15 @@
+The offer on a quiz result gets a cross.
+diff --git a/apps/web/src/views/SavePrompt.tsx b/apps/web/src/views/SavePrompt.tsx
+index 8aee7259..7c583253 100644
+--- a/apps/web/src/views/SavePrompt.tsx
++++ b/apps/web/src/views/SavePrompt.tsx
+@@ -88,6 +88,9 @@ export function SavePrompt({ place }: { place: SavePlace }) {
+           {t.savePrompt.quizTitle(kept)}
+         </p>
+         <p className="note">{t.savePrompt.quizNote}</p>
++        <button type="button" onClick={() => closeSavePrompt(place)}>
++          ×
++        </button>
+         {providers.data?.google ? (
+           <GoogleButton
+             next={back}

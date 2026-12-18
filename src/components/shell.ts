@@ -36,6 +36,8 @@ export class Shell {
   readonly railMore: Locator;
   readonly accountGuest: Locator;
   readonly account: Locator;
+  /** The display name in the account row of the rail. */
+  readonly accountName: Locator;
   /** The top-bar streak pill: `data-value` = the streak as the client computes it (rest days count). */
   readonly streak: Locator;
   readonly topbar: Locator;
@@ -64,6 +66,14 @@ export class Shell {
   readonly donateSheet: Locator;
   readonly donateClose: Locator;
   readonly donateGo: Locator;
+  /** «Пізніше» of the donate sheet. */
+  readonly donateLater: Locator;
+  /** The «Ще» sheet's donate row, phones only. */
+  readonly moreDonate: Locator;
+  /** The footer's direct link, no sheet in between. */
+  readonly footerDonate: Locator;
+  /** The sheet's backdrop, phones only. */
+  readonly donateScrim: Locator;
   /** `xp-total`: an account's XP in the top bar; guests have none. */
   readonly xpTotal: Locator;
 
@@ -79,6 +89,7 @@ export class Shell {
     this.railMore = page.getByTestId('nav-rail-more');
     this.accountGuest = page.getByTestId('account-guest');
     this.account = page.getByTestId('account');
+    this.accountName = page.getByTestId('account-name');
     this.streak = page.getByTestId('streak');
     this.topbar = page.getByTestId('topbar');
     this.viewTitle = page.getByTestId('main').getByRole('heading', { level: 1 });
@@ -98,6 +109,10 @@ export class Shell {
     this.donateSheet = page.getByTestId('donate-offer');
     this.donateClose = page.getByTestId('donate-offer-close');
     this.donateGo = page.getByTestId('donate-offer-go');
+    this.donateLater = page.getByTestId('donate-offer-dismiss');
+    this.moreDonate = page.getByTestId('more-donate');
+    this.footerDonate = page.getByTestId('footer-donate');
+    this.donateScrim = page.getByTestId('donate-offer-scrim');
   }
 
   get isPhone(): boolean {
@@ -107,6 +122,13 @@ export class Shell {
   /** `admin` is not a NavTarget: the link exists for admins only, tests check its absence. */
   link(target: NavTarget | 'logout' | 'admin'): Locator {
     return this.page.getByTestId(`nav-${target}`);
+  }
+
+  /** Menu entries (and dots) of a page the app removed: none may come back. */
+  retiredEntries(target: 'whats-new' | 'tutorial'): Locator {
+    return this.page.getByTestId(
+      target === 'tutorial' ? /^(nav|footer)-tutorial$/ : /^nav-(whats-new(-dot)?|more-dot)$/,
+    );
   }
 
   /** XP and level toasts; each leaves after about 4 s. */
