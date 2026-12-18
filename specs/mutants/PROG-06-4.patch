@@ -1,0 +1,14 @@
+The header XP does not follow an answer.
+diff --git a/apps/web/src/progress/server-store.ts b/apps/web/src/progress/server-store.ts
+index a09d12a2..d7ba1342 100644
+--- a/apps/web/src/progress/server-store.ts
++++ b/apps/web/src/progress/server-store.ts
+@@ -133,7 +133,7 @@ export class ServerStore implements ProgressRepo {
+     const s = this.getSnapshot();
+     const next: ProgressState = {
+       ...s,
+-      stats: u.result.stats,
++      stats: s.stats,
+       daily: u.result.daily ?? s.daily,
+       xpLog: [...s.xpLog, ...u.result.grants.map((g) => ({ ...g, at: u.at }))].slice(-XP_LOG_SIZE),
+     };

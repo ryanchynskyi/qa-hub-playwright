@@ -1,0 +1,14 @@
+First run needs two runs.
+diff --git a/apps/web/src/lib/achievements.ts b/apps/web/src/lib/achievements.ts
+index ded6225f..abd2b3d9 100644
+--- a/apps/web/src/lib/achievements.ts
++++ b/apps/web/src/lib/achievements.ts
+@@ -78,7 +78,7 @@ function metrics(p: AchievementInput): Metrics {
+ 
+ /** Catalog order; the UI re-sorts (unlocked first, then by progress). */
+ const ACHIEVEMENTS: readonly Def[] = [
+-  { id: 'first-run', target: 1, value: (m) => m.attempts },
++  { id: 'first-run', target: 2, value: (m) => m.attempts },
+   { id: 'flawless', target: 1, value: (m) => m.flawless },
+   { id: 'streak-7', target: 7, value: (m) => m.longestStreak },
+   { id: 'streak-30', target: 30, value: (m) => m.longestStreak },

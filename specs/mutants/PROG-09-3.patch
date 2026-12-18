@@ -1,0 +1,14 @@
+Every tab adds a history entry.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..7298ccc9 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -378,7 +378,7 @@ export function Stats() {
+     e.preventDefault();
+     void navigate(-1);
+   };
+-  const setTab = (id: Tab) => setParams(id === 'overview' ? {} : { tab: id }, { replace: true });
++  const setTab = (id: Tab) => setParams(id === 'overview' ? {} : { tab: id });
+ 
+   const tile = (key: string, value: ReactNode, label: string, extra?: ReactNode) => (
+     <div className="st-tile" key={key} data-key={key}>

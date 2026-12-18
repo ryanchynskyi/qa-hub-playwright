@@ -1,0 +1,14 @@
+A medal starts one point above its threshold.
+diff --git a/apps/web/src/lib/stats.ts b/apps/web/src/lib/stats.ts
+index 2e8118dc..8c73a1aa 100644
+--- a/apps/web/src/lib/stats.ts
++++ b/apps/web/src/lib/stats.ts
+@@ -55,7 +55,7 @@ export function accuracyMedal(n: number, y: number) {
+     return { badge: null, next: null, answersLeft: MEDAL_MIN_ANSWERS - n };
+   }
+   const pct = (y / n) * 100;
+-  const earned = [...TIERS].reverse().find((t) => pct >= t.at);
++  const earned = [...TIERS].reverse().find((t) => pct > t.at);
+   const next = TIERS.find((t) => pct < t.at);
+   return {
+     badge: earned?.tier ?? null,

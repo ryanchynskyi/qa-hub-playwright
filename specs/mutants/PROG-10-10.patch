@@ -1,0 +1,13 @@
+Achievement rows have no name.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..da27982e 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -198,7 +198,6 @@ function AchRow({
+         <AchievementIcon id={a.id} />
+       </span>
+       <div>
+-        <b>{text.name}</b>
+         <small data-testid={desc ? 'achievement-desc' : undefined}>{text.desc}</small>
+         <div className="st-pr">
+           <span className="st-bx st-bx-s">

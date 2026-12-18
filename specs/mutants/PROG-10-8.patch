@@ -1,0 +1,14 @@
+The link of the «almost» card opens the overview.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..c75300aa 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -592,7 +592,7 @@ export function Stats() {
+           <AchRow key={a.id} a={a} testid="stats-near-item" desc={false} />
+         ))}
+       </ul>
+-      <Link to="/stats?tab=ach" className="st-lk" data-testid="stats-ach-all-link">
++      <Link to="/stats" className="st-lk" data-testid="stats-ach-all-link">
+         {t.stats.trophies.allLink(model.achievements.length)}
+       </Link>
+     </section>

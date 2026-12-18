@@ -1,0 +1,14 @@
+An article counts as 2 minutes of study.
+diff --git a/apps/web/src/lib/stats.ts b/apps/web/src/lib/stats.ts
+index 2e8118dc..78250507 100644
+--- a/apps/web/src/lib/stats.ts
++++ b/apps/web/src/lib/stats.ts
+@@ -94,7 +94,7 @@ export function chapterQuizLink(catalog: Pick<Catalog, 'questions'>, chapterId:
+ 
+ export const SECONDS_PER_ANSWER = 40;
+ export const SECONDS_PER_CARD = 20;
+-export const SECONDS_PER_ARTICLE = 180;
++export const SECONDS_PER_ARTICLE = 120;
+ 
+ /**
+  * Estimated study time in seconds: this week, the week before and all time. Nothing is tracked;

@@ -1,0 +1,14 @@
+The profile row leads to the leaderboard.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..c6ab86bf 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -175,7 +175,7 @@ export function Profile() {
+         {signedIn && <NextInterview />}
+ 
+         <div className="pf-links">
+-          <Link to="/stats" className="pf-row" data-testid="profile-stats-link">
++          <Link to="/leaderboard" className="pf-row" data-testid="profile-stats-link">
+             <span>{t.profile.statsLink}</span>
+           </Link>
+           <Link

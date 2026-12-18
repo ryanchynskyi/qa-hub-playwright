@@ -1,0 +1,14 @@
+A medal needs 19 answers.
+diff --git a/apps/web/src/lib/stats.ts b/apps/web/src/lib/stats.ts
+index 2e8118dc..1819a1f8 100644
+--- a/apps/web/src/lib/stats.ts
++++ b/apps/web/src/lib/stats.ts
+@@ -33,7 +33,7 @@ export function lifetime(tallies: Tallies): { n: number; y: number } {
+  * a minimum of answers); the dashboard and the first-bronze / first-gold achievements stay on
+  * the skill score (topicSkills + topicBadge).
+  */
+-const MEDAL_MIN_ANSWERS = 20;
++const MEDAL_MIN_ANSWERS = 19;
+ const MEDAL_BRONZE = 60;
+ const MEDAL_SILVER = 75;
+ const MEDAL_GOLD = 90;

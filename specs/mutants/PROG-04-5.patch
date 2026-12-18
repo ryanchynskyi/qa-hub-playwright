@@ -1,0 +1,14 @@
+An open tab does not notice midnight.
+diff --git a/apps/web/src/progress/ProgressProvider.tsx b/apps/web/src/progress/ProgressProvider.tsx
+index b1e46a50..fba962a5 100644
+--- a/apps/web/src/progress/ProgressProvider.tsx
++++ b/apps/web/src/progress/ProgressProvider.tsx
+@@ -104,7 +104,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
+     const onStorage = (e: StorageEvent) => {
+       if (repo instanceof GuestStore && e.key === STORAGE_KEY) repo.reload();
+     };
+-    const timer = window.setInterval(onFocus, 60_000);
++    const timer = window.setInterval(onFocus, 3_600_000);
+     window.addEventListener('focus', onFocus);
+     window.addEventListener('storage', onStorage);
+     return () => {

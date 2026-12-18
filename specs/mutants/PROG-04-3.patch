@@ -1,0 +1,14 @@
+The task set is random, not fixed by the user and the date.
+diff --git a/packages/shared/src/engine/daily-tasks.ts b/packages/shared/src/engine/daily-tasks.ts
+index 0f04012e..23e41b54 100644
+--- a/packages/shared/src/engine/daily-tasks.ts
++++ b/packages/shared/src/engine/daily-tasks.ts
+@@ -356,7 +356,7 @@ export function generateDailyTasks(
+   /** Today's plan day: it takes slot 0 and the other kinds fill the rest (server only). */
+   plan: PlanTask | null = null,
+ ): DailyTask[] {
+-  const rng = createRng(`${userKey}:${date}`);
++  const rng = createRng(`${userKey}:${date}:${Math.random()}`);
+   const [c, s] = inFocus(content, situation, focusTopicIds);
+   const n = normalizeDailyCount(count);
+   const rest = drafts(rng, c, s, plan ? n - 1 : n).map((d, i): DailyTask => ({

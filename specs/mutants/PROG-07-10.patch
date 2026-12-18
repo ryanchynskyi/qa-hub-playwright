@@ -1,0 +1,14 @@
+Unrated cards do not lower the recall score.
+diff --git a/packages/shared/src/engine/skill.ts b/packages/shared/src/engine/skill.ts
+index 772d64e8..06ae51f6 100644
+--- a/packages/shared/src/engine/skill.ts
++++ b/packages/shared/src/engine/skill.ts
+@@ -66,7 +66,7 @@ const finishRecall = (r: RecallAcc): RecallStat => ({
+   total: r.total,
+   rated: r.rated,
+   avg: r.rated ? r.sum / r.rated : 0,
+-  score: r.total ? r.scoreSum / r.total : 0,
++  score: r.rated ? r.scoreSum / r.rated : 0,
+   due: r.due,
+ });
+ 

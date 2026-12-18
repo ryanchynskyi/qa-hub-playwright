@@ -1,0 +1,14 @@
+The profile shows the size of the level as the XP left.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..9134abaf 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -81,7 +81,7 @@ export function Profile() {
+   // The chart paints one pass after the rest of the page: the 30-column SVG and its table made
+   // the first render a 150 ms long task on a throttled phone (audit 2026-12-02 F13).
+   const chartDays = useDeferredValue(days, null);
+-  const xpLeft = lvl.xpForNext - lvl.xpIntoLevel;
++  const xpLeft = lvl.xpForNext;
+   const num = (n: number) => n.toLocaleString(t.locale);
+ 
+   return (

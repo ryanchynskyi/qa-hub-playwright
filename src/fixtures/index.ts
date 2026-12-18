@@ -49,6 +49,7 @@ import { ProfilePage } from '../pages/profile-page';
 import { QuizPage } from '../pages/quiz-page';
 import { RecallPage } from '../pages/recall-page';
 import { SqlPage } from '../pages/sql-page';
+import { StatsPage } from '../pages/stats-page';
 
 export type Device = 'desktop' | 'tablet' | 'phone';
 
@@ -128,6 +129,7 @@ interface TestFixtures {
   hardest: HardestPage;
   recall: RecallPage;
   sql: SqlPage;
+  stats: StatsPage;
   games: GamesPage;
   bugHunt: BugHuntPage;
   codeReview: CodeReviewPage;
@@ -325,6 +327,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   hardest: async ({ page }, use) => use(new HardestPage(page)),
   recall: async ({ page }, use) => use(new RecallPage(page)),
   sql: async ({ page }, use) => use(new SqlPage(page)),
+  stats: async ({ page }, use) => use(new StatsPage(page)),
   games: async ({ page }, use) => use(new GamesPage(page)),
   bugHunt: async ({ page }, use) => use(new BugHuntPage(page)),
   codeReview: async ({ page }, use) => use(new CodeReviewPage(page)),

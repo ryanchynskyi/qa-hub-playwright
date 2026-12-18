@@ -1,0 +1,14 @@
+The topics are not sorted by accuracy.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..a4ff2f7f 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -338,7 +338,7 @@ export function Stats() {
+       computeAchievements({ ...progress, topics: [...skills.values()] }),
+     );
+     // Started topics by accuracy; the rest fold into one line.
+-    const started = topics.filter((x) => x.n > 0).sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0));
++    const started = topics.filter((x) => x.n > 0);
+     const unchecked = topics.filter((x) => x.n === 0);
+     const weakest = started.length > 0 ? started[started.length - 1]! : null;
+     return { topics, started, unchecked, weak, achievements, weakestId: weakest?.id ?? null };

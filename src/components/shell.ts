@@ -12,6 +12,7 @@ export type Theme = 'dark' | 'light';
 export type NavTarget =
   | (typeof MAIN_LINKS)[number]
   | 'courses'
+  | 'stats'
   | 'games'
   | 'leaderboard'
   | 'profile'
@@ -76,6 +77,10 @@ export class Shell {
   readonly donateScrim: Locator;
   /** `xp-total`: an account's XP in the top bar; guests have none. */
   readonly xpTotal: Locator;
+  /** The level chip of an account in the top bar; guests have none. */
+  readonly level: Locator;
+  /** Page links of the "Ще" sheet, in order; CSS, because each has a test id of its own. */
+  readonly sheetLinks: Locator;
   /** Due cards on the Recall link (`data-value`); absent at 0. */
   readonly dueBadge: Locator;
   /** Phones: the same badge on the «Картки» tab of the tab bar. */
@@ -101,6 +106,8 @@ export class Shell {
     this.viewport = page.locator('meta[name="viewport"]');
     this.a11yFab = page.getByTestId('a11y-fab');
     this.xpTotal = page.getByTestId('xp-total');
+    this.level = page.getByTestId('level');
+    this.sheetLinks = this.moreSheet.locator('a[data-testid^="nav-"]');
     this.dueBadge = page.getByTestId('nav-recall-due');
     this.tabDueBadge = this.tabbar.getByTestId('nav-recall-due');
     this.a11yPanel = page.getByTestId('a11y-panel');

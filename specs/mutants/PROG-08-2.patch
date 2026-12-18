@@ -1,0 +1,14 @@
+The folded row does not open.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..1fc48415 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -78,7 +78,7 @@ function UncheckedTopics({ topics, after }: { topics: TopicRow[]; after: boolean
+           data-value={topics.length}
+           data-state={open ? 'open' : 'closed'}
+           aria-expanded={open}
+-          onClick={() => setOpen((v) => !v)}
++          onClick={() => setOpen(false)}
+         >
+           <span className="st-md none" aria-hidden />
+           <span>{s.unchecked(topics.length, after)}</span>

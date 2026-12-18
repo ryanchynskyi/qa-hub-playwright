@@ -1,0 +1,13 @@
+The level curve is steeper.
+diff --git a/packages/shared/src/engine/levels.ts b/packages/shared/src/engine/levels.ts
+index b9fde74d..9daddb78 100644
+--- a/packages/shared/src/engine/levels.ts
++++ b/packages/shared/src/engine/levels.ts
+@@ -1,6 +1,6 @@
+ /** XP needed to go from `level` to `level + 1`. Level 1 → 2 takes 100 XP. */
+ export function xpToNext(level: number): number {
+-  return Math.round(100 * Math.pow(level, 1.4));
++  return Math.round(100 * Math.pow(level, 1.5));
+ }
+ 
+ /** Total XP at which `level` is reached (level 1 starts at 0). */

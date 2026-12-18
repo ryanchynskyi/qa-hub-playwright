@@ -1,0 +1,14 @@
+«Майже» starts at 60 %.
+diff --git a/apps/web/src/lib/stats.ts b/apps/web/src/lib/stats.ts
+index 2e8118dc..6319e110 100644
+--- a/apps/web/src/lib/stats.ts
++++ b/apps/web/src/lib/stats.ts
+@@ -66,7 +66,7 @@ export function accuracyMedal(n: number, y: number) {
+   };
+ }
+ 
+-const NEAR_FROM = 0.5;
++const NEAR_FROM = 0.6;
+ const ratio = (a: Achievement) => Math.min(1, a.current / a.target);
+ 
+ /** Locked achievements at least halfway there, closest first. */

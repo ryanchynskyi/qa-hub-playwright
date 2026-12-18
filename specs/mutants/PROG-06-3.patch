@@ -1,0 +1,14 @@
+The header shows the XP into the level as the total.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index eb82fbf3..dec61cc4 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -221,7 +221,7 @@ function LevelScale({ phone }: { phone: boolean }) {
+       <span className="lscale-tip" id={tipId} role="tooltip">
+         {/* The text is XP within the level; the total stays in data-value for tests. */}
+         {lvl.title} ·{' '}
+-        <span data-testid="xp-total" data-value={stats.totalXp}>
++        <span data-testid="xp-total" data-value={lvl.xpIntoLevel}>
+           {lvl.xpIntoLevel} / {lvl.xpForNext} XP
+         </span>
+       </span>

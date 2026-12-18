@@ -1,0 +1,13 @@
+Back from a direct visit leaves the app.
+diff --git a/apps/web/src/views/Stats.tsx b/apps/web/src/views/Stats.tsx
+index 7640e198..17e357a7 100644
+--- a/apps/web/src/views/Stats.tsx
++++ b/apps/web/src/views/Stats.tsx
+@@ -374,7 +374,6 @@ export function Stats() {
+   const doneCount = model.achievements.filter((a) => a.unlocked).length;
+ 
+   const goBack = (e: MouseEvent) => {
+-    if (location.key === 'default') return; // opened directly: the link goes to the dashboard
+     e.preventDefault();
+     void navigate(-1);
+   };
