@@ -1,5 +1,6 @@
 // spec: specs/phase3-social.md
 // seed: tests/seed.spec.ts
+import { env } from '../../src/config/env';
 import { expect, test } from '../../src/fixtures';
 import { attrs } from '../../src/helpers/locators';
 import { recordUrls } from '../../src/helpers/network';
@@ -9,10 +10,16 @@ test.describe('ADM-09: overview', () => {
   test(
     '«online now» is the first block and total = guests + users',
     { tag: ['@REQ-ADM-09'] },
-    async ({ api, admin, user }) => {
-      // 1. Open /admin with at least one signed-in visitor online
-      await api.ping(crypto.randomUUID(), user.token);
+    async ({ admin }) => {
+      // 1. The owner opens /admin: the tab's own ping carries the session, so it counts as a user
+      // (an account's ping is a user: tests/api/admin-moderation.spec.ts)
+      const ping = admin.page.waitForRequest(
+        (request) => request.url() === `${env.apiURL}presence` && request.method() === 'POST',
+      );
       await admin.open();
+      // A boolean: a failure must not print the owner's token.
+      const signed = /^Bearer \S+$/.test((await ping).headers().authorization ?? '');
+      expect(signed, 'the ping carries the session').toBe(true);
       await expect(admin.online).toBeVisible();
       await expect(admin.firstBlock).toHaveAttribute('data-testid', 'admin-online');
 

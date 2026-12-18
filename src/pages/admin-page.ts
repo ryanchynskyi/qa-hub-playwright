@@ -159,7 +159,10 @@ export class AdminPage {
     return byTestId(this.page, 'admin-ratings-sort', key);
   }
 
-  /** A question's row: `data-value` = up, `data-total` = down; `text` has the full text as `title`. */
+  /**
+   * A question's row: `data-value` = up, `data-total` = down; `text` has the full text as `title`
+   * (its first cell, which has no test id).
+   */
   ratingRow(questionId: string) {
     const root = byTestId(this.page, 'admin-rating-item', questionId);
     return { root, text: root.locator('td').first() };
@@ -250,7 +253,7 @@ export class AdminPage {
         ...funnel,
         steps: funnel.steps.map((step, i) => ({
           ...step,
-          count: (funnel.key === 'activation' && change.activation?.[i]) || step.count,
+          count: (funnel.key === 'activation' ? change.activation?.[i] : undefined) ?? step.count,
         })),
       })),
     }));

@@ -30,7 +30,14 @@ They win over the rest. The prerequisites are written; the names in `src/` diffe
   `projects.card(projectId)` = `{ root, toggle, question(id) }`: question ids repeat between projects.
 - Scenario 20: `overrideStats` gives `attention` the counts 11 open bugs, 12 feedback without a reply, 13
   comments of the day; each card's `data-value` is its own count, then the click.
+- Scenario 17 (after review): no API ping first, it would make `users >= 1` hold whatever the tab does.
+  The owner tab's own `POST presence` must carry `authorization: Bearer …` (checked as a boolean, the
+  token is not printed); that an account's ping counts as a user is the API test's claim.
 - Scenario 23: the page text is compared as a boolean: a failure must not print the owner's texts.
+  Scanned (here and in the bundle API test): name, role, summary, questions, answers. Not `period`
+  (dates are in any bundle), and not a name the page title contains (the project named like the app).
+- Scenario 24 (after review): question and answer are compared as booleans too (`expect.poll` on
+  `includes`), never `toContainText`; step 2 ends with a reload on `/projects/` (ADM-006a).
 - `nav-projects` is `shell.link('projects')`.
 - Tags go into `tag`, never into the title.
 

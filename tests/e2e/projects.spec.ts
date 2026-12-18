@@ -1,9 +1,19 @@
 // spec: specs/phase3-social.md
 // seed: tests/seed.spec.ts
+import type { Locator } from '@playwright/test';
 import { Shell } from '../../src/components/shell';
 import { expect, test } from '../../src/fixtures';
 import { attrs } from '../../src/helpers/locators';
 import { ProjectsPage } from '../../src/pages/projects-page';
+
+/**
+ * Whether `el` shows `text`, spaces collapsed as in `toContainText`. A boolean for `expect.poll`:
+ * a failure must not print the owner's private text.
+ */
+const shows = (el: Locator, text: string) => async () => {
+  const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
+  return squash((await el.textContent()) ?? '').includes(squash(text));
+};
 
 test.describe('ADM-10: /projects', () => {
   test(
@@ -39,9 +49,16 @@ test.describe('ADM-10: /projects', () => {
       await expect(projects.cards).toHaveCount(0);
       await expect(projects.questions).toHaveCount(0);
       const shown = (await authedPage.evaluate(() => document.body.textContent)) ?? '';
+      // A project named like the app itself (the page title) is public by design.
+      const title = await authedPage.title();
       // A count, not the texts: a failure must not print them.
       const leaked = owned
-        .flatMap((p) => [p.summary, ...p.questions.flatMap((q) => [q.question, q.answer])])
+        .flatMap((p) => [
+          ...(title.includes(p.name) ? [] : [p.name]),
+          p.role,
+          p.summary,
+          ...p.questions.flatMap((q) => [q.question, q.answer]),
+        ])
         .filter((text) => shown.includes(text)).length;
       expect(leaked).toBe(0);
       await expect(shell.link('projects')).toHaveCount(0);
@@ -72,10 +89,14 @@ test.describe('ADM-10: /projects', () => {
         for (const q of project.questions) {
           const shown = projects.card(project.id).question(q.id);
           await expect(shown).toBeVisible();
-          await expect(shown).toContainText(q.question);
-          await expect(shown).toContainText(q.answer);
+          await expect.poll(shows(shown, q.question), `${project.id}/${q.id}`).toBe(true);
+          await expect.poll(shows(shown, q.answer), `${project.id}/${q.id}`).toBe(true);
         }
       }
+      // A reload keeps the page
+      await adminPage.reload();
+      await expect(adminPage).toHaveURL(/\/projects\/?$/);
+      await expect.poll(() => attrs(projects.cards, 'data-key')).toEqual(uk.map((p) => p.id));
 
       // 3. The English page
       const project = en[0]!;
@@ -83,14 +104,14 @@ test.describe('ADM-10: /projects', () => {
       const first = projects.card(project.id).question(q.id);
       await projects.goto('en/');
       await shell.expectLanguage('en');
-      await expect(first).toContainText(q.question);
-      await expect(first).toContainText(q.answer);
+      await expect.poll(shows(first, q.question), `${project.id}/${q.id}`).toBe(true);
+      await expect.poll(shows(first, q.answer), `${project.id}/${q.id}`).toBe(true);
 
       // 4. Reload
       await adminPage.reload();
       await expect(adminPage).toHaveURL(/\/en\/projects$/);
       await expect(first).toBeVisible();
-      await expect(first).toContainText(q.question);
+      await expect.poll(shows(first, q.question), `${project.id}/${q.id}`).toBe(true);
     },
   );
 });

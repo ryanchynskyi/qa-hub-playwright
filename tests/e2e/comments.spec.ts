@@ -262,7 +262,6 @@ test.describe('SOC-08: posting, voting, sorting', () => {
       await comments.item(b).up.click();
       await expect(comments.item(b).score).toHaveText('1');
       await expect(comments.item(b).up).toBeEnabled();
-      await expect(comments.item(b).score).toHaveText('1');
       await expect(comments.best).toHaveCount(0);
     },
   );

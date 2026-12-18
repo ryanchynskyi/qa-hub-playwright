@@ -189,7 +189,12 @@ test.describe('the owner’s projects', () => {
         ...(await api.adminProjects(adminToken, 'uk')),
         ...(await api.adminProjects(adminToken, 'en')),
       ];
-      const texts = projects.flatMap(({ id, summary, questions }) => [
+      // A project named like the app itself (the home page's title) is public by design.
+      const title = /<title>([^<]*)</.exec(files.get('')!)![1]!;
+      const texts = projects.flatMap(({ id, name, role, summary, questions }) => [
+        // Not `period`: dates such as "2020" are in any bundle.
+        ...(title.includes(name) ? [] : [[id, name] as const]),
+        [id, role] as const,
         [id, summary] as const,
         ...questions.flatMap((q) => [
           [`${id}/${q.id}`, q.question] as const,
