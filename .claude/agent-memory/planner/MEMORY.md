@@ -20,3 +20,5 @@
 - [Root is not recovery](root-is-not-recovery.md) — a retry is proved by the content, when the error card lies inside the same root
 - [Every entry of a start](every-entry-of-a-start.md) — several buttons that start the same thing are several code paths: a scenario for each
 - [The build has the code](build-has-the-code.md) — "nothing is sent" needs a control case where it is sent
+- [Sign in before goto](sign-in-before-goto.md) — after a guest visit the API signIn leaves the page a guest
+- [One claim per place](one-claim-per-place.md) — a value passed in several places gets an assertion in each
