@@ -1,0 +1,14 @@
+Umami opens in the same tab.
+diff --git a/apps/web/src/views/admin/Analytics.tsx b/apps/web/src/views/admin/Analytics.tsx
+index b972d9da..0a53eccd 100644
+--- a/apps/web/src/views/admin/Analytics.tsx
++++ b/apps/web/src/views/admin/Analytics.tsx
+@@ -51,8 +51,6 @@ function UmamiCard({ t, websiteId }: { t: Messages; websiteId: string | undefine
+         <a
+           className="btn adm-extlink"
+           href={`https://cloud.umami.is/websites/${websiteId}`}
+-          target="_blank"
+-          rel="noopener noreferrer"
+           data-testid="admin-umami-link"
+         >
+           {t.admin.umamiLink}

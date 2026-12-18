@@ -1,0 +1,14 @@
+«New» is the oldest first.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..849ddd37 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -70,7 +70,7 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+           orderBy:
+             sort === 'top'
+               ? [{ score: 'desc' }, { createdAt: 'desc' }, { id: 'desc' }]
+-              : [{ createdAt: 'desc' }, { id: 'desc' }],
++              : [{ createdAt: 'asc' }, { id: 'asc' }],
+           take: COMMENT_LIST_MAX,
+           include,
+         }),

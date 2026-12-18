@@ -1,0 +1,14 @@
+A tab that comes back does not ping.
+diff --git a/apps/web/src/lib/presence.ts b/apps/web/src/lib/presence.ts
+index a80dace2..5470501f 100644
+--- a/apps/web/src/lib/presence.ts
++++ b/apps/web/src/lib/presence.ts
+@@ -41,7 +41,7 @@ export function startPresence(
+   const ping = () => {
+     if (doc.visibilityState === 'visible') send().catch(() => undefined);
+   };
+-  const onVisible = () => ping();
++  const onVisible = () => undefined;
+   doc.addEventListener('visibilitychange', onVisible);
+   const timer = setTimer(ping, PING_MS);
+   ping();

@@ -1,0 +1,14 @@
+Every account sees «ban».
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..3d1dcf29 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -291,7 +291,7 @@ function CommentsPanel({
+                 now={now}
+                 canDelete={c.mine || cm.isAdmin}
+                 signedIn={cm.signedIn}
+-                canBan={cm.isAdmin && !c.mine && !c.staff}
++                canBan={!c.mine && !c.staff}
+                 best={!!board && i === 0 && cm.sort === 'top' && c.score > 0}
+                 onVote={(p) => cm.vote(c, p)}
+                 onDelete={() => cm.remove(c.id)}

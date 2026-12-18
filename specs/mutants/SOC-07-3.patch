@@ -1,0 +1,13 @@
+The × of the sheet does nothing.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..a94c82ab 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -218,7 +218,6 @@ function CommentsSheet({
+             className="kbsheet-ib"
+             data-testid="comments-close"
+             aria-label={t.kb.closePicker}
+-            onClick={onClose}
+           >
+             <CloseIcon />
+           </button>

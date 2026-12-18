@@ -1,0 +1,14 @@
+Every account sees the «Projects» link.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index eb82fbf3..68e0030b 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -85,7 +85,7 @@ function useIsAdmin(): boolean {
+     enabled: !!userId,
+     staleTime: Infinity,
+   });
+-  return !!userId && !!data?.isAdmin;
++  return !!userId && !!data;
+ }
+ 
+ const views = (t: Messages): View[] => [

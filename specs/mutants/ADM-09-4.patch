@@ -1,0 +1,14 @@
+A tab pings every two minutes.
+diff --git a/apps/web/src/lib/presence.ts b/apps/web/src/lib/presence.ts
+index a80dace2..0f51ce1d 100644
+--- a/apps/web/src/lib/presence.ts
++++ b/apps/web/src/lib/presence.ts
+@@ -3,7 +3,7 @@ import { api } from '../api';
+ import { randomUuid } from './random-id';
+ 
+ const KEY = 'qa-hub-presence-id';
+-const PING_MS = 60_000;
++const PING_MS = 120_000;
+ 
+ let memoryId: string | undefined;
+ 

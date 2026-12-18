@@ -1,0 +1,14 @@
+The active arrow does not withdraw the vote.
+diff --git a/apps/web/src/lib/comments.ts b/apps/web/src/lib/comments.ts
+index 8437d68e..b39be49b 100644
+--- a/apps/web/src/lib/comments.ts
++++ b/apps/web/src/lib/comments.ts
+@@ -12,7 +12,7 @@ export type VoteValue = -1 | 0 | 1;
+ 
+ /** The vote a click on an arrow sends: pressing the active arrow again withdraws it. */
+ export const nextVote = (current: VoteValue, pressed: 1 | -1): VoteValue =>
+-  current === pressed ? 0 : pressed;
++  current === pressed ? pressed : pressed;
+ 
+ /** Optimistic result of voting `value` on a comment. */
+ export const withVote = (c: CommentView, value: VoteValue): CommentView => ({

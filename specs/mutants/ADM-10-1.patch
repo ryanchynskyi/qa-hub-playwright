@@ -1,0 +1,14 @@
+The sign-in link of /projects leads home.
+diff --git a/apps/web/src/views/Projects.tsx b/apps/web/src/views/Projects.tsx
+index a02b3f0b..d2eb3ec2 100644
+--- a/apps/web/src/views/Projects.tsx
++++ b/apps/web/src/views/Projects.tsx
+@@ -29,7 +29,7 @@ export function Projects() {
+     return (
+       <div className="card" data-testid="projects-signin">
+         <p>{t.admin.signIn}</p>
+-        <Link className="btn primary" to="/login?next=/projects" data-testid="projects-signin-link">
++        <Link className="btn primary" to="/login" data-testid="projects-signin-link">
+           {t.admin.signInLink}
+         </Link>
+       </div>

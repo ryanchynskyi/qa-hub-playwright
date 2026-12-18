@@ -1,0 +1,14 @@
+The total online leaves out the accounts.
+diff --git a/apps/web/src/views/admin/Online.tsx b/apps/web/src/views/admin/Online.tsx
+index e0e234de..0e234217 100644
+--- a/apps/web/src/views/admin/Online.tsx
++++ b/apps/web/src/views/admin/Online.tsx
+@@ -8,7 +8,7 @@ import { Card } from './parts';
+ export function OnlineView({ data, t }: { data: AdminOnline; t: Messages }) {
+   const n = (x: number) => x.toLocaleString(t.locale);
+   return (
+-    <Card title={t.admin.onlineTitle} testId="admin-online" value={data.total}>
++    <Card title={t.admin.onlineTitle} testId="admin-online" value={data.guests}>
+       <div className="adm-online">
+         <span className="adm-online-num">{n(data.total)}</span>
+         <span className="adm-online-split">

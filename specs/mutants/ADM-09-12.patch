@@ -1,0 +1,14 @@
+Guests are not counted online.
+diff --git a/apps/api/src/routes/presence.ts b/apps/api/src/routes/presence.ts
+index 3aace35e..3b6bef6a 100644
+--- a/apps/api/src/routes/presence.ts
++++ b/apps/api/src/routes/presence.ts
+@@ -17,7 +17,7 @@ export const presenceRoutes: FastifyPluginAsync = async (app) => {
+     async (req, reply) => {
+       const userId = await app.optionalUser(req);
+       const { id } = presenceSchema.parse(req.body);
+-      app.presence.touch(userId ? `u:${userId}` : `g:${id}`, app.now());
++      if (userId) app.presence.touch(`u:${userId}`, app.now());
+       return reply.code(204).header('cache-control', 'no-store').send();
+     },
+   );

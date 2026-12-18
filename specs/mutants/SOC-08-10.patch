@@ -1,0 +1,14 @@
+The composer keeps the sent text.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..f3e187a9 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -511,7 +511,7 @@ function Composer({
+     try {
+       const sent = text;
+       const c = await api.postComment(targetType, targetId, sent.trim(), anonymous);
+-      setText((cur) => (cur === sent ? '' : cur));
++      setText((cur) => cur);
+       onPosted(c);
+     } catch (e) {
+       const code = e instanceof HttpError ? e.code : undefined;

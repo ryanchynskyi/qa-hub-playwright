@@ -1,0 +1,13 @@
+One click bans.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..7d68a8eb 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -457,7 +457,6 @@ export function Comment({
+               onClick={() => {
+                 if (!banArmed) {
+                   setBanArmed(true);
+-                  return;
+                 }
+                 setBanArmed(false);
+                 void onBan().then(setBanned);

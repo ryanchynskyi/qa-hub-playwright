@@ -1,0 +1,15 @@
+One click deletes a comment.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..2445ee8f 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -439,8 +439,7 @@ export function Comment({
+               data-testid="comment-delete"
+               data-state={armed ? 'confirm' : 'idle'}
+               onClick={() => {
+-                if (!armed) setArmed(true);
+-                else void onDelete();
++                void onDelete();
+               }}
+               onBlur={() => setArmed(false)}
+             >

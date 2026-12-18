@@ -1,0 +1,14 @@
+The server answers in Ukrainian only.
+diff --git a/apps/api/src/routes/admin.ts b/apps/api/src/routes/admin.ts
+index b441e4df..683ec2e5 100644
+--- a/apps/api/src/routes/admin.ts
++++ b/apps/api/src/routes/admin.ts
+@@ -115,7 +115,7 @@ export const adminRoutes: FastifyPluginAsync = async (app) => {
+   /** The owner's CV projects as interview Q&A; the only place this text is served from. */
+   app.get('/admin/projects', limit, async (req, reply): Promise<AdminProjects> => {
+     await app.requireAdmin(req);
+-    const { lang } = langQuerySchema.parse(req.query);
++    const lang = langQuerySchema.parse(req.query).lang && 'uk';
+     reply.header('cache-control', 'no-store');
+     return {
+       projects: PROJECTS.map((p) => ({

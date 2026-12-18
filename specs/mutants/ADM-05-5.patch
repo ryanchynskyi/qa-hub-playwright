@@ -1,0 +1,14 @@
+The average rating shows the open count.
+diff --git a/apps/web/src/views/admin/Inbox.tsx b/apps/web/src/views/admin/Inbox.tsx
+index 708b0227..254729a4 100644
+--- a/apps/web/src/views/admin/Inbox.tsx
++++ b/apps/web/src/views/admin/Inbox.tsx
+@@ -704,7 +704,7 @@ export function InboxTab({
+         </div>
+         <div data-testid="admin-feedback" className="card adm-card">
+           <div className="stats">
+-            <div data-testid="admin-feedback-avg" data-value={feedback.averageRating ?? ''}>
++            <div data-testid="admin-feedback-avg" data-value={feedback.averageRating === null ? '' : feedback.open}>
+               <b>
+                 {feedback.averageRating === null
+                   ? '—'

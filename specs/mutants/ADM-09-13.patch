@@ -1,0 +1,19 @@
+A tab pings without its session, so every tab counts as a guest.
+diff --git a/apps/web/src/api.ts b/apps/web/src/api.ts
+index e3778714..00b039e6 100644
+--- a/apps/web/src/api.ts
++++ b/apps/web/src/api.ts
+@@ -367,7 +367,12 @@ export const api = {
+   adminStats: (days: AdminPeriod = 30) => request<AdminStats>(`/admin/stats?days=${days}`),
+   adminOnline: () => request<AdminOnline>('/admin/online'),
+   /* anonymous "tab is open" ping; a signed-in tab sends its token, so one person counts once */
+-  presence: (id: string) => post<void>('/presence', { id }),
++  presence: (id: string) =>
++    fetch(BASE + '/presence', {
++      method: 'POST',
++      headers: { 'content-type': 'application/json' },
++      body: JSON.stringify({ id }),
++    }).then(() => undefined),
+   adminComments: (status: 'open' | 'done' | 'all', cursor?: string | null) =>
+     request<AdminCommentsPage>(
+       `/admin/comments?status=${status}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`,

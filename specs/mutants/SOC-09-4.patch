@@ -1,0 +1,14 @@
+Guests get the composer.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..04ee15f5 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -306,7 +306,7 @@ function CommentsPanel({
+           {cm.notice}
+         </p>
+       )}
+-      {cm.signedIn ? (
++      {cm.signedIn || !cm.failed ? (
+         <Composer
+           t={t}
+           targetType={targetType}

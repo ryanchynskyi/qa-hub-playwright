@@ -1,0 +1,14 @@
+The card of comments opens the whole inbox.
+diff --git a/apps/web/src/views/admin/Overview.tsx b/apps/web/src/views/admin/Overview.tsx
+index a25d75f5..afcdbda4 100644
+--- a/apps/web/src/views/admin/Overview.tsx
++++ b/apps/web/src/views/admin/Overview.tsx
+@@ -60,7 +60,7 @@ function Attention({
+     },
+     {
+       key: 'comments',
+-      type: 'comment',
++      type: 'all',
+       value: a.commentsDay,
+       tone: 'info',
+       long: t.admin.attComments,

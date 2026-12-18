@@ -1,0 +1,21 @@
+Only the project names are in the bundle.
+diff --git a/apps/web/vite.config.ts b/apps/web/vite.config.ts
+index b6990fb7..b57812c1 100644
+--- a/apps/web/vite.config.ts
++++ b/apps/web/vite.config.ts
+@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
+ import { defineConfig, type Plugin } from 'vite';
+ import react from '@vitejs/plugin-react';
+ import { prerender } from './scripts/prerender';
++import { PROJECTS } from '../api/src/projects/data';
+ import { sqlEngine } from './scripts/sql-engine';
+ 
+ const THEME_INIT_TAG = '<script src="/theme-init.js"></script>';
+@@ -92,6 +93,7 @@ export default defineConfig({
+         // Ad and tracker blockers drop scripts by name (`analytics-*.js`, `stats.js`, …). A
+         // dropped chunk that the app imports statically keeps the whole app from mounting: the
+         // visitor sees only the prerendered HTML (found in the competitor audit, 2026-12-03).
++        banner: `globalThis.__p=${JSON.stringify(PROJECTS.map((p) => [p.name.uk, p.name.en]))};`,
+         chunkFileNames: (chunk) =>
+           BLOCKABLE_CHUNK.test(chunk.name) ? 'assets/c-[hash].js' : 'assets/[name]-[hash].js',
+       },

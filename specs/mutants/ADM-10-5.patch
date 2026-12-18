@@ -1,0 +1,14 @@
+Every project starts open.
+diff --git a/apps/web/src/views/Projects.tsx b/apps/web/src/views/Projects.tsx
+index a02b3f0b..4b1d7b07 100644
+--- a/apps/web/src/views/Projects.tsx
++++ b/apps/web/src/views/Projects.tsx
+@@ -55,7 +55,7 @@ export function Projects() {
+           <details
+             className="art"
+             key={p.id}
+-            open={i === 0}
++            open={i >= 0}
+             data-testid="project-card"
+             data-key={p.id}
+           >

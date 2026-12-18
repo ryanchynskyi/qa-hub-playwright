@@ -1,0 +1,14 @@
+The owner can be banned.
+diff --git a/apps/api/src/routes/admin.ts b/apps/api/src/routes/admin.ts
+index b441e4df..d1c1511a 100644
+--- a/apps/api/src/routes/admin.ts
++++ b/apps/api/src/routes/admin.ts
+@@ -223,7 +223,7 @@ export const adminRoutes: FastifyPluginAsync = async (app) => {
+       select: { user: { select: { id: true, email: true, emailVerified: true } } },
+     });
+     if (!comment) throw notFound('message');
+-    if (app.isAdmin(comment.user)) {
++    if (app.isAdmin(comment.user) && commentId < 0) {
+       throw new HttpError(400, 'cannot_ban_admin', 'Cannot ban an admin');
+     }
+     await app.db.user.updateMany({

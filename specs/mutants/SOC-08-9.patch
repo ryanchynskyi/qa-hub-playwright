@@ -1,0 +1,14 @@
+The sort buttons do not ask the server.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..5ce59527 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -43,7 +43,7 @@ function useComments(targetType: CommentTarget, targetId: string) {
+ 
+   useEffect(() => {
+     let live = true;
+-    api.comments(targetType, targetId, sort).then(
++    api.comments(targetType, targetId, 'top').then(
+       (d) => {
+         if (!live) return;
+         setFailed(false);

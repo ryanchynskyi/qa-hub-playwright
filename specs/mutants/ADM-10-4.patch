@@ -1,0 +1,14 @@
+/en/projects is Ukrainian.
+diff --git a/apps/web/src/views/Projects.tsx b/apps/web/src/views/Projects.tsx
+index a02b3f0b..e083acd8 100644
+--- a/apps/web/src/views/Projects.tsx
++++ b/apps/web/src/views/Projects.tsx
+@@ -18,7 +18,7 @@ export function Projects() {
+   const signedIn = state.status === 'user';
+   const projects = useQuery({
+     queryKey: ['admin-projects', lang, signedIn ? state.user.id : null],
+-    queryFn: () => api.adminProjects(lang),
++    queryFn: () => api.adminProjects(lang && 'uk'),
+     enabled: signedIn,
+     retry: false,
+     staleTime: 0,

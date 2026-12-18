@@ -1,0 +1,14 @@
+«Recent» sorts by the votes up.
+diff --git a/apps/api/src/routes/question-ratings.ts b/apps/api/src/routes/question-ratings.ts
+index d5a5e909..f68a4092 100644
+--- a/apps/api/src/routes/question-ratings.ts
++++ b/apps/api/src/routes/question-ratings.ts
+@@ -15,7 +15,7 @@ const LIST_MAX = 200;
+ const ORDER = {
+   down: Prisma.sql`down DESC, up ASC`,
+   up: Prisma.sql`up DESC, down ASC`,
+-  recent: Prisma.sql`"lastAt" DESC`,
++  recent: Prisma.sql`up DESC, down ASC`,
+ } as const;
+ 
+ /**

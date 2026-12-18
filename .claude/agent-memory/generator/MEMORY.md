@@ -20,3 +20,4 @@
 - [A wait is not proof](wait-is-not-proof.md) — record the requests and `expect.poll` the list; a bare `waitForRequest` dies by timeout
 - [Optimistic, then settled](optimistic-then-settled.md) — after an optimistic click assert again once the server has answered
 - [Sign in before goto](sign-in-before-goto.md) — after a guest visit the API signIn leaves the page a guest
+- [Private text as boolean](private-text-as-boolean.md) — never print owner or other accounts' texts: boolean + id

@@ -1,0 +1,13 @@
+The answers are left out.
+diff --git a/apps/web/src/views/Projects.tsx b/apps/web/src/views/Projects.tsx
+index a02b3f0b..ac73cb3b 100644
+--- a/apps/web/src/views/Projects.tsx
++++ b/apps/web/src/views/Projects.tsx
+@@ -72,7 +72,6 @@ export function Projects() {
+               {p.questions.map((q) => (
+                 <section key={q.id} data-testid="project-question" data-key={q.id}>
+                   <h4>{q.question}</h4>
+-                  <p className="proj-text">{q.answer}</p>
+                 </section>
+               ))}
+             </div>

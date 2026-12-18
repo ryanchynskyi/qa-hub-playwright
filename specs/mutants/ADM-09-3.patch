@@ -1,0 +1,14 @@
+A hidden tab pings.
+diff --git a/apps/web/src/lib/presence.ts b/apps/web/src/lib/presence.ts
+index a80dace2..ea452d63 100644
+--- a/apps/web/src/lib/presence.ts
++++ b/apps/web/src/lib/presence.ts
+@@ -39,7 +39,7 @@ export function startPresence(
+   clearTimer: typeof clearInterval = clearInterval,
+ ): () => void {
+   const ping = () => {
+-    if (doc.visibilityState === 'visible') send().catch(() => undefined);
++    send().catch(() => undefined);
+   };
+   const onVisible = () => ping();
+   doc.addEventListener('visibilitychange', onVisible);

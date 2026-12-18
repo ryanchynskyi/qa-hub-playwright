@@ -1,0 +1,14 @@
+An anonymous comment shows its author.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..c394b3b8 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -46,7 +46,7 @@ const parseId = (raw: string) => {
+ export const commentRoutes: FastifyPluginAsync = async (app) => {
+   const view = (r: Row, viewerId: string | null, myVote: -1 | 0 | 1): CommentView => ({
+     id: r.id,
+-    author: r.anonymous ? null : r.user.displayName,
++    author: r.user.displayName,
+     mine: viewerId !== null && r.userId === viewerId,
+     staff: !r.anonymous && app.isAdmin(r.user),
+     text: r.text,

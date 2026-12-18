@@ -1,0 +1,14 @@
+The tab lists no emails.
+diff --git a/apps/web/src/views/admin/Content.tsx b/apps/web/src/views/admin/Content.tsx
+index 5313a8e4..26425caa 100644
+--- a/apps/web/src/views/admin/Content.tsx
++++ b/apps/web/src/views/admin/Content.tsx
+@@ -70,7 +70,7 @@ export function BanList({
+           {bans.map((b) => (
+             <li key={b.userId} data-testid="admin-chat-ban" data-key={b.userId}>
+               <span>
+-                {b.displayName} <span className="note mono">{b.email}</span>
++                {b.displayName}
+               </span>
+               <span className="note mono">{new Date(b.bannedAt).toLocaleString(t.locale)}</span>
+               <button

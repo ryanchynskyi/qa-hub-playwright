@@ -1,0 +1,13 @@
+The comments open before the check.
+diff --git a/apps/web/src/views/QuestionCard.tsx b/apps/web/src/views/QuestionCard.tsx
+index c27950f8..b43f27b3 100644
+--- a/apps/web/src/views/QuestionCard.tsx
++++ b/apps/web/src/views/QuestionCard.tsx
+@@ -281,6 +281,7 @@ export function QuestionCard({
+           )}
+         </div>
+         <div className="qz-r">
++          {!a && actionsExtra}
+           {a && verdict && (
+             <div className="qz-fb" data-testid="quiz-feedback">
+               {verdictEl}

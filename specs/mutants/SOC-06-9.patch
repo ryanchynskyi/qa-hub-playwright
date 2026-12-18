@@ -1,0 +1,14 @@
+A banned account can post.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..73e8daff 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -115,7 +115,7 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+           select: { chatBannedAt: true },
+         });
+         if (!user) throw new HttpError(401, 'unauthorized', 'Потрібно увійти');
+-        if (user.chatBannedAt) {
++        if (user.chatBannedAt && now < 0) {
+           throw new HttpError(403, 'chat_banned', 'Тобі заборонено писати коментарі');
+         }
+         const recent = await tx.comment.count({

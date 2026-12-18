@@ -1,0 +1,14 @@
+The oldest ban comes first.
+diff --git a/apps/api/src/routes/admin.ts b/apps/api/src/routes/admin.ts
+index b441e4df..a7966325 100644
+--- a/apps/api/src/routes/admin.ts
++++ b/apps/api/src/routes/admin.ts
+@@ -200,7 +200,7 @@ export const adminRoutes: FastifyPluginAsync = async (app) => {
+     reply.header('cache-control', 'no-store');
+     const users = await app.db.user.findMany({
+       where: { chatBannedAt: { not: null } },
+-      orderBy: { chatBannedAt: 'desc' },
++      orderBy: { chatBannedAt: 'asc' },
+       select: { id: true, displayName: true, email: true, chatBannedAt: true },
+     });
+     return users.map((u): ChatBan => ({

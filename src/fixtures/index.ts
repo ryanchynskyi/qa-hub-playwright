@@ -13,6 +13,7 @@ import { BugDialog } from '../components/bug-dialog';
 import { Checklist } from '../components/checklist';
 import { AskCard } from '../components/ask-card';
 import { AskedCard } from '../components/asked-card';
+import { CommentsSheet } from '../components/comments-sheet';
 import { EnOffer } from '../components/en-offer';
 import { Finish } from '../components/finish';
 import { FeedbackDialog } from '../components/feedback-dialog';
@@ -46,6 +47,7 @@ import { LeaderboardPage } from '../pages/leaderboard-page';
 import { NotFoundPage } from '../pages/not-found-page';
 import { PlanPage } from '../pages/plan-page';
 import { ProfilePage } from '../pages/profile-page';
+import { ProjectsPage } from '../pages/projects-page';
 import { QuizPage } from '../pages/quiz-page';
 import { RecallPage } from '../pages/recall-page';
 import { SqlPage } from '../pages/sql-page';
@@ -137,6 +139,9 @@ interface TestFixtures {
   kb: KbPage;
   profile: ProfilePage;
   leaderboard: LeaderboardPage;
+  /** Comments under a verdict or a revealed card of `page`. */
+  comments: CommentsSheet;
+  projects: ProjectsPage;
   fakeGoogle: FakeGoogle;
   interview: InterviewPage;
   plan: PlanPage;
@@ -335,6 +340,8 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   kb: async ({ page }, use) => use(new KbPage(page)),
   profile: async ({ page }, use) => use(new ProfilePage(page)),
   leaderboard: async ({ page }, use) => use(new LeaderboardPage(page)),
+  comments: async ({ page }, use) => use(new CommentsSheet(page)),
+  projects: async ({ page }, use) => use(new ProjectsPage(page)),
   fakeGoogle: async ({ page }, use) => use(new FakeGoogle(page)),
   interview: async ({ page }, use) => use(new InterviewPage(page)),
   plan: async ({ page }, use) => use(new PlanPage(page)),

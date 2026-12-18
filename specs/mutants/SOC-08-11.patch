@@ -1,0 +1,14 @@
+An account votes on its own comment.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..2855fa49 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -152,7 +152,7 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+         const [c] = await tx.$queryRaw<{ userId: string }[]>`
+           SELECT "userId" FROM "Comment" WHERE id = ${id} AND "deletedAt" IS NULL FOR UPDATE`;
+         if (!c) throw notFound('comment');
+-        if (c.userId === userId) {
++        if (c.userId === userId && value === 0) {
+           throw new HttpError(403, 'own_comment', 'Не можна голосувати за свій коментар');
+         }
+         if (value === 0) {

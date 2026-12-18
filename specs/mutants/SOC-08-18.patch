@@ -1,0 +1,14 @@
+«Top» puts the oldest of the equal first.
+diff --git a/apps/api/src/routes/comments.ts b/apps/api/src/routes/comments.ts
+index 97d255c0..709ba3bb 100644
+--- a/apps/api/src/routes/comments.ts
++++ b/apps/api/src/routes/comments.ts
+@@ -69,7 +69,7 @@ export const commentRoutes: FastifyPluginAsync = async (app) => {
+           where,
+           orderBy:
+             sort === 'top'
+-              ? [{ score: 'desc' }, { createdAt: 'desc' }, { id: 'desc' }]
++              ? [{ score: 'desc' }, { createdAt: 'asc' }, { id: 'asc' }]
+               : [{ createdAt: 'desc' }, { id: 'desc' }],
+           take: COMMENT_LIST_MAX,
+           include,

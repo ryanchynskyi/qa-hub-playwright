@@ -1,0 +1,14 @@
+No votes: an empty table, no note.
+diff --git a/apps/web/src/views/admin/Ratings.tsx b/apps/web/src/views/admin/Ratings.tsx
+index 1830bce6..0a1a34c6 100644
+--- a/apps/web/src/views/admin/Ratings.tsx
++++ b/apps/web/src/views/admin/Ratings.tsx
+@@ -63,7 +63,7 @@ export function QuestionRatingsCard({ userId }: { userId: string }) {
+           </Chip>
+         ))}
+       </div>
+-      {items.length ? (
++      {items.length >= 0 ? (
+         <div className="tw adm-tw">
+           <table data-testid="admin-ratings-table" data-state={sort}>
+             <thead>

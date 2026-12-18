@@ -1,0 +1,14 @@
+The funnel counts the day-7 step as a drop.
+diff --git a/apps/web/src/views/admin/parts.tsx b/apps/web/src/views/admin/parts.tsx
+index f9ea929e..f0d0590d 100644
+--- a/apps/web/src/views/admin/parts.tsx
++++ b/apps/web/src/views/admin/parts.tsx
+@@ -38,7 +38,7 @@ export function Funnel({
+   // D7 counts every signup back on day 7+, not a subset of the step above it: keep it out of
+   // the step-to-step drop (it is always the last row when present).
+   const nestedEnd = rows.findIndex((r) => r.key === 'activeDay7');
+-  const nested = nestedEnd < 0 ? rows : rows.slice(0, nestedEnd);
++  const nested = nestedEnd < 0 ? rows : rows.slice(0, rows.length);
+   const drop = nested.length >= 3 ? biggestDrop(nested.map((r) => r.count)) : null;
+   return (
+     <div className="adm-funnel" data-testid="admin-funnel" data-key={funnelKey}>

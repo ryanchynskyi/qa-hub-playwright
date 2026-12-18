@@ -1,0 +1,14 @@
+The sign-in link of the sheet forgets the page.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..da34dc7b 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -327,7 +327,7 @@ function LoginLink({ label, outline }: { label: string; outline?: boolean }) {
+   const { pathname, search } = useLocation();
+   return (
+     <Link
+-      to={`/login?next=${encodeURIComponent(pathname + search)}`}
++      to={`/login?next=${encodeURIComponent(search)}`}
+       className={outline ? 'btn' : undefined}
+       data-testid="comments-login"
+     >

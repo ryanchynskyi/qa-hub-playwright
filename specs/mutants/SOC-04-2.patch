@@ -1,0 +1,16 @@
+A comment is rendered as HTML.
+diff --git a/apps/web/src/views/Comments.tsx b/apps/web/src/views/Comments.tsx
+index 835f394d..f9057943 100644
+--- a/apps/web/src/views/Comments.tsx
++++ b/apps/web/src/views/Comments.tsx
+@@ -425,9 +425,7 @@ export function Comment({
+           {c.mine && <span className="you"> ({t.comments.you})</span>}
+           {c.staff && <span className="cmstaff">{t.comments.staff}</span>}
+         </span>
+-        <span className="cmtext" data-testid="comment-text">
+-          {c.text}
+-        </span>
++        <span className="cmtext" data-testid="comment-text" dangerouslySetInnerHTML={{ __html: c.text }} />
+         <span className="cmmeta">
+           <time dateTime={c.createdAt}>
+             {commentTime(new Date(c.createdAt).getTime(), now, t.locale)}
