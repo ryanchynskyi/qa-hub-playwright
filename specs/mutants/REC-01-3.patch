@@ -1,0 +1,14 @@
+/recall/due opens with the switch off.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..2f7f0694 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -70,7 +70,7 @@ export function Recall() {
+ 
+   const filter: Filter = {
+     chapter: a === 'ch' && idx.chapter.has(b) ? b : '',
+-    due: a === 'due',
++    due: false,
+     topic: idx.topicName.has(a) ? a : '',
+   };
+ 

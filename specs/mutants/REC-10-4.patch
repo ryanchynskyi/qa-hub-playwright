@@ -1,0 +1,13 @@
+The removed settings button is back on the desktop setup.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..4d654c29 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -822,6 +822,7 @@ function SetupView({
+           <h2 aria-label={`${t.common.topic}: ${scope}`}>{scope}</h2>
+           <span className="qz-k">{t.recall.topicCount(scopeCards.length)}</span>
+         </div>
++        <button type="button" data-testid="recall-settings">⚙</button>
+         {heroEl}
+         {statsEl}
+         {presetsEl}

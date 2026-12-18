@@ -1,0 +1,14 @@
+The session ignores the chosen count.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..59683dbd 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -716,7 +716,7 @@ function SetupView({
+         data-value={start}
+         data-state={pending ? 'pending' : undefined}
+         disabled={!start || pending}
+-        onClick={() => onStart(count ? startList.slice(0, count) : startList, dueOn)}
++        onClick={() => onStart(startList, dueOn)}
+       >
+         {t.recall.startN(start)}
+         <span aria-hidden>→</span>

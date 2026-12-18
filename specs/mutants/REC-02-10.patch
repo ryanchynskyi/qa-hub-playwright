@@ -1,0 +1,14 @@
+An untested topic is offered as the weak one.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..abcd1a6d 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -231,7 +231,7 @@ function SetupView({
+   const weakRecall = weakestTopic(scored.map((r) => [r.topicId, Math.round(r.recall.score * 100)]));
+   // The caught-up page's quiz link: the weakest tested topic by its overall skill.
+   const weakQuiz = weakestTopic(
+-    rows.map((r) => [r.topicId, r.tested ? Math.round(r.skill * 100) : null]),
++    rows.map((r) => [r.topicId, Math.round(r.skill * 100)]),
+   );
+   const weakSection = weakQuiz
+     ? idx.catalog.sections.find((s) => s.topicId === weakQuiz)?.id

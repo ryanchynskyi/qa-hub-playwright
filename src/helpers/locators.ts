@@ -12,6 +12,12 @@ export function byTestId(scope: Page | Locator, id: string, key?: string | numbe
   return scope.locator(`[data-testid="${id}"][data-key="${key}"]`);
 }
 
+/**
+ * Locator of an id the app removed, for absence checks only: `check:ids` requires the id to be
+ * listed as removed in the app's catalog, not as a current one.
+ */
+export const removedId = (scope: Page | Locator, id: string): Locator => scope.getByTestId(id);
+
 /** The attribute of every item, in DOM order. */
 export const attrs = (
   items: Locator,

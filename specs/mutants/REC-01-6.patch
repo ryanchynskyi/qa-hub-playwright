@@ -1,0 +1,14 @@
+«Усі теми» opens the due route.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..0d29ee0f 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -310,7 +310,7 @@ function SetupView({
+     overall,
+     false,
+     noScope,
+-    () => go('/recall/all'),
++    () => go('/recall/due'),
+   );
+   const topicRow = (x: { id: string; name: string }) => {
+     const r = rowOf.get(x.id);

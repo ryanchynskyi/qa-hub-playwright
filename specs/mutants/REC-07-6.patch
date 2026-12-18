@@ -1,0 +1,14 @@
+«Частково» is not a weak card.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..3594cddc 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -575,7 +575,7 @@ function ResultView({
+   const finals = finalRatings(s.got);
+   const n = finals.length;
+   const avg = finals.reduce((sum, x) => sum + x.rating, 0) / Math.max(n, 1);
+-  const low = finals.filter((x) => tier(x.rating) < 2);
++  const low = finals.filter((x) => tier(x.rating) < 1);
+   const count = (k: 0 | 1 | 2) => finals.filter((x) => tier(x.rating) === k).length;
+   const know = count(2);
+   const share = (v: number) => `${n ? Math.round((v / n) * 100) : 0}%`;

@@ -1,0 +1,14 @@
+The start button works with an empty pool.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..a66267c7 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -715,7 +715,7 @@ function SetupView({
+         data-testid="recall-start"
+         data-value={start}
+         data-state={pending ? 'pending' : undefined}
+-        disabled={!start || pending}
++        disabled={pending}
+         onClick={() => onStart(count ? startList.slice(0, count) : startList, dueOn)}
+       >
+         {t.recall.startN(start)}

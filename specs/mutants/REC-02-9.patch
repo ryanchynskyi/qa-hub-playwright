@@ -1,0 +1,14 @@
+Due cards do not turn the switch on.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..63082a8c 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -194,7 +194,7 @@ function SetupView({
+ 
+   // The switch: due-only within the scope, on by default while something is due.
+   const hasDue = all.due.length > 0;
+-  const dueOn = dueSw ?? (filter.due || hasDue);
++  const dueOn = dueSw ?? filter.due;
+   const ordered = [...all.due, ...all.fresh, ...all.later];
+   const dueIds = new Set(all.due.map((c) => c.id));
+   const pooled = (list: RecallIndexItem[]) => (dueOn ? list.filter((c) => dueIds.has(c.id)) : list);

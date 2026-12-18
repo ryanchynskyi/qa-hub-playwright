@@ -1,0 +1,14 @@
+The removed intro block is back on the phone setup, without a paragraph id.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..8e03a7eb 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -765,7 +765,7 @@ function SetupView({
+     return (
+       <div className="qz qz-setup rk rk-setup" data-testid="recall-setup">
+         {strip}
+-        <div className="rk-intro">
++        <div className="rk-intro" data-testid="recall-intro">
+           <h2 className="rk-sh">{t.recall.setupTitle(start, key)}</h2>
+           <p className="rk-lead">{key === 'core' ? t.recall.setupLeadCore : t.recall.setupLead}</p>
+         </div>

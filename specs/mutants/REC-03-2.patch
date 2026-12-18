@@ -1,0 +1,14 @@
+New cards come before the due ones.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..61ade088 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -195,7 +195,7 @@ function SetupView({
+   // The switch: due-only within the scope, on by default while something is due.
+   const hasDue = all.due.length > 0;
+   const dueOn = dueSw ?? (filter.due || hasDue);
+-  const ordered = [...all.due, ...all.fresh, ...all.later];
++  const ordered = [...all.fresh, ...all.due, ...all.later];
+   const dueIds = new Set(all.due.map((c) => c.id));
+   const pooled = (list: RecallIndexItem[]) => (dueOn ? list.filter((c) => dueIds.has(c.id)) : list);
+ 

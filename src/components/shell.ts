@@ -76,6 +76,10 @@ export class Shell {
   readonly donateScrim: Locator;
   /** `xp-total`: an account's XP in the top bar; guests have none. */
   readonly xpTotal: Locator;
+  /** Due cards on the Recall link (`data-value`); absent at 0. */
+  readonly dueBadge: Locator;
+  /** Phones: the same badge on the «Картки» tab of the tab bar. */
+  readonly tabDueBadge: Locator;
 
   constructor(
     readonly page: Page,
@@ -97,6 +101,8 @@ export class Shell {
     this.viewport = page.locator('meta[name="viewport"]');
     this.a11yFab = page.getByTestId('a11y-fab');
     this.xpTotal = page.getByTestId('xp-total');
+    this.dueBadge = page.getByTestId('nav-recall-due');
+    this.tabDueBadge = this.tabbar.getByTestId('nav-recall-due');
     this.a11yPanel = page.getByTestId('a11y-panel');
     this.a11yClose = page.getByTestId('a11y-close');
     this.a11yReset = page.getByTestId('a11y-reset');

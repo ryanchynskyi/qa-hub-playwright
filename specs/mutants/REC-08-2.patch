@@ -1,0 +1,14 @@
+The badge counts every rated card.
+diff --git a/packages/shared/src/api.ts b/packages/shared/src/api.ts
+index 7eae7665..b1e737ae 100644
+--- a/packages/shared/src/api.ts
++++ b/packages/shared/src/api.ts
+@@ -95,7 +95,7 @@ export function dueCardCount(
+   cards: Readonly<Record<string, CardProgress>>,
+   now: number,
+ ): number {
+-  return c.recallCards.filter((card) => isCardDue(cards[card.id], now)).length;
++  return c.recallCards.filter((card) => !!cards[card.id]).length;
+ }
+ 
+ /** Question ids per section in legacy order, for converting v1 legacy saves. */

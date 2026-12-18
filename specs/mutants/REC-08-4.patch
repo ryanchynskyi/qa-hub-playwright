@@ -1,0 +1,14 @@
+The phone tab bar shows no due badge.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index eb82fbf3..4867f566 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -955,7 +955,7 @@ function TabBar({
+           data-testid={`nav-${v.key}`}
+         >
+           {v.short}
+-          {v.key === 'recall' && due > 0 && (
++          {v.key === 'recall' && due < 0 && (
+             <span
+               className="cnt"
+               data-testid="nav-recall-due"

@@ -1,0 +1,16 @@
+No quick preset when the scope has no core card.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..43dd1f86 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -210,9 +210,7 @@ function SetupView({
+     choice === undefined
+       ? pooled(presetCards.core).length
+         ? 'core'
+-        : pooled(presetCards.quick).length
+-          ? 'quick'
+-          : null
++        : null
+       : choice && presetCards[choice].length
+         ? choice
+         : null;

@@ -1,0 +1,14 @@
+The how-to steps stay after the first rating.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..94cd848f 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -797,7 +797,7 @@ function SetupView({
+           )}
+         </div>
+         {/* the how-to is for the first session only: once a card has been rated it is gone */}
+-        {Object.keys(cardProgress).length === 0 && (
++        {cardProgress && (
+           <ol className="rk-how">
+             {t.recall.howSteps(t.recall.rates).map((line, i) => (
+               <li key={line}>

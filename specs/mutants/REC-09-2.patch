@@ -1,0 +1,14 @@
+Topics without a rated card have a row.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..846afa91 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -227,7 +227,7 @@ function SetupView({
+ 
+   const rows = useMemo(() => topicSkills(idx.catalog, skill, now), [idx, skill, now]);
+   const rowOf = useMemo(() => new Map(rows.map((r) => [r.topicId, r])), [rows]);
+-  const scored = rows.filter((r) => r.recall.rated > 0);
++  const scored = rows.filter((r) => r.recall.total > 0);
+   const weakRecall = weakestTopic(scored.map((r) => [r.topicId, Math.round(r.recall.score * 100)]));
+   // The caught-up page's quiz link: the weakest tested topic by its overall skill.
+   const weakQuiz = weakestTopic(
