@@ -24,3 +24,4 @@
 - [One claim per place](one-claim-per-place.md) — a value passed in several places gets an assertion in each
 - [Two sessions, then donate](two-sessions-then-donate.md) — a guest's second finished session brings the donate sheet over the buttons
 - [Due cards by import](due-cards-by-import.md) — an account's due cards come from importCards, not page.clock
+- [Data that tells formulas apart](data-that-tells-formulas-apart.md) — right and likely wrong formula must give different numbers
