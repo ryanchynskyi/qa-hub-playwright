@@ -66,6 +66,23 @@ Win over everything below. Scenario numbers are the ones in the titles (1.1, 2.1
   Mutant: Recall.tsx `weakestTopic(scored...)` → the first scored topic.
 - 10.2: use `recall.h1` (count 1) in the three views.
 
+**After the review** (D:/projects/qa-patch/review-recall.md; these win over the lines above)
+
+- 2.1: C and D share the `core` flag (else the default preset starts 1, not 2). Also: the page is longer than the screen
+  and `start` is fully on it (desktop sticky bar); then switch off, count all, preset «Нові»: start = n − 4.
+- 2.2: step 1 `hero` count 0 (a guest has nothing due); step 3 clicks `preset('quick')` after count 20: start 10.
+- 2.4: T has more than 11 cards; the caught-up page also shows `topicList` with T pressed and `caughtDashboard` → `/dash`.
+- 3.2: each tag ends with the name of its rating, read from the rating buttons' labels (1 → 1, 2-3 → 3, 4-5 → 5).
+- 6.1 step 4: `xpGain` is not asserted; the guest's `xpLog` check of the same step is the stronger one.
+- 7.1: `aiSoon` count 0 also on the back of the first card. 7.2: scale `know` 1, `partly` 0, `dontknow` 0.
+- 7.3: the verdict texts are told apart, not named: `recall-verdict` has no state attribute, so a swap of the high and
+  low texts is not caught.
+- 9.1: `progressBlock` (`recall-progress-toggle`) count 0 before a rating, visible after (the "no `progressToggle`" line
+  above is void).
+- 10.1 / 10.2: the removed ids `recall-subtitle`, `recall-intro`, `recall-settings` count 0 on the phone and the desktop
+  through `removedId` (`check:ids` requires them in the catalog's removed list); the desktop paragraph check stays.
+- New, recall-phone.spec.ts, REC-08: an account with two cards due today has `shell.tabDueBadge` = 2 on the phone tab bar.
+
 **Checklist differences to report, not to assert:** the badge lags up to a minute after «Не знаю» (RECALL-016 says "equals"), the
 «Не знаю» row of the result says «ще раз у цій сесії» when the session is over (RECALL-012: «повернеться …»), «Ще сесія»
 opens the setup and does not start a session (RECALL-013 "restarts").

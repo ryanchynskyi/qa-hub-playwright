@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { byTestId, numberValue } from '../helpers/locators';
+import { byTestId, numberValue, removedId } from '../helpers/locators';
 
 /**
  * Active Recall, `/recall`: setup (scope, presets, count) → session (one card at a time: front
@@ -12,6 +12,8 @@ export class RecallPage {
   readonly caughtUp: Locator;
   /** «Налаштувати» on the caught-up page: opens the setup for this visit. */
   readonly caughtSetup: Locator;
+  /** «До дашборду» on the caught-up page, a link to `/dash`. */
+  readonly caughtDashboard: Locator;
   readonly know: Locator;
   readonly pool: Locator;
   readonly progress: Locator;
@@ -33,10 +35,12 @@ export class RecallPage {
   /** Every h1 of the page (there must be exactly one); it is visually hidden and has no test id. */
   readonly h1: Locator;
   /**
-   * Running text of the wide setup: none since the redesign removed the intro block. By role: its
-   * ids left the app's catalog, so `check:ids` would not let a locator name them.
+   * Running text of the wide setup: none since the redesign removed the intro block (its old ids
+   * are in `removedIntro`). The phone setup keeps one lead paragraph.
    */
   readonly intro: Locator;
+  /** Ids of the intro block the redesign removed: subtitle, intro text and the settings button. */
+  readonly removedIntro: Locator[];
   /** Phone setup: the how-to steps of the first session. No test id; the only list of the setup. */
   readonly howSteps: Locator;
   /** Phone setup: «Змінити», opens the presets, the due switch and the count. */
@@ -58,6 +62,8 @@ export class RecallPage {
   readonly scope: Locator;
   /** Tag on the card: state `new` / `reviewed`, value = the last rating. */
   readonly last: Locator;
+  /** «Прогрес по темах»: the whole block, absent until a card is rated. */
+  readonly progressBlock: Locator;
   readonly progressRows: Locator;
   /** Value = different cards rated in the session. */
   readonly doneCount: Locator;
@@ -77,6 +83,7 @@ export class RecallPage {
     this.hero = page.getByTestId('recall-hero');
     this.caughtUp = page.getByTestId('recall-caught-up');
     this.caughtSetup = page.getByTestId('recall-caught-setup');
+    this.caughtDashboard = page.getByTestId('recall-caught-dashboard');
     this.know = page.getByTestId('recall-know');
     this.pool = page.getByTestId('recall-pool');
     this.progress = page.getByTestId('recall-progress');
@@ -95,6 +102,11 @@ export class RecallPage {
     this.setup = page.getByTestId('recall-setup');
     this.h1 = page.getByRole('heading', { level: 1 });
     this.intro = this.setup.getByRole('paragraph');
+    this.removedIntro = [
+      removedId(page, 'recall-subtitle'),
+      removedId(page, 'recall-intro'),
+      removedId(page, 'recall-settings'),
+    ];
     this.howSteps = this.setup.getByRole('listitem');
     this.setToggle = page.getByTestId('recall-set-toggle');
     this.learning = page.getByTestId('recall-learning');
@@ -106,6 +118,7 @@ export class RecallPage {
     this.weakQuiz = page.getByTestId('recall-weak-quiz');
     this.scope = page.getByTestId('recall-scope');
     this.last = page.getByTestId('recall-last');
+    this.progressBlock = page.getByTestId('recall-progress-toggle');
     this.progressRows = page.getByTestId('recall-progress-row');
     this.doneCount = page.getByTestId('recall-done-count');
     this.knowCount = page.getByTestId('recall-know-count');
@@ -170,8 +183,7 @@ export class RecallPage {
   }
 
   /**
-   * Opens a scope: `''` (a running session is resumed there), `all`, `due`, a topic id or
-   * `ch/<chapterId>`. Waits for the setup or, with rated cards and none due, the caught-up page.
+   * Opens a scope with a full load: `''`, `all`, `due`, a topic id or `ch/<chapterId>`. Waits for the setup or, with rated cards and none due, the caught-up page.
    */
   async goto(scope = ''): Promise<void> {
     await this.page.goto(scope ? `recall/${scope}` : 'recall');

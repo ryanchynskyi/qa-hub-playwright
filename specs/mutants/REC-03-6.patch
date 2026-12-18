@@ -1,0 +1,14 @@
+The «last time» tag names the opposite rating (1 shows «знаю», 5 «не знаю»).
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..db83b53d 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -155,7 +155,7 @@ export function RecallCardPanel({
+     board ? '[data-testid=recall-frame], [data-testid=quiz-frame]' : '[data-testid=recall-card]',
+   );
+ 
+-  const last = p ? t.recall.lastTag(t.recall.rates[tier(p.rating)]!) : t.recall.newTag;
++  const last = p ? t.recall.lastTag(t.recall.rates[2 - tier(p.rating)]!) : t.recall.newTag;
+   const lastEl = (
+     <span
+       className={board ? 'rk-last' : 'lvl'}

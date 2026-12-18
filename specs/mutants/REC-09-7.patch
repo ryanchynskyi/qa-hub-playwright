@@ -1,0 +1,14 @@
+«Прогрес по темах» shows its heading before any card is rated.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..f3dc1ffc 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -667,7 +667,7 @@ function SetupView({
+   );
+   const goal = Math.round(WEAK_THRESHOLD * 100);
+   // The board rows are always open; the old toggle and table ids stay as plain wrappers.
+-  const progressEl = scored.length > 0 && (
++  const progressEl = (
+     <div className="qz-field" data-testid="recall-progress-toggle" data-state="open">
+       <div className="qz-k">{t.recall.progress}</div>
+       <div className="rk-prows" data-testid="recall-table">

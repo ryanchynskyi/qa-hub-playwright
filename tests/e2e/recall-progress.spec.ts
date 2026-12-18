@@ -18,6 +18,7 @@ test.describe('REC-09 Progress by topic', () => {
       await signIn(user);
       await recall.goto();
       await expect(recall.setup).toBeVisible();
+      await expect(recall.progressBlock).toHaveCount(0);
       await expect(recall.progressRows).toHaveCount(0);
 
       // 2. X: 5 and 1, Y: 3 and 3, all due today
@@ -28,6 +29,7 @@ test.describe('REC-09 Progress by topic', () => {
         { id: y.cards[1]!.id, rating: 3, dueInDays: 0 },
       ]);
       await recall.goto();
+      await expect(recall.progressBlock).toBeVisible();
       await expect(recall.progressRows).toHaveCount(2);
       await expect(recall.progressRows.nth(0)).toHaveAttribute('data-key', y.id);
       await expect(recall.progressRows.nth(1)).toHaveAttribute('data-key', x.id);

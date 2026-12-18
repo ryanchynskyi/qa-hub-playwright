@@ -19,8 +19,11 @@ test.describe('REC-07 Session result', () => {
       await expect(recall.card).toBeVisible();
       await expect(recall.aiSoon).toHaveCount(0);
 
-      // 3. Rate K=5, P=3, D=1
-      const k = await recall.rateNext(5);
+      // 3. Rate K=5, P=3, D=1; the AI row is not on the card's back either
+      const k = await recall.currentCardId();
+      await recall.showAnswer();
+      await expect(recall.aiSoon).toHaveCount(0);
+      await recall.rateCard(5);
       const p = await recall.rateNext(3);
       const d = await recall.rateNext(1);
       await expect(recall.finish).toBeVisible();
@@ -83,6 +86,8 @@ test.describe('REC-07 Session result', () => {
       await expect(recall.doneCount).toHaveAttribute('data-value', '1');
       await expect(recall.knowCount).toHaveAttribute('data-value', '1');
       await expect(recall.knowCount).toHaveAttribute('data-total', '1');
+      await expect(recall.scale('know')).toHaveAttribute('data-value', '1');
+      await expect(recall.scale('partly')).toHaveAttribute('data-value', '0');
       await expect(recall.scale('dontknow')).toHaveAttribute('data-value', '0');
       await expect(recall.lowRows).toHaveCount(0);
       await expect(recall.redo).toHaveCount(0);

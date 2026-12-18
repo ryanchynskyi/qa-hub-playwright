@@ -61,13 +61,18 @@ test.describe('REC-03 Order of cards', () => {
 
       // 3. Read the tag of every card, then rate it 5
       const tags = new Map<string, { state: string | null; value: string | null; text: string }>();
+      // The names of the ratings 1, 3, 5 as their buttons show them («1 Не знаю» → «Не знаю»)
+      let names: string[] = [];
       for (let i = 0; i < chapter.cards.length; i++) {
         const id = await recall.currentCardId();
         const text = await recall.last.innerText();
         const state = await recall.last.getAttribute('data-state');
         const value = await recall.last.getAttribute('data-value');
         tags.set(id, { state, value, text });
-        await recall.rateNext(5);
+        await recall.showAnswer();
+        const labels = [1, 3, 5].map((r) => recall.rate(r).getAttribute('aria-label'));
+        names = (await Promise.all(labels)).map((label) => label!.replace(/^\d+ /, ''));
+        await recall.rateCard(5);
       }
       for (const [i, id] of rated.entries()) {
         expect(tags.get(id)).toMatchObject({ state: 'reviewed', value: String(i + 1) });
@@ -78,6 +83,11 @@ test.describe('REC-03 Order of cards', () => {
       expect(t2).toBe(t3);
       expect(t4).toBe(t5);
       expect(new Set([t1, t2, t4, tags.get(unrated)!.text]).size).toBe(4);
+      // 1 «не знаю», 2-3 «частково», 4-5 «знаю»: the tag ends with the name of that rating
+      const [dont, partly, know] = names.map((name) => new RegExp(`: ${name}$`, 'i'));
+      expect(t1).toMatch(dont!);
+      expect(t2).toMatch(partly!);
+      expect(t4).toMatch(know!);
     },
   );
 });

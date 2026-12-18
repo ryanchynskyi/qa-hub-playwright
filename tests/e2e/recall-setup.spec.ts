@@ -64,10 +64,17 @@ test.describe('REC-02 Setup of a scope', () => {
   test(
     'four counters add up and «Знаю» never counts a due card',
     { tag: ['@REQ-REC-02'] },
-    async ({ api, user, signIn, recall }) => {
-      // 1. Account: topic T, A=5 (14 days), B=3 (3 days), C=1 (today), D=5 (today)
+    async ({ page, api, user, signIn, recall }) => {
+      // 1. Account: topic T, A=5 (14 days), B=3 (3 days), C=1 (today), D=5 (today). C and D are
+      // both core or both not: the default preset then starts both, whatever the content order.
       const t = findGroup(await api.recallCards(), 'topicId', (c) => c.length >= 4);
-      const [a, b, c, d] = t.cards.map((card) => card.id);
+      const pair = [true, false]
+        .map((core) => t.cards.filter((card) => !!card.core === core))
+        .find((group) => group.length >= 2)!;
+      const [c, d] = pair.map((card) => card.id);
+      const [a, b] = t.cards
+        .filter((card) => !pair.slice(0, 2).includes(card))
+        .map((card) => card.id);
       await importCards(api, user.token, [
         { id: a!, rating: 5, dueInDays: 14 },
         { id: b!, rating: 3, dueInDays: 3 },
@@ -84,6 +91,19 @@ test.describe('REC-02 Setup of a scope', () => {
       await expect(recall.hero).toHaveAttribute('data-value', '2');
       await expect(recall.dueSwitch).toBeChecked();
       await expect(recall.start).toHaveAttribute('data-value', '2');
+
+      // 3. Without scrolling: the page is longer than the screen, start is fully on it
+      await expect
+        .poll(() => page.evaluate(() => document.scrollingElement!.scrollHeight > innerHeight))
+        .toBe(true);
+      await expect(recall.start).toBeInViewport({ ratio: 1 });
+
+      // 4. Switch off, all cards, preset «Нові»: only the n - 4 cards never rated
+      await recall.dueSwitch.click();
+      await recall.count('all').click();
+      await recall.preset('new').click();
+      await expect(recall.preset('new')).toHaveAttribute('data-state', 'on');
+      await expect(recall.start).toHaveAttribute('data-value', String(n - 4));
     },
   );
 
@@ -96,6 +116,7 @@ test.describe('REC-02 Setup of a scope', () => {
       const t = findGroup(cards, 'topicId', (c) => coreCount(c) < 10 && c.length >= 21);
       const coreN = String(coreCount(t.cards));
       await recall.goto(t.id);
+      await expect(recall.hero).toHaveCount(0);
       await expect(recall.preset('core')).toHaveAttribute('data-state', 'on');
       await expect(recall.preset('core')).toHaveAttribute('data-value', coreN);
       await expect(recall.start).toHaveAttribute('data-value', coreN);
@@ -106,12 +127,15 @@ test.describe('REC-02 Setup of a scope', () => {
       await expect(recall.preset('core')).toHaveAttribute('data-state', 'off');
       await expect(recall.start).toHaveAttribute('data-value', '10');
 
-      // 3. Click count('20'), then preset('new')
+      // 3. Click count('20'), then preset('quick') (10 cards), then preset('new')
       await recall.count('20').click();
       for (const key of PRESETS) {
         await expect(recall.preset(key)).toHaveAttribute('data-state', 'off');
       }
       await expect(recall.start).toHaveAttribute('data-value', '20');
+      await recall.preset('quick').click();
+      await expect(recall.preset('quick')).toHaveAttribute('data-state', 'on');
+      await expect(recall.start).toHaveAttribute('data-value', '10');
       await recall.preset('new').click();
       await expect(recall.preset('new')).toHaveAttribute('data-state', 'on');
       await expect(recall.start).toHaveAttribute('data-value', '20');
@@ -178,7 +202,8 @@ test.describe('REC-02 Setup of a scope', () => {
     { tag: ['@REQ-REC-02'] },
     async ({ page, api, catalog, user, signIn, recall }) => {
       // 1. Account: one card of T rated 5, goto recall/<T>
-      const t = findGroup(await api.recallCards(), 'topicId', (c) => c.length > 10);
+      // more than 11: the 10 of «Нові картки · 10» must be the cap, not all that is left
+      const t = findGroup(await api.recallCards(), 'topicId', (c) => c.length > 11);
       await api.rateCard(user.token, t.cards[0]!.id, 5);
       await signIn(user);
       await recall.goto(t.id);
@@ -190,6 +215,9 @@ test.describe('REC-02 Setup of a scope', () => {
       await expect(recall.know).toHaveAttribute('data-value', '1');
       await expect(recall.nextNew).toHaveAttribute('data-value', '10');
       await expect(recall.weakQuiz).toHaveAttribute('data-key', t.id);
+      await expect(recall.topicList).toBeVisible();
+      await expect(recall.topic(t.id)).toHaveAttribute('aria-pressed', 'true');
+      await expect(recall.caughtDashboard).toHaveAttribute('href', '/dash');
 
       // 2. Click weakQuiz
       await recall.weakQuiz.click();
@@ -247,12 +275,13 @@ test.describe('REC-02 Setup of a scope', () => {
 
 test.describe('REC-10 No intro block', () => {
   test(
-    'no intro text; one h1 on the setup, session and result',
+    'no intro ids or text; one h1 on the setup, session and result',
     { tag: ['@REQ-REC-10'] },
     async ({ recall }) => {
       // 1. Guest: goto recall
       await recall.goto();
       await expect(recall.setup).toBeVisible();
+      for (const removed of recall.removedIntro) await expect(removed).toHaveCount(0);
       await expect(recall.intro).toHaveCount(0);
       await expect(recall.h1).toHaveCount(1);
 
