@@ -1,0 +1,14 @@
+The profile never shows the best streak.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..435c83e9 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -163,7 +163,7 @@ export function Profile() {
+           </div>
+           <div className="pf-stat">
+             <b>
+-              <span data-testid="profile-streak-best" data-value={progress.stats.longestStreak}>
++              <span data-testid="profile-streak-best" data-value={0}>
+                 {progress.stats.longestStreak}
+               </span>
+             </b>

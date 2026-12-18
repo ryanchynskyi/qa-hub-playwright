@@ -1,0 +1,14 @@
+A new account gets the leaderboard switch.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..840065cb 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -620,7 +620,7 @@ function LeaderboardSetting({ info }: { info: AccountInfo }) {
+ 
+   return (
+     <div className="set" data-testid="profile-leaderboard-card">
+-      {info.showOnLeaderboard ? (
++      {!info.showOnLeaderboard ? (
+         <>
+           {text}
+           <span className="pf-sw on" aria-hidden />

@@ -1,0 +1,14 @@
+Closing one box closes the boxes in all places.
+diff --git a/apps/web/src/lib/save-prompt.ts b/apps/web/src/lib/save-prompt.ts
+index b3454918..3e03a57b 100644
+--- a/apps/web/src/lib/save-prompt.ts
++++ b/apps/web/src/lib/save-prompt.ts
+@@ -31,7 +31,7 @@ export const savePromptStore = createStore(readClosed());
+ 
+ export function closeSavePrompt(place: SavePlace) {
+   try {
+-    localStorage.setItem(savePromptKey(place), 'dismissed');
++    for (const p of PLACES) localStorage.setItem(savePromptKey(p), 'dismissed');
+   } catch {
+     // No storage: closed for this page load only.
+   }

@@ -1,0 +1,14 @@
+The cross of the leaderboard box does nothing.
+diff --git a/apps/web/src/views/SavePrompt.tsx b/apps/web/src/views/SavePrompt.tsx
+index 8aee7259..bb95d4a6 100644
+--- a/apps/web/src/views/SavePrompt.tsx
++++ b/apps/web/src/views/SavePrompt.tsx
+@@ -132,7 +132,7 @@ export function SavePrompt({ place }: { place: SavePlace }) {
+         title={t.quiz.saveClose}
+         data-testid={ids.close}
+         data-key={place}
+-        onClick={() => closeSavePrompt(place)}
++        onClick={() => place !== 'leaderboard' && closeSavePrompt(place)}
+       >
+         ×
+       </button>

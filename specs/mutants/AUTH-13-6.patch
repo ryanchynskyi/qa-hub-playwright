@@ -1,0 +1,14 @@
+Any account is created today.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..d25a20c7 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -685,7 +685,7 @@ function SignInMethods({ info }: { info: AccountInfo }) {
+         </p>
+         <span className="sr-only" data-testid="profile-created">
+           {t.profile.created}{' '}
+-          {new Date(info.createdAt).toLocaleDateString(t.locale, { dateStyle: 'long' })}.
++          {new Date().toLocaleDateString(t.locale, { dateStyle: 'long' })}.
+         </span>
+       </div>
+       <button

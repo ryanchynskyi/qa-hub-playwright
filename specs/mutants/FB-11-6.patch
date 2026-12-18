@@ -1,0 +1,14 @@
+An account sees the guest row.
+diff --git a/apps/web/src/views/GuestSaveRow.tsx b/apps/web/src/views/GuestSaveRow.tsx
+index f22d58e5..9d9544cf 100644
+--- a/apps/web/src/views/GuestSaveRow.tsx
++++ b/apps/web/src/views/GuestSaveRow.tsx
+@@ -5,7 +5,7 @@ import { useT } from '../i18n';
+ /** A guest's quiet reminder on the home: progress is only in this browser, with the way out. */
+ export function GuestSaveRow() {
+   const t = useT().savePrompt;
+-  if (useAuth().state.status !== 'guest') return null;
++  useAuth();
+   return (
+     <p className="guest-save" data-testid="guest-save-row">
+       <span>{t.homeNote} ·</span>

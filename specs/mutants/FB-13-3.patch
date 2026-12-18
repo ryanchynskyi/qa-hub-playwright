@@ -1,0 +1,14 @@
+Closing a sheet opened by hand puts nothing off.
+diff --git a/apps/web/src/views/DonateOffer.tsx b/apps/web/src/views/DonateOffer.tsx
+index 04b4e4ee..8a40648e 100644
+--- a/apps/web/src/views/DonateOffer.tsx
++++ b/apps/web/src/views/DonateOffer.tsx
+@@ -61,7 +61,7 @@ export function DonateSheet({
+   const t = useT();
+   const lang = useLang();
+   const dismiss = () => {
+-    answerDonate('later'); // by hand too: whoever saw the card is not asked again for a week
++    if (auto) answerDonate('later');
+     if (auto) track('donate_offer_dismiss');
+     onClose?.();
+   };

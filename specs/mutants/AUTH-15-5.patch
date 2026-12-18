@@ -1,0 +1,14 @@
+The zone lock ends after 23 hours.
+diff --git a/apps/api/src/routes/auth.ts b/apps/api/src/routes/auth.ts
+index da1387cd..f46910a3 100644
+--- a/apps/api/src/routes/auth.ts
++++ b/apps/api/src/routes/auth.ts
+@@ -229,7 +229,7 @@ export const authRoutes: FastifyPluginAsync = async (app) => {
+           throw new HttpError(400, 'bad_request', 'timeZone: unknown zone');
+         const now = app.now();
+         const last = user.timeZoneChangedAt?.getTime();
+-        if (last && now - last < TZ_CHANGE_COOLDOWN_MS) {
++        if (last && now - last < TZ_CHANGE_COOLDOWN_MS - 3_600_000) {
+           throw new HttpError(429, 'tz_cooldown', 'Часовий пояс можна змінювати раз на добу');
+         }
+         // A move east reaches progress only when the current day ends (progressZone), so the

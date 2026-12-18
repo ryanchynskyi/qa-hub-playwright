@@ -1,0 +1,14 @@
+The API lets an account hide its name.
+diff --git a/packages/shared/src/api.schema.ts b/packages/shared/src/api.schema.ts
+index 515b79ea..329e87c5 100644
+--- a/packages/shared/src/api.schema.ts
++++ b/packages/shared/src/api.schema.ts
+@@ -74,7 +74,7 @@ export const updateMeSchema = z.object({
+   displayName: z.string().trim().min(1).max(60).optional(),
+   timeZone: z.string().min(1).max(64).optional(),
+   /** Only true: hiding the name was removed; older hidden accounts may only show it again. */
+-  showOnLeaderboard: z.literal(true).optional(),
++  showOnLeaderboard: z.boolean().optional(),
+ });
+ 
+ /** PUT /me/daily-count */

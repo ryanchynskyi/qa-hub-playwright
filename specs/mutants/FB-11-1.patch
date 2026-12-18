@@ -1,0 +1,14 @@
+A closed box is back after a reload.
+diff --git a/apps/web/src/lib/save-prompt.ts b/apps/web/src/lib/save-prompt.ts
+index b3454918..c9e9d282 100644
+--- a/apps/web/src/lib/save-prompt.ts
++++ b/apps/web/src/lib/save-prompt.ts
+@@ -31,7 +31,7 @@ export const savePromptStore = createStore(readClosed());
+ 
+ export function closeSavePrompt(place: SavePlace) {
+   try {
+-    localStorage.setItem(savePromptKey(place), 'dismissed');
++    void savePromptKey;
+   } catch {
+     // No storage: closed for this page load only.
+   }

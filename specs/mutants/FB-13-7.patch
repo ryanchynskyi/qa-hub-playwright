@@ -1,0 +1,13 @@
+The footer link opens in the same tab.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index eb82fbf3..c8c6fb39 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -1456,7 +1456,6 @@ function Footer({ section }: { section: string }) {
+             <a
+               className="footer-tg"
+               href={DONATE_URLS[lang]}
+-              target="_blank"
+               rel="noopener"
+               data-testid="footer-donate"
+               onClick={() => track('donate_click', donateProps('footer', lang))}

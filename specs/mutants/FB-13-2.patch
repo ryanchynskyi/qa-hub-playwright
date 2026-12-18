@@ -1,0 +1,14 @@
+The English footer sends to the Ukrainian jar.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index eb82fbf3..51507135 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -1455,7 +1455,7 @@ function Footer({ section }: { section: string }) {
+             </a>
+             <a
+               className="footer-tg"
+-              href={DONATE_URLS[lang]}
++              href={DONATE_URLS.uk}
+               target="_blank"
+               rel="noopener"
+               data-testid="footer-donate"

@@ -1,0 +1,14 @@
+The profile never shows a streak.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..3bc275f3 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -155,7 +155,7 @@ export function Profile() {
+           </div>
+           <div className="pf-stat acc">
+             <b>
+-              <span data-testid="profile-streak" data-value={streak}>
++              <span data-testid="profile-streak" data-value={0}>
+                 {streak}
+               </span>
+             </b>
