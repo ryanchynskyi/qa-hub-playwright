@@ -19,6 +19,7 @@ import { FeedbackDialog } from '../components/feedback-dialog';
 import { FocusWizard } from '../components/focus-wizard';
 import { ImportBanner } from '../components/import-banner';
 import { ReplyOffer } from '../components/reply-offer';
+import { SavePrompt } from '../components/save-prompt';
 import { Shell } from '../components/shell';
 import { WhyPanel } from '../components/why-panel';
 import { env } from '../config/env';
@@ -30,6 +31,7 @@ import { AuthPage } from '../pages/auth-page';
 import { BugHuntPage } from '../pages/bug-hunt-page';
 import { CodeReviewPage } from '../pages/code-review-page';
 import { CourseCatalogPage } from '../pages/course-catalog-page';
+import { CourseDonePage } from '../pages/course-done-page';
 import { CoursePage } from '../pages/course-page';
 import { CourseStepPage } from '../pages/course-step-page';
 import { DashboardPage } from '../pages/dashboard-page';
@@ -39,6 +41,7 @@ import { HardestPage } from '../pages/hardest-page';
 import { InterviewPage } from '../pages/interview-page';
 import { InterviewsPage } from '../pages/interviews-page';
 import { KbPage } from '../pages/kb-page';
+import { LandingPage } from '../pages/landing-page';
 import { LeaderboardPage } from '../pages/leaderboard-page';
 import { NotFoundPage } from '../pages/not-found-page';
 import { PlanPage } from '../pages/plan-page';
@@ -100,6 +103,7 @@ interface TestFixtures {
   bugDialog: BugDialog;
   feedbackDialog: FeedbackDialog;
   replyOffer: ReplyOffer;
+  savePrompt: SavePrompt;
   /** An unused email for a Google-only account; the account is deleted after the test. */
   googleEmail: string;
   /**
@@ -118,6 +122,7 @@ interface TestFixtures {
   /** HARDEST_MIN_ANSWERS + 1 accounts, for the hardest-questions list. */
   crowd: string[];
   dashboard: DashboardPage;
+  landing: LandingPage;
   whyPanel: WhyPanel;
   quiz: QuizPage;
   hardest: HardestPage;
@@ -140,6 +145,7 @@ interface TestFixtures {
   interviews: InterviewsPage;
   courses: CourseCatalogPage;
   coursePage: CoursePage;
+  courseDone: CourseDonePage;
   courseStep: CourseStepPage;
   /**
    * Moves the e2e API's clock to `at` (ISO), back to real time after the test. Server-global:
@@ -280,6 +286,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   bugDialog: async ({ page, shell }, use) => use(new BugDialog(page, shell)),
   feedbackDialog: async ({ page, shell }, use) => use(new FeedbackDialog(page, shell)),
   replyOffer: async ({ page }, use) => use(new ReplyOffer(page)),
+  savePrompt: async ({ page }, use) => use(new SavePrompt(page)),
 
   googleEmail: async ({ api }, use) => {
     // The fake Google exists only on the e2e server.
@@ -312,6 +319,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   enOffer: async ({ page }, use) => use(new EnOffer(page)),
   importBanner: async ({ page }, use) => use(new ImportBanner(page)),
   dashboard: async ({ page }, use) => use(new DashboardPage(page)),
+  landing: async ({ page }, use) => use(new LandingPage(page)),
   whyPanel: async ({ page }, use) => use(new WhyPanel(page)),
   quiz: async ({ page }, use) => use(new QuizPage(page)),
   hardest: async ({ page }, use) => use(new HardestPage(page)),
@@ -334,6 +342,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
   interviews: async ({ page }, use) => use(new InterviewsPage(page)),
   courses: async ({ page }, use) => use(new CourseCatalogPage(page)),
   coursePage: async ({ page }, use) => use(new CoursePage(page)),
+  courseDone: async ({ page }, use) => use(new CourseDonePage(page)),
   courseStep: async ({ page }, use) => use(new CourseStepPage(page)),
   serverClock: async ({ api }, use) => {
     assertNotProd('serverClock');

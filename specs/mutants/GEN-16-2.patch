@@ -1,0 +1,14 @@
+The number of topics counts the sections.
+diff --git a/apps/web/src/views/GuestHome.tsx b/apps/web/src/views/GuestHome.tsx
+index 61832df0..4f2aaa52 100644
+--- a/apps/web/src/views/GuestHome.tsx
++++ b/apps/web/src/views/GuestHome.tsx
+@@ -48,7 +48,7 @@ export function GuestHome() {
+     ['questions', catalog?.questions.length],
+     ['cards', catalog?.recallCards.length],
+     ['articles', articles],
+-    ['topics', catalog?.topics.length],
++    ['topics', catalog?.sections.length],
+   ] as const;
+   const steps = [g.one, g.two, g.three];
+ 

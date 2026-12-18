@@ -1,0 +1,20 @@
+The live region appears together with the verdict.
+diff --git a/apps/web/src/views/QuestionCard.tsx b/apps/web/src/views/QuestionCard.tsx
+index c27950f8..e0f21cb0 100644
+--- a/apps/web/src/views/QuestionCard.tsx
++++ b/apps/web/src/views/QuestionCard.tsx
+@@ -266,9 +266,11 @@ export function QuestionCard({
+               {t.quiz.askedNote(asked)}
+             </p>
+           )}
+-          <p className="sr-only" role="status" aria-live="polite">
+-            {announced}
+-          </p>
++          {announced && (
++            <p className="sr-only" role="status" aria-live="polite">
++              {announced}
++            </p>
++          )}
+           {removed && (
+             <p className="qkeys" role="status" data-testid="quiz-question-removed">
+               {t.quiz.questionRemoved}

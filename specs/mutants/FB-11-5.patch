@@ -1,0 +1,14 @@
+Finished daily tasks bring no box.
+diff --git a/apps/web/src/lib/save-prompt.ts b/apps/web/src/lib/save-prompt.ts
+index b3454918..cd5e339b 100644
+--- a/apps/web/src/lib/save-prompt.ts
++++ b/apps/web/src/lib/save-prompt.ts
+@@ -12,7 +12,7 @@ export function savePromptKey(place: SavePlace): string {
+ const STREAK_PROMPT_MIN = 2;
+ 
+ export function shouldPromptStreak(streak: number, allDone: boolean): boolean {
+-  return streak >= STREAK_PROMPT_MIN || allDone;
++  return streak >= STREAK_PROMPT_MIN || (allDone && streak > 0);
+ }
+ 
+ function readClosed(): Record<SavePlace, boolean> {

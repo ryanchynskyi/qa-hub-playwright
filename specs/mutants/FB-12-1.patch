@@ -1,0 +1,14 @@
+An unanswered offer is gone after a reload.
+diff --git a/apps/web/src/lib/donate.ts b/apps/web/src/lib/donate.ts
+index 6d119187..d4f1f61a 100644
+--- a/apps/web/src/lib/donate.ts
++++ b/apps/web/src/lib/donate.ts
+@@ -114,7 +114,7 @@ function dropOldCounter(): void {
+ 
+ /** Set by a finished quiz (and kept in storage); the sheet shows until it is answered. */
+ const isDueRaw = (v: string | null) => v === DUE || v === DUE_REPORTED;
+-const due = createStore(isDueRaw(readRaw()));
++const due = createStore(false);
+ export const useDonateDue = due.use;
+ export const getDonateDue = due.get;
+ 

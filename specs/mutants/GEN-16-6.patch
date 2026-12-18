@@ -1,0 +1,19 @@
+The demo question slides in.
+diff --git a/apps/web/src/styles/landing.css b/apps/web/src/styles/landing.css
+index 59dd064f..eff819ec 100644
+--- a/apps/web/src/styles/landing.css
++++ b/apps/web/src/styles/landing.css
+@@ -92,7 +92,13 @@
+ }
+ /* The demo question is a static, quiet card: plain rows, the right one outlined with a check
+    (no yellow fill, no XP sticker, no key hint: the yellow action is the button above). */
++@keyframes ln-in {
++  from {
++    opacity: 0;
++  }
++}
+ .ln-demo {
++  animation: ln-in 0.4s;
+   order: 5;
+   position: relative;
+   min-width: 0;

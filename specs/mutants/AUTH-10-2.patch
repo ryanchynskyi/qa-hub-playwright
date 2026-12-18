@@ -1,0 +1,14 @@
+A cancelled Google sign-in forgets the language it started in.
+diff --git a/apps/api/src/routes/google.ts b/apps/api/src/routes/google.ts
+index 9a25f211..1de87f78 100644
+--- a/apps/api/src/routes/google.ts
++++ b/apps/api/src/routes/google.ts
+@@ -180,7 +180,7 @@ export const googleRoutes: FastifyPluginAsync = async (app) => {
+       // carries the language the flow started in (an `/en/…` path), for every way back.
+       const next = safeNext(saved?.n);
+       if (!app.google) return fail(reply, 'google_disabled', next);
+-      if (req.query.error) return fail(reply, 'google_cancelled', next);
++      if (req.query.error) return fail(reply, 'google_cancelled');
+       if (!saved || !req.query.state || !sameString(saved.s, req.query.state)) {
+         return fail(reply, 'google_state', next);
+       }

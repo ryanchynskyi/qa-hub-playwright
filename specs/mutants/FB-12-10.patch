@@ -1,0 +1,14 @@
+A supporter is never asked again in 100 days.
+diff --git a/apps/web/src/lib/donate.ts b/apps/web/src/lib/donate.ts
+index 6d119187..750c582e 100644
+--- a/apps/web/src/lib/donate.ts
++++ b/apps/web/src/lib/donate.ts
+@@ -25,7 +25,7 @@ const LATER = 'later:';
+ /** After "Пізніше" or × the offer may come back after a finished quiz this much later. */
+ export const DONATE_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
+ /** After «Підтримати» (`"accepted:<ms>"`) the offer may come back this much later. */
+-export const DONATE_ACCEPT_TTL_MS = 90 * 24 * 60 * 60 * 1000;
++export const DONATE_ACCEPT_TTL_MS = 100 * 24 * 60 * 60 * 1000;
+ const ACCEPTED = 'accepted:';
+ 
+ /** `"due:reported"` = still due, and `donate_offer_shown` was already sent for this due period. */

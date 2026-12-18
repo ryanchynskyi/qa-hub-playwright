@@ -1,0 +1,12 @@
+The offer shows under an open dialog.
+diff --git a/apps/web/src/lib/donate.ts b/apps/web/src/lib/donate.ts
+index 6d119187..d9013735 100644
+--- a/apps/web/src/lib/donate.ts
++++ b/apps/web/src/lib/donate.ts
+@@ -163,5 +163,5 @@ export function shouldOfferDonate(i: {
+   pathname: string;
+   dialogOpen: boolean;
+ }): boolean {
+-  return i.due && !i.dialogOpen && !isQuietRoute(i.pathname);
++  return i.due && !isQuietRoute(i.pathname);
+ }

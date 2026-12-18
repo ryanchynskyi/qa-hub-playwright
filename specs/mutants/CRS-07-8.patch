@@ -1,0 +1,14 @@
+A chapter row leads to the course page.
+diff --git a/apps/web/src/views/CourseDone.tsx b/apps/web/src/views/CourseDone.tsx
+index bd2674a5..7523825a 100644
+--- a/apps/web/src/views/CourseDone.tsx
++++ b/apps/web/src/views/CourseDone.tsx
+@@ -146,7 +146,7 @@ function DoneView({ summary }: { summary: DoneSummary }) {
+           {shown.map((r) => (
+             <Link
+               key={r.id}
+-              to={`${base}/${r.id}/result`}
++              to={base}
+               className={`cdone-row${r.fails ? ' fail' : ''}`}
+               data-testid="course-done-chapter"
+               data-key={r.id}

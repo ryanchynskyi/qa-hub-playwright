@@ -1,0 +1,14 @@
+A removed question shows as a failed check.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..e9a569f4 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -1147,7 +1147,7 @@ function RunView({
+       }));
+       setTimeout(() => nextRef.current?.focus({ preventScroll: true }), 0);
+     } catch (e) {
+-      if (e instanceof HttpError && e.status === 404) {
++      if (e instanceof HttpError && e.status === 410) {
+         // Removed by a deploy after the run began: drop it, no verdict, no XP.
+         const ids = run.ids.filter((id) => id !== q.id);
+         if (run.i >= ids.length) {

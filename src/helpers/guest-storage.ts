@@ -8,7 +8,8 @@ const BACKUP_KEY = 'qa-hub-guest-v1.imported';
 
 /**
  * Only the parts tests read; the store is app-internal JSON, never written by hand, except the
- * courses (`seedGuestCourses`) and the XP (`seedGuestXp`): a guest has no API to arrange them with.
+ * courses (`seedGuestCourses`), the XP (`seedGuestXp`) and today's finished tasks
+ * (`seedGuestDailyDone`): a guest has no API to arrange them with.
  */
 export interface GuestState {
   questions: Record<string, unknown>;
@@ -52,6 +53,18 @@ export async function seedGuestXp(page: Page, totalXp: number): Promise<void> {
     },
     [GUEST_KEY, totalXp] as const,
   );
+}
+
+/** Marks today's daily tasks done. The app must have saved its store before; reload after it. */
+export async function seedGuestDailyDone(page: Page): Promise<void> {
+  await page.evaluate((key) => {
+    const state = JSON.parse(localStorage.getItem(key) ?? '{}') as {
+      daily?: { tasks: { completedAt: number | null }[] };
+    };
+    if (!state.daily?.tasks.length) throw new Error(`no daily tasks in ${key}`);
+    for (const task of state.daily.tasks) task.completedAt = Date.now();
+    localStorage.setItem(key, JSON.stringify(state));
+  }, GUEST_KEY);
 }
 
 /** Gives the guest these course records; the app must have saved its store before. Reload after it. */

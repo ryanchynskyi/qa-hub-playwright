@@ -1,6 +1,7 @@
 // spec: specs/phase2-import.md
 import type { ImportPayload } from '../../src/api/client';
 import { expect, test } from '../../src/fixtures';
+import { answerInCourse, chapterOf } from '../../src/helpers/course';
 
 // The server half of the guest import; the banner and the backup are e2e/import.
 test.describe('POST /me/import', () => {
@@ -64,4 +65,63 @@ test.describe('POST /me/import', () => {
     expect(again.imported).toEqual({ questions: 0, cards: 0, articles: 0, attempts: 0 });
     expect((await api.progress(user.token)).stats.totalXp).toBe(xpAfterFirst);
   });
+
+  test(
+    'course records move in without XP: known content only, the items of the account win',
+    { tag: ['@REQ-CRS-09'] },
+    async ({ api, user, course }) => {
+      const { articles, plain, cards } = chapterOf(course, 'full');
+      const [held, answered, skipped] = plain as [string, string, string];
+      expect(await answerInCourse(api, user.token, held)).toBe('correct');
+      const before = await api.progress(user.token);
+
+      const at = Date.now() - 86_400_000;
+      const guest: ImportPayload = {
+        source: 'guest',
+        questions: {},
+        cards: {},
+        articlesRead: {},
+        attempts: {},
+        courses: {
+          playwright: {
+            questions: {
+              [held]: { lastResult: 0, skipped: false },
+              [answered]: { lastResult: 0, skipped: false },
+              [skipped]: { lastResult: 0, skipped: true },
+              'not-a-question': { lastResult: 1, skipped: false },
+            },
+            cards: { [cards[0]!]: at, 'not-a-card': at },
+            // a guest's clock that runs ahead: the server puts its own time instead
+            articlesRead: { [articles[0]!]: at, [articles[1]!]: at * 2, 'not-an-article': at },
+          },
+        },
+      };
+      const result = await api.importProgress(user.token, guest);
+      expect(result.xpGained).toBe(0);
+
+      const after = await api.progress(user.token);
+      const record = after.courses.playwright!;
+      expect(record.questions).toEqual({
+        [held]: { lastResult: 1, skipped: false },
+        [answered]: { lastResult: 0, skipped: false },
+        [skipped]: { lastResult: 0, skipped: true },
+      });
+      expect(record.cards).toEqual({ [cards[0]!]: at });
+      expect(Object.keys(record.articlesRead).sort()).toEqual(articles.slice(0, 2).sort());
+      expect(record.articlesRead[articles[0]!]).toBe(at);
+      expect(record.articlesRead[articles[1]!]).toBeLessThan(at * 2);
+
+      // only the record of this course changed: no XP, no progress outside the course
+      expect(after.stats.totalXp).toBe(before.stats.totalXp);
+      expect(after.xpLog).toEqual(before.xpLog);
+      expect(after.questions).toEqual(before.questions);
+      expect(after.articlesRead).toEqual({});
+      expect(after.cards).toEqual({});
+      expect(Object.keys(after.courses)).toEqual(['playwright']);
+
+      // the same guest again: the record stays as it is
+      expect((await api.importProgress(user.token, guest)).xpGained).toBe(0);
+      expect((await api.progress(user.token)).courses).toEqual(after.courses);
+    },
+  );
 });

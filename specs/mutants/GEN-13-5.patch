@@ -1,0 +1,14 @@
+The quiz setup keeps the focus under «Усі теми».
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..f3971f1a 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -435,7 +435,7 @@ function SetupView({
+   const t = useT();
+   const now = useNow();
+   const compact = useIsCompact();
+-  const focus = activeFocus(useFocus());
++  const focus = useFocus().focus;
+   const [sheet, setSheet] = useState<'topic' | 'chapters' | null>(null);
+   const [menu, setMenu] = useState(false);
+   useKeydown((e) => {

@@ -1,0 +1,14 @@
+The XP chip does not count the articles.
+diff --git a/apps/web/src/lib/course.ts b/apps/web/src/lib/course.ts
+index 561e3479..850348c2 100644
+--- a/apps/web/src/lib/course.ts
++++ b/apps/web/src/lib/course.ts
+@@ -69,7 +69,7 @@ export function chapterXp(
+   let xp = 0;
+   for (const s of chapter.steps) {
+     if (s.kind === 'article') {
+-      if (s.ids.some((id) => progress.articlesRead[id])) xp += XP_RULES.articleFirstRead;
++      if (s.ids.some((id) => progress.articlesRead[id])) xp += 0;
+     } else if (s.kind === 'practice' || s.kind === 'test') {
+       for (const id of s.ids) {
+         const level = levels[id];

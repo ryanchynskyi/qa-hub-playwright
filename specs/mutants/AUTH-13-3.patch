@@ -1,0 +1,14 @@
+The sign-in methods never show the password.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..0adf65a4 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -668,7 +668,7 @@ function SignInMethods({ info }: { info: AccountInfo }) {
+               <span
+                 data-testid="profile-method"
+                 data-key="password"
+-                data-state={info.hasPassword ? 'on' : 'off'}
++                data-state="off"
+               >
+                 {t.profile.emailPassword}: {info.hasPassword ? t.profile.on : t.profile.noPassword}
+               </span>

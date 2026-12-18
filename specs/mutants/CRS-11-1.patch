@@ -1,0 +1,14 @@
+An item of the outline sheet leaves it open.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..d27a00af 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -261,7 +261,7 @@ function OutlineSheet({
+         <div
+           className="kbsheet-list course-toc sheet"
+           onClick={(e) => {
+-            if ((e.target as HTMLElement).closest('a')) onClose();
++            if ((e.target as HTMLElement).closest('b')) onClose();
+           }}
+         >
+           <OutlineNav chapter={chapter} progress={progress} currentKey={currentKey} />

@@ -19,7 +19,10 @@ export function byTestId(scope: Page | Locator, id: string, key?: string | numbe
 export const removedId = (scope: Page | Locator, id: string): Locator => scope.getByTestId(id);
 
 /** The attribute of every item, in DOM order. */
-export const attrs = (items: Locator, name: 'data-key' | 'data-value'): Promise<string[]> =>
+export const attrs = (
+  items: Locator,
+  name: 'data-key' | 'data-value' | 'href',
+): Promise<string[]> =>
   items.evaluateAll((els, attr) => els.map((el) => el.getAttribute(attr)!), name);
 
 /**

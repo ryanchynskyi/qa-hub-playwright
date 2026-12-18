@@ -216,14 +216,6 @@ export class SqlPage {
     );
   }
 
-  /** How many pixels the page is wider than the window; 0 without a sideways scroll. */
-  sidewaysScroll(): Promise<number> {
-    return this.page.evaluate(() => {
-      const { scrollWidth, clientWidth } = document.documentElement;
-      return scrollWidth - clientWidth;
-    });
-  }
-
   /** Waits for the failure screen (the app may reload the page once before it). */
   async expectFailed(): Promise<void> {
     await expect(this.fail).toBeVisible(ENGINE);

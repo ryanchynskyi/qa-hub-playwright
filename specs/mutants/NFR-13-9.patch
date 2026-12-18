@@ -1,0 +1,14 @@
+The page cannot be zoomed.
+diff --git a/apps/web/index.html b/apps/web/index.html
+index acc8bfc0..943a705f 100644
+--- a/apps/web/index.html
++++ b/apps/web/index.html
+@@ -2,7 +2,7 @@
+ <html lang="uk">
+   <head>
+     <meta charset="utf-8" />
+-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
++    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+     <meta name="theme-color" content="#17181b" />
+     <!-- Above theme-init.js: that script swaps this href in the holiday season. -->
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

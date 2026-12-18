@@ -1,0 +1,14 @@
+The finished run reports the removed question.
+diff --git a/apps/web/src/views/Quiz.tsx b/apps/web/src/views/Quiz.tsx
+index d597c9f8..5431b918 100644
+--- a/apps/web/src/views/Quiz.tsx
++++ b/apps/web/src/views/Quiz.tsx
+@@ -1151,7 +1151,7 @@ function RunView({
+         // Removed by a deploy after the run began: drop it, no verdict, no XP.
+         const ids = run.ids.filter((id) => id !== q.id);
+         if (run.i >= ids.length) {
+-          finish(ids);
++          finish(run.ids);
+           update((r) => ({ ...r, ids, i: ids.length, pending: false, done: true }));
+         } else {
+           const order = optionOrder(byId.get(ids[run.i]!)!);

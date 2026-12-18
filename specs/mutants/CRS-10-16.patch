@@ -1,0 +1,14 @@
+The yellow button of an API course result leads into the Playwright course.
+diff --git a/apps/web/src/views/CourseResult.tsx b/apps/web/src/views/CourseResult.tsx
+index 192b6797..ff3f8b78 100644
+--- a/apps/web/src/views/CourseResult.tsx
++++ b/apps/web/src/views/CourseResult.tsx
+@@ -115,7 +115,7 @@ function ResultView({
+   // The yellow button of the bar; a guest in front of a locked chapter is sent to sign in.
+   const primary = undone
+     ? {
+-        to: stepHref(chapter.id, undone, base),
++        to: stepHref(chapter.id, undone, '/course/playwright'),
+         label: t.stepView.next(stepName(undone)),
+         key: undone.key,
+       }

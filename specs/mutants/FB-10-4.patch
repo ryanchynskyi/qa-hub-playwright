@@ -1,0 +1,14 @@
+The sign-up from a quiz result returns to the quiz.
+diff --git a/apps/web/src/views/SavePrompt.tsx b/apps/web/src/views/SavePrompt.tsx
+index 8aee7259..8f6b1f74 100644
+--- a/apps/web/src/views/SavePrompt.tsx
++++ b/apps/web/src/views/SavePrompt.tsx
+@@ -52,7 +52,7 @@ export function SavePrompt({ place }: { place: SavePlace }) {
+   const progress = useProgress();
+   const { pathname } = useLocation();
+   // After a quiz the account lands on the home, where the import banner is in reach (not the quiz).
+-  const back = place === 'quiz' ? '/dash' : pathname;
++  const back = pathname;
+   const closed = savePromptStore.use()[place];
+   const providers = useQuery({
+     queryKey: ['providers'],

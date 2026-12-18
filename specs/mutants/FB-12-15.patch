@@ -1,0 +1,14 @@
+The offer shows under the bug dialog.
+diff --git a/apps/web/src/views/DonateOffer.tsx b/apps/web/src/views/DonateOffer.tsx
+index 04b4e4ee..5aef5af1 100644
+--- a/apps/web/src/views/DonateOffer.tsx
++++ b/apps/web/src/views/DonateOffer.tsx
+@@ -40,7 +40,7 @@ export function useDonateOfferDue(): boolean {
+   const feedbackOpen = useFeedbackOpen();
+   const bugOpen = useBugReportOpen();
+   const due = useDonateDue();
+-  return shouldOfferDonate({ due, pathname, dialogOpen: feedbackOpen || bugOpen });
++  return shouldOfferDonate({ due, pathname, dialogOpen: feedbackOpen });
+ }
+ 
+ /**

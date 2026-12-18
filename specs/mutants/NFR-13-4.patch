@@ -1,0 +1,13 @@
+The Recall setup has no h1.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..eb0c2519 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -93,7 +93,6 @@ export function Recall() {
+ 
+   return (
+     <>
+-      <h1 className="sr-only">{t.nav.recall}</h1>
+       <SetupView
+         idx={idx}
+         cards={cards}

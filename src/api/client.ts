@@ -1,6 +1,7 @@
 import { expect, type APIRequestContext, type APIResponse } from '@playwright/test';
 import { z } from 'zod';
 import {
+  AccountInfo,
   AdminAsked,
   AdminAskedItem,
   ApiError,
@@ -361,6 +362,16 @@ export class ApiClient {
 
   async updateDisplayName(token: string, displayName: string): Promise<void> {
     const res = await this.raw.patch('me', { data: { displayName }, headers: bearer(token) });
+    await expectStatus(res, 200);
+  }
+
+  account(token: string): Promise<AccountInfo> {
+    return this.getJson('me/account', AccountInfo, token);
+  }
+
+  /** A second change within 24 hours is refused: 429 `tz_cooldown`. */
+  async setTimeZone(token: string, timeZone: string): Promise<void> {
+    const res = await this.raw.patch('me', { data: { timeZone }, headers: bearer(token) });
     await expectStatus(res, 200);
   }
 

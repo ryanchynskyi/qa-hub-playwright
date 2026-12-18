@@ -25,7 +25,8 @@ if (!process.env.APP_DIR || !existsSync(catalogFile)) {
 }
 
 // An id is documented as a backticked name: in the first column of a table, in the notes of its
-// parent's row (`interview-delete` names `interview-delete-confirm`), or in a paragraph, up to its
+// parent's row (`interview-delete` names `interview-delete-confirm`, `landing-stats` its
+// `landing-stat`), or in a paragraph, up to its
 // first sentence about a removal («… The old game was removed» at the end drops nothing before it);
 // a section about removed ids counts for nothing, except for `removedId` (`removed` below).
 const ID = /`([a-z][a-z0-9-]*)`/g;
@@ -44,7 +45,8 @@ for (const block of readFileSync(catalogFile, 'utf8').split(/\r?\n\s*\r?\n/)) {
     }
     const own = ids(line.split('|')[1]);
     for (const id of own) catalog.add(id);
-    for (const id of ids(line)) if (own.some((o) => id.startsWith(`${o}-`))) catalog.add(id);
+    for (const id of ids(line))
+      if (own.some((o) => id.startsWith(`${o}-`) || o === `${id}s`)) catalog.add(id);
   }
   if (REMOVED.test(heading)) {
     for (const id of ids(block)) removed.add(id);

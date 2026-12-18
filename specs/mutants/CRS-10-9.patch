@@ -1,0 +1,14 @@
+The back button of a step always leads to Playwright.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..4e63a9d4 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -307,7 +307,7 @@ export function ContextRow({
+       {step && !compact && <ProgressLine chapter={chapter} step={step} compact={false} />}
+       <div className="course-ctx" data-testid="course-ctx" data-key={chapter.id}>
+         <Link
+-          to={def.base}
++          to="/course/playwright"
+           className="course-ctx-back"
+           data-testid="course-ctx-back"
+           aria-label={t.stepView.backToCourse}
