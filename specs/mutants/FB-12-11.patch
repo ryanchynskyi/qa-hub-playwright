@@ -1,0 +1,19 @@
+The donate offer hides the reply to feedback.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index eb82fbf3..79cb6071 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -1412,10 +1412,10 @@ function LayoutFrame() {
+         <DonateSheet place={donatePlace} onClose={() => setDonatePlace(null)} />
+       )}
+       {/* the sheets share one spot: a reply to the user's feedback first, then donate */}
+-      {paused || donateOpen ? null : replyDue ? (
+-        <FeedbackReplyOffer item={replyDue} />
+-      ) : donateDue ? (
++      {paused || donateOpen ? null : donateDue ? (
+         <DonateSheet auto />
++      ) : replyDue ? (
++        <FeedbackReplyOffer item={replyDue} />
+       ) : null}
+     </>
+   );

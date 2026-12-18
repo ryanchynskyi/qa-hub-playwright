@@ -1,0 +1,14 @@
+The badge shows 0.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index eb82fbf3..f13cf618 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -450,7 +450,7 @@ function SideLink({
+           <span className="snav-tag">{tag}</span>
+         </>
+       )}
+-      {!!due && (
++      {due !== undefined && (
+         <span
+           className="cnt"
+           data-testid="nav-recall-due"

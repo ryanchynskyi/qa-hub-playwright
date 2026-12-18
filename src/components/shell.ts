@@ -37,11 +37,17 @@ export class Shell {
   readonly railMore: Locator;
   readonly accountGuest: Locator;
   readonly account: Locator;
+  /** The display name in the account row of the rail. */
+  readonly accountName: Locator;
   /** The top-bar streak pill: `data-value` = the streak as the client computes it (rest days count). */
   readonly streak: Locator;
   readonly topbar: Locator;
   /** The h1 of a rendered view: the prerendered page and the loading screen have none in here. */
   readonly viewTitle: Locator;
+  /** Every h1 of the page, the hidden ones too. */
+  readonly headings: Locator;
+  /** `<meta name=viewport>`: its `content` says whether the page can be zoomed. */
+  readonly viewport: Locator;
   /** «Вигляд» button; full-screen pages have neither it nor the rail. */
   readonly a11yFab: Locator;
   /** The «Вигляд» panel: a popover on desktop, a modal sheet on phones. */
@@ -61,12 +67,24 @@ export class Shell {
   readonly donateSheet: Locator;
   readonly donateClose: Locator;
   readonly donateGo: Locator;
+  /** «Пізніше» of the donate sheet. */
+  readonly donateLater: Locator;
+  /** The «Ще» sheet's donate row, phones only. */
+  readonly moreDonate: Locator;
+  /** The footer's direct link, no sheet in between. */
+  readonly footerDonate: Locator;
+  /** The sheet's backdrop, phones only. */
+  readonly donateScrim: Locator;
   /** `xp-total`: an account's XP in the top bar; guests have none. */
   readonly xpTotal: Locator;
   /** The level chip of an account in the top bar; guests have none. */
   readonly level: Locator;
   /** Page links of the "Ще" sheet, in order; CSS, because each has a test id of its own. */
   readonly sheetLinks: Locator;
+  /** Due cards on the Recall link (`data-value`); absent at 0. */
+  readonly dueBadge: Locator;
+  /** Phones: the same badge on the «Картки» tab of the tab bar. */
+  readonly tabDueBadge: Locator;
 
   constructor(
     readonly page: Page,
@@ -80,13 +98,18 @@ export class Shell {
     this.railMore = page.getByTestId('nav-rail-more');
     this.accountGuest = page.getByTestId('account-guest');
     this.account = page.getByTestId('account');
+    this.accountName = page.getByTestId('account-name');
     this.streak = page.getByTestId('streak');
     this.topbar = page.getByTestId('topbar');
     this.viewTitle = page.getByTestId('main').getByRole('heading', { level: 1 });
+    this.headings = page.getByRole('heading', { level: 1 });
+    this.viewport = page.locator('meta[name="viewport"]');
     this.a11yFab = page.getByTestId('a11y-fab');
     this.xpTotal = page.getByTestId('xp-total');
     this.level = page.getByTestId('level');
     this.sheetLinks = this.moreSheet.locator('a[data-testid^="nav-"]');
+    this.dueBadge = page.getByTestId('nav-recall-due');
+    this.tabDueBadge = this.tabbar.getByTestId('nav-recall-due');
     this.a11yPanel = page.getByTestId('a11y-panel');
     this.a11yClose = page.getByTestId('a11y-close');
     this.a11yReset = page.getByTestId('a11y-reset');
@@ -99,6 +122,10 @@ export class Shell {
     this.donateSheet = page.getByTestId('donate-offer');
     this.donateClose = page.getByTestId('donate-offer-close');
     this.donateGo = page.getByTestId('donate-offer-go');
+    this.donateLater = page.getByTestId('donate-offer-dismiss');
+    this.moreDonate = page.getByTestId('more-donate');
+    this.footerDonate = page.getByTestId('footer-donate');
+    this.donateScrim = page.getByTestId('donate-offer-scrim');
   }
 
   get isPhone(): boolean {
@@ -108,6 +135,13 @@ export class Shell {
   /** `admin` is not a NavTarget: the link exists for admins only, tests check its absence. */
   link(target: NavTarget | 'logout' | 'admin'): Locator {
     return this.page.getByTestId(`nav-${target}`);
+  }
+
+  /** Menu entries (and dots) of a page the app removed: none may come back. */
+  retiredEntries(target: 'whats-new' | 'tutorial'): Locator {
+    return this.page.getByTestId(
+      target === 'tutorial' ? /^(nav|footer)-tutorial$/ : /^nav-(whats-new(-dot)?|more-dot)$/,
+    );
   }
 
   /** XP and level toasts; each leaves after about 4 s. */
@@ -196,6 +230,45 @@ export class Shell {
         await expect(this.moreButton).toBeVisible();
         break;
     }
+  }
+
+  /** Phone: the control is whole on the screen, above the tab bar, and high enough for a thumb. */
+  async expectAboveTabbar(control: Locator): Promise<void> {
+    await expect(this.tabbar).toBeVisible();
+    await expect(control).toBeVisible();
+    await expect(control).toBeInViewport({ ratio: 1 });
+    await expect(async () => {
+      const box = (await control.boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual((await this.tabbar.boundingBox())!.y);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }).toPass({ timeout: 5_000 });
+  }
+
+  /** The text sizes the fields of the page use now; under 16 px iOS zooms into a focused field. */
+  fieldSizes(): Promise<string[]> {
+    return this.page
+      .locator('input, textarea, select')
+      .evaluateAll((fields) => [...new Set(fields.map((f) => getComputedStyle(f).fontSize))]);
+  }
+
+  /** The smallest side of these controls, in CSS pixels. */
+  async smallestSide(controls: Locator): Promise<number> {
+    return controls.evaluateAll((els) =>
+      Math.min(
+        ...els.flatMap((el) => {
+          const { width, height } = el.getBoundingClientRect();
+          return [width, height];
+        }),
+      ),
+    );
+  }
+
+  /** How many pixels the page is wider than the window; 0 without a sideways scroll. */
+  sidewaysScroll(): Promise<number> {
+    return this.page.evaluate(() => {
+      const { scrollWidth, clientWidth } = document.documentElement;
+      return scrollWidth - clientWidth;
+    });
   }
 
   async expectSignedIn(email: string): Promise<void> {

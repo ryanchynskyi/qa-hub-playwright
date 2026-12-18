@@ -1,0 +1,14 @@
+The account never says until when the zone is locked.
+diff --git a/apps/api/src/routes/account.ts b/apps/api/src/routes/account.ts
+index fff88233..920b0acb 100644
+--- a/apps/api/src/routes/account.ts
++++ b/apps/api/src/routes/account.ts
+@@ -22,7 +22,7 @@ export const accountRoutes: FastifyPluginAsync = async (app) => {
+       include: { oauthAccounts: { select: { provider: true } } },
+     });
+     const changed = user.timeZoneChangedAt?.getTime();
+-    const lockedUntil = changed && changed + DAY_MS > app.now() ? changed + DAY_MS : null;
++    const lockedUntil = changed && changed + DAY_MS < app.now() ? changed + DAY_MS : null;
+     const info: AccountInfo = {
+       ...toAuthUser(user),
+       createdAt: user.createdAt.getTime(),

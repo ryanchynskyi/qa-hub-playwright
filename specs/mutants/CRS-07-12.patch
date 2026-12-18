@@ -1,0 +1,14 @@
+The phone shows the desktop tiles too.
+diff --git a/apps/web/src/views/CourseDone.tsx b/apps/web/src/views/CourseDone.tsx
+index bd2674a5..d8d27c6c 100644
+--- a/apps/web/src/views/CourseDone.tsx
++++ b/apps/web/src/views/CourseDone.tsx
+@@ -118,7 +118,7 @@ function DoneView({ summary }: { summary: DoneSummary }) {
+           {compact && seg}
+           <p className="cdone-note">{d.note}</p>
+         </section>
+-        {!compact && (
++        {(
+           <div className="cdone-tiles">
+             {(['chapters', 'articles', 'cards'] as const).map((key) => (
+               <div

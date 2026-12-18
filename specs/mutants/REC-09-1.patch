@@ -1,0 +1,14 @@
+Every topic but the weakest is marked.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..de1a0665 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -675,7 +675,7 @@ function SetupView({
+           .sort((x, y) => x.recall.score - y.recall.score)
+           .map((r) => {
+             const p = Math.round(r.recall.score * 100);
+-            const hot = r.topicId === weakRecall;
++            const hot = r.topicId !== weakRecall;
+             return (
+               <div
+                 key={r.topicId}

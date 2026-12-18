@@ -1,0 +1,14 @@
+The badge keeps the time of the page load.
+diff --git a/apps/web/src/Layout.tsx b/apps/web/src/Layout.tsx
+index eb82fbf3..37846714 100644
+--- a/apps/web/src/Layout.tsx
++++ b/apps/web/src/Layout.tsx
+@@ -1210,7 +1210,7 @@ function LayoutFrame() {
+   // The panel is not a page: a navigation closes it.
+   useEffect(() => closeA11yPanel(), [pathname]);
+   usePresence(state.status !== 'loading', state.status === 'user' ? state.user.id : null);
+-  const now = useNow();
++  const [now] = useState(Date.now);
+   const due = catalog ? dueCardCount(catalog, progress.cards, now) : 0;
+   const section = pathname.split('/')[1] || 'dash';
+   const totalXp = progress.stats.totalXp;

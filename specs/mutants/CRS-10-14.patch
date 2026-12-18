@@ -1,0 +1,14 @@
+Leaving Практика/Тест of the API course opens the next step in the Playwright course.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..c64786d2 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -615,7 +615,7 @@ function RunStep({
+ 
+   const { next } = adjacentSteps(chapter, step.key);
+   const resultHref = `${def.base}/${chapter.id}/result`;
+-  const exitHref = next && !retry ? stepHref(chapter.id, next, def.base) : resultHref;
++  const exitHref = next && !retry ? stepHref(chapter.id, next, '/course/playwright') : resultHref;
+   // The result tells how many of the retried mistakes are fixed.
+   const leave = (ids: string[]) =>
+     void navigate(exitHref, retry ? { state: { retried: ids } } : undefined);

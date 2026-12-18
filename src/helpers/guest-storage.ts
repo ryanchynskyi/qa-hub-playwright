@@ -75,6 +75,18 @@ export async function seedGuestXp(page: Page, totalXp: number): Promise<void> {
   );
 }
 
+/** Marks today's daily tasks done. The app must have saved its store before; reload after it. */
+export async function seedGuestDailyDone(page: Page): Promise<void> {
+  await page.evaluate((key) => {
+    const state = JSON.parse(localStorage.getItem(key) ?? '{}') as {
+      daily?: { tasks: { completedAt: number | null }[] };
+    };
+    if (!state.daily?.tasks.length) throw new Error(`no daily tasks in ${key}`);
+    for (const task of state.daily.tasks) task.completedAt = Date.now();
+    localStorage.setItem(key, JSON.stringify(state));
+  }, GUEST_KEY);
+}
+
 /**
  * Replaces these top-level parts of the guest's store, the rest stays. The app must have saved its
  * store before and reads it on load only, so load a page after it.

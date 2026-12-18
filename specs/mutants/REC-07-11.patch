@@ -1,0 +1,14 @@
+The weak row promises the interval of the next rating.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..d4797323 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -598,7 +598,7 @@ function ResultView({
+     </div>
+   );
+   const back = (rating: number) => {
+-    const days = RECALL_INTERVAL_DAYS[rating - 1]!;
++    const days = RECALL_INTERVAL_DAYS[rating]!;
+     return days === 0
+       ? t.recall.whenSession
+       : t.recall.lowBack(days === 1 ? t.recall.whenTomorrow : t.recall.whenDays(days));

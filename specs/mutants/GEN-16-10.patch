@@ -1,0 +1,17 @@
+The yellow button follows the scroll.
+diff --git a/apps/web/src/styles/landing.css b/apps/web/src/styles/landing.css
+index 59dd064f..59e5f9eb 100644
+--- a/apps/web/src/styles/landing.css
++++ b/apps/web/src/styles/landing.css
+@@ -92,6 +92,11 @@
+ }
+ /* The demo question is a static, quiet card: plain rows, the right one outlined with a check
+    (no yellow fill, no XP sticker, no key hint: the yellow action is the button above). */
++.ln-go {
++  position: fixed !important;
++  bottom: 80px;
++  left: 16px;
++}
+ .ln-demo {
+   order: 5;
+   position: relative;

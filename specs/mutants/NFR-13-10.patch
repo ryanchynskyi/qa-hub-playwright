@@ -1,0 +1,14 @@
+The live region always announces «Правильно», a wrong answer included.
+diff --git a/apps/web/src/views/QuestionCard.tsx b/apps/web/src/views/QuestionCard.tsx
+index c27950f8..d878d181 100644
+--- a/apps/web/src/views/QuestionCard.tsx
++++ b/apps/web/src/views/QuestionCard.tsx
+@@ -91,7 +91,7 @@ export function QuestionCard({
+   const announced = verdict
+     ? verdict === 'y'
+       ? t.quiz.verdict.y
+-      : `${t.quiz.verdict[verdict]}. ${t.quiz.correctOption}: ${(q.options[a.check.correctIndex] ?? '').replaceAll('`', '')}`
++      : t.quiz.verdict.y
+     : '';
+ 
+   // «Why not the others» (layout B): after the check the chosen and the correct option show their

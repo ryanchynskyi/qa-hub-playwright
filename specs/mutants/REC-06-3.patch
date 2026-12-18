@@ -1,0 +1,14 @@
+A card gives XP only once ever.
+diff --git a/packages/shared/src/engine/items.ts b/packages/shared/src/engine/items.ts
+index 004c2124..545c087c 100644
+--- a/packages/shared/src/engine/items.ts
++++ b/packages/shared/src/engine/items.ts
+@@ -53,7 +53,7 @@ export const earnsFirstCorrect = (prev: QuestionProgress | undefined): boolean =
+  * `today` an earlier date, which must not pay a second time either.
+  */
+ const xpAllowed = (lastXpDate: LocalDate | null | undefined, today: LocalDate): boolean =>
+-  !lastXpDate || lastXpDate < today;
++  !lastXpDate;
+ 
+ export function applyAnswer(
+   prev: QuestionProgress | undefined,

@@ -1,0 +1,14 @@
+Google sign-in from a save box returns to the home.
+diff --git a/apps/web/src/views/SavePrompt.tsx b/apps/web/src/views/SavePrompt.tsx
+index 8aee7259..7ea07f77 100644
+--- a/apps/web/src/views/SavePrompt.tsx
++++ b/apps/web/src/views/SavePrompt.tsx
+@@ -143,7 +143,7 @@ export function SavePrompt({ place }: { place: SavePlace }) {
+       <div className="savebtns">
+         {providers.data?.google && (
+           <GoogleButton
+-            next={back}
++            next="/dash"
+             remember={REMEMBER_DEFAULT}
+             testId={ids.google}
+             className="btn google savegoogle"

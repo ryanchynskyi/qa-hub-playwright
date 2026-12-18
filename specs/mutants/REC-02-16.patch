@@ -1,0 +1,14 @@
+Preset «Швидкі» takes every card of the scope, not 10.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..b093a569 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -201,7 +201,7 @@ function SetupView({
+ 
+   const presetCards: Record<PresetKey, RecallIndexItem[]> = {
+     core: ordered.filter((c) => c.core),
+-    quick: ordered.slice(0, QUICK_PRESET),
++    quick: ordered,
+     new: all.fresh,
+     all: ordered,
+   };

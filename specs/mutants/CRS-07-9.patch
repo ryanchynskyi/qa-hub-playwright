@@ -1,0 +1,14 @@
+A chapter with one mistake has a clean segment.
+diff --git a/apps/web/src/lib/course.ts b/apps/web/src/lib/course.ts
+index 561e3479..649c7fb1 100644
+--- a/apps/web/src/lib/course.ts
++++ b/apps/web/src/lib/course.ts
+@@ -153,7 +153,7 @@ export function courseDoneSummary(
+     total,
+     pct: total ? Math.round((correct / total) * 100) : 0,
+     xp,
+-    cells: rows.map((r) => r.fails > 0),
++    cells: rows.map((r) => r.fails > 1),
+     stats,
+   };
+ }

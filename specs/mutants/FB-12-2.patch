@@ -1,0 +1,14 @@
+A guest gets the offer after the first session.
+diff --git a/apps/web/src/lib/donate.ts b/apps/web/src/lib/donate.ts
+index 6d119187..7475fb89 100644
+--- a/apps/web/src/lib/donate.ts
++++ b/apps/web/src/lib/donate.ts
+@@ -90,7 +90,7 @@ export function donateAllowed(state: DonateState, now: number): boolean {
+  * the sheet from the 1st one, a guest from the 2nd.
+  */
+ export const FINISHED_SESSIONS_KEY = 'qa-hub-finished-sessions';
+-export const GUEST_DONATE_AFTER = 2;
++export const GUEST_DONATE_AFTER = 1;
+ 
+ function countFinishedSession(): number {
+   try {

@@ -1,0 +1,14 @@
+The sign-in link of the landing is 40 px high.
+diff --git a/apps/web/src/styles/landing.css b/apps/web/src/styles/landing.css
+index 59dd064f..3463da8c 100644
+--- a/apps/web/src/styles/landing.css
++++ b/apps/web/src/styles/landing.css
+@@ -33,7 +33,7 @@
+   /* 44px hit area without moving the layout: the negative margin cancels the extra height */
+   display: inline-flex;
+   align-items: center;
+-  min-height: 44px;
++  min-height: 40px;
+   margin-block: -14px;
+   font: 700 12px var(--mono);
+   letter-spacing: 0.08em;

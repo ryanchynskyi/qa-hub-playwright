@@ -1,0 +1,14 @@
+A card that came back counts twice in the result.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..f6c6def6 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -572,7 +572,7 @@ function ResultView({
+ }) {
+   const t = useT();
+   const navigate = useNavigate();
+-  const finals = finalRatings(s.got);
++  const finals = s.got;
+   const n = finals.length;
+   const avg = finals.reduce((sum, x) => sum + x.rating, 0) / Math.max(n, 1);
+   const low = finals.filter((x) => tier(x.rating) < 2);

@@ -1,0 +1,14 @@
+«До підсумку курсу» of an API course result opens the Playwright summary.
+diff --git a/apps/web/src/views/CourseResult.tsx b/apps/web/src/views/CourseResult.tsx
+index 192b6797..8fdf1f3e 100644
+--- a/apps/web/src/views/CourseResult.tsx
++++ b/apps/web/src/views/CourseResult.tsx
+@@ -306,7 +306,7 @@ function ResultView({
+             {r.retry(fails.length)} →
+           </Link>
+         )}
+-        <Link to={`${base}/done`} className="cres-sum" data-testid="course-summary-link">
++        <Link to="/course/playwright/done" className="cres-sum" data-testid="course-summary-link">
+           {r.toSummary} →
+         </Link>
+         {nextLocked && <CourseGuestBox primary={false} total={course.chapters.length} />}

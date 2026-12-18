@@ -1,0 +1,15 @@
+Articles read in the knowledge base count in the course.
+diff --git a/apps/web/src/views/course-parts.tsx b/apps/web/src/views/course-parts.tsx
+index 7f31f67a..ca7e5b54 100644
+--- a/apps/web/src/views/course-parts.tsx
++++ b/apps/web/src/views/course-parts.tsx
+@@ -43,7 +43,8 @@ export function useCourseData(explicit?: CourseDef, withQuestions = false) {
+   const { state } = useAuth();
+   const guest = state.status !== 'user';
+   // The course's own record: KB reads and quiz answers outside the course never count here.
+-  const progress = useProgress().courses[def.slug] ?? EMPTY_COURSE;
++  const all = useProgress();
++  const progress = { ...(all.courses[def.slug] ?? EMPTY_COURSE), articlesRead: all.articlesRead };
+   const catalogQ = useCatalog();
+   const catalog = catalogQ.data;
+   const indexQ = useQuery({

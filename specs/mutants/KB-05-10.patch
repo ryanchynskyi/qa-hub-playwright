@@ -1,0 +1,14 @@
+The search looks for the whole phrase, not for every word.
+diff --git a/apps/api/src/routes/kb.ts b/apps/api/src/routes/kb.ts
+index 6bb29889..0fbca1e5 100644
+--- a/apps/api/src/routes/kb.ts
++++ b/apps/api/src/routes/kb.ts
+@@ -132,7 +132,7 @@ export const kbRoutes: FastifyPluginAsync = async (app) => {
+     const { lang } = langQuerySchema.parse(req.query);
+     const query = normalizeSearch(q);
+     const words = query.split(/\s+/);
+-    const rows = (await searchIndex(lang)).filter((r) => words.every((w) => r.search.includes(w)));
++    const rows = (await searchIndex(lang)).filter((r) => r.search.includes(query));
+     return rank(rows, query, words, limit);
+   });
+ };

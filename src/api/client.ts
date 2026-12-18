@@ -1,6 +1,7 @@
 import { expect, type APIRequestContext, type APIResponse } from '@playwright/test';
 import { z } from 'zod';
 import {
+  AccountInfo,
   AdminAsked,
   AdminAskedItem,
   ApiError,
@@ -13,6 +14,7 @@ import {
   AskedSearch,
   AuthResponse,
   BugReportCreated,
+  type CardState,
   Catalog,
   ChatBans,
   CheckResult,
@@ -79,7 +81,7 @@ export interface InterviewInput {
 export interface ImportPayload {
   source: 'guest' | 'legacy';
   questions: Record<string, { lastResult: 0 | 1; attempts?: number }>;
-  cards: Record<string, never>;
+  cards: Record<string, Omit<CardState, 'lastXpDate'>>;
   articlesRead: Record<string, number>;
   /** Finished runs per section: time (ms), answers, correct ones. Past dates are kept. */
   attempts: Record<string, { at: number; n: number; y: number }[]>;
@@ -360,6 +362,16 @@ export class ApiClient {
 
   async updateDisplayName(token: string, displayName: string): Promise<void> {
     const res = await this.raw.patch('me', { data: { displayName }, headers: bearer(token) });
+    await expectStatus(res, 200);
+  }
+
+  account(token: string): Promise<AccountInfo> {
+    return this.getJson('me/account', AccountInfo, token);
+  }
+
+  /** A second change within 24 hours is refused: 429 `tz_cooldown`. */
+  async setTimeZone(token: string, timeZone: string): Promise<void> {
+    const res = await this.raw.patch('me', { data: { timeZone }, headers: bearer(token) });
     await expectStatus(res, 200);
   }
 

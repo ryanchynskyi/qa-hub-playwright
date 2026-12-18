@@ -1,0 +1,13 @@
+A new count keeps the preset selected.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..91198fdc 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -655,7 +655,6 @@ function SetupView({
+             key={c}
+             pressed={count === c}
+             onClick={() => {
+-              presetStore.set(null);
+               countStore.set(c);
+             }}
+           >

@@ -1,0 +1,14 @@
+The desktop caught-up page has no topic list.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..7331d356 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -535,7 +535,7 @@ function SetupView({
+           </div>
+         )}
+         <div className={compact ? 'rk-caught' : 'rk-caught rk-cwrap'}>
+-          {!compact && sideList}
++          {null}
+           <div className="rk-ccol">
+             {body}
+             {compact && dash}

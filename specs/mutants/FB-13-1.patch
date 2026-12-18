@@ -1,0 +1,14 @@
+The Ukrainian site sends to the English donate page.
+diff --git a/apps/web/src/views/DonateOffer.tsx b/apps/web/src/views/DonateOffer.tsx
+index 04b4e4ee..a3e9d17b 100644
+--- a/apps/web/src/views/DonateOffer.tsx
++++ b/apps/web/src/views/DonateOffer.tsx
+@@ -90,7 +90,7 @@ export function DonateSheet({
+       go={
+         <a
+           className="dsheet-go"
+-          href={DONATE_URLS[lang]}
++          href={DONATE_URLS.en}
+           target="_blank"
+           rel="noopener noreferrer"
+           onClick={accept}

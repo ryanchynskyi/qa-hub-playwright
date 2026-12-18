@@ -1,0 +1,15 @@
+«Знаю» counts a due card.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..58698558 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -95,8 +95,8 @@ export function recallBuckets<T extends { id: string }>(
+   for (const c of cards) {
+     const p = progress[c.id];
+     if (!p) out.fresh.push(c);
+-    else if (p.dueAt <= now) out.due.push(c);
+     else if (tier(p.rating) === 2) out.know.push(c);
++    else if (p.dueAt <= now) out.due.push(c);
+     else out.learning.push(c);
+   }
+   return out;

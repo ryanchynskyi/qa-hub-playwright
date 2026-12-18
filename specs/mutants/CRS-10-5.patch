@@ -1,0 +1,12 @@
+An unknown path of the API course goes to Playwright.
+diff --git a/apps/web/src/views/Course.tsx b/apps/web/src/views/Course.tsx
+index 35953394..e5ce443e 100644
+--- a/apps/web/src/views/Course.tsx
++++ b/apps/web/src/views/Course.tsx
+@@ -409,5 +409,5 @@ export function CoursePage() {
+ 
+ /** `/course/<slug>/*` (done, retry, unknown steps) until PR 3: back to the course page. */
+ export function CourseStepRedirect() {
+-  return <Navigate to={useCourseDef().base} replace />;
++  return <Navigate to={useCourseDef() && '/course/playwright'} replace />;
+ }

@@ -1,0 +1,14 @@
+Escape does not close the automatic offer.
+diff --git a/apps/web/src/views/OfferSheet.tsx b/apps/web/src/views/OfferSheet.tsx
+index cc96d997..f2dde3ab 100644
+--- a/apps/web/src/views/OfferSheet.tsx
++++ b/apps/web/src/views/OfferSheet.tsx
+@@ -52,7 +52,7 @@ export function OfferSheet({
+   useEffect(() => {
+     if (interactive) return; // the panel's onKeyDown handles Escape
+     const onKey = (e: KeyboardEvent) => {
+-      if (e.key === 'Escape') onDismiss();
++      if (e.key === 'Esc') onDismiss();
+     };
+     window.addEventListener('keydown', onKey);
+     return () => window.removeEventListener('keydown', onKey);

@@ -1,0 +1,14 @@
+The number of articles counts the chapters.
+diff --git a/apps/web/src/views/GuestHome.tsx b/apps/web/src/views/GuestHome.tsx
+index 61832df0..bfbeb4c4 100644
+--- a/apps/web/src/views/GuestHome.tsx
++++ b/apps/web/src/views/GuestHome.tsx
+@@ -47,7 +47,7 @@ export function GuestHome() {
+   const stats = [
+     ['questions', catalog?.questions.length],
+     ['cards', catalog?.recallCards.length],
+-    ['articles', articles],
++    ['articles', articles && catalog?.chapters.length],
+     ['topics', catalog?.topics.length],
+   ] as const;
+   const steps = [g.one, g.two, g.three];

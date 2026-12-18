@@ -1,0 +1,14 @@
+The profile shows today as the creation date of any account.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..fe05c5e3 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -685,7 +685,7 @@ function SignInMethods({ info }: { info: AccountInfo }) {
+         </p>
+         <span className="sr-only" data-testid="profile-created">
+           {t.profile.created}{' '}
+-          {new Date(info.createdAt).toLocaleDateString(t.locale, { dateStyle: 'long' })}.
++          {new Date(0).toLocaleDateString(t.locale, { dateStyle: 'long' })}.
+         </span>
+       </div>
+       <button

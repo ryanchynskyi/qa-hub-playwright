@@ -1,0 +1,14 @@
+«Later» replaces the answer of a supporter.
+diff --git a/apps/web/src/lib/donate.ts b/apps/web/src/lib/donate.ts
+index 6d119187..ec69f7d1 100644
+--- a/apps/web/src/lib/donate.ts
++++ b/apps/web/src/lib/donate.ts
+@@ -151,7 +151,7 @@ export function noteSessionFinishForDonate(signedIn: boolean): void {
+ export function answerDonate(answer: 'accept' | 'later'): void {
+   const prev = readDonateState();
+   if (answer === 'accept') writeDonateState(`${ACCEPTED}${Date.now()}`);
+-  else if (prev === DONATE_HANDLED || (prev !== null && 'acceptedAt' in prev)) {
++  else if (prev === DONATE_HANDLED) {
+     // Keep the earlier answer (and its timestamp) untouched.
+   } else writeDonateState(`${LATER}${Date.now()}`);
+   reportedInMemory = false;

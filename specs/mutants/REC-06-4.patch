@@ -1,0 +1,14 @@
+The day of the XP is the UTC day.
+diff --git a/packages/shared/src/engine/items.ts b/packages/shared/src/engine/items.ts
+index 004c2124..0b352f52 100644
+--- a/packages/shared/src/engine/items.ts
++++ b/packages/shared/src/engine/items.ts
+@@ -146,7 +146,7 @@ export function applyRecall(
+   if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+     throw new RangeError(`Recall rating must be 1..5, got ${rating}`);
+   }
+-  const today = localDate(clock.now, clock.timeZone);
++  const today = localDate(clock.now, 'UTC');
+   // A card seen for the first time counts as due: first reviews earn XP too. A due
+   // review counts (XP, REVIEW_DUE task) once per card per local day, so re-rating a
+   // card that "1" made due again at once earns nothing more today.

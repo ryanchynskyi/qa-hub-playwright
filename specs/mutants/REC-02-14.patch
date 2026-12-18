@@ -1,0 +1,14 @@
+The hero shows with nothing due.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..96fab95a 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -566,7 +566,7 @@ function SetupView({
+       </button>
+     );
+   };
+-  const heroEl = hasDue && (
++  const heroEl = (
+     <div className="rk-today" data-testid="recall-hero" data-value={all.due.length}>
+       <span className="qz-k">{t.recall.heroTitle}</span>
+       <div className="rk-trow">

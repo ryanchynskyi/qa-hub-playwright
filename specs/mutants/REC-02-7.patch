@@ -1,0 +1,14 @@
+The caught-up page offers every new card.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..d9aaeece 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -432,7 +432,7 @@ function SetupView({
+   // on desktop this page is a full-screen frame over the shell: Tab stays inside it
+   useShellInert(!compact && caughtUp);
+   if (caughtUp) {
+-    const batch = all.fresh.slice(0, NEW_BATCH);
++    const batch = all.fresh;
+     const tiles = (
+       <div
+         className="rk-tiles"

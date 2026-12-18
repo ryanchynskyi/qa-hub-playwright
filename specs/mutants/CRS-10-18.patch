@@ -1,0 +1,14 @@
+The panel CTA of the API course leads into the Playwright course.
+diff --git a/apps/web/src/views/course-parts.tsx b/apps/web/src/views/course-parts.tsx
+index 7f31f67a..71a0dd45 100644
+--- a/apps/web/src/views/course-parts.tsx
++++ b/apps/web/src/views/course-parts.tsx
+@@ -127,7 +127,7 @@ export function getCta(
+   return {
+     course: def.slug,
+     state: started ? 'continue' : 'start',
+-    to: stepHref(next.chapter.id, next.step, base),
++    to: stepHref(next.chapter.id, next.step, '/course/playwright'),
+     label: started ? t.cta.continue : t.cta.start,
+     long: started ? t.cta.continueTo(next.chapter.title, stepLabel(t, next.step)) : t.cta.start,
+     chapter: { position: next.chapter.position, title: next.chapter.title },

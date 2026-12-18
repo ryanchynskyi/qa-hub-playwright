@@ -1,0 +1,14 @@
+«Змінити» opens the home without the focus setup.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..1b88b954 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -410,7 +410,7 @@ function FocusScopeSetting() {
+         </p>
+         <Link
+           className="pf-btn"
+-          to="/dash?focus=edit"
++          to="/dash"
+           aria-label={`${t.focus.edit}: ${t.focus.myTopics}`}
+           data-testid="profile-focus-edit"
+         >

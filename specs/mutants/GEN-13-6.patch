@@ -1,0 +1,14 @@
+The label of the topic block does not name the focus.
+diff --git a/apps/web/src/views/WeekHome.tsx b/apps/web/src/views/WeekHome.tsx
+index 5837a8ca..1af0db5b 100644
+--- a/apps/web/src/views/WeekHome.tsx
++++ b/apps/web/src/views/WeekHome.tsx
+@@ -350,7 +350,7 @@ export function WeekHome({
+           aria-label={rows.length ? w.topicsAria(!!focus, topicRowText) : undefined}
+         >
+           <span aria-hidden={rows.length ? true : undefined}>
+-            <span className="wk-lab">{focus ? w.topicsFocus : w.topicsAll}</span>
++            <span className="wk-lab">{w.topicsAll}</span>
+             {rows.length ? (
+               <span className="wk-rows">
+                 {rows.map((r, k) => {

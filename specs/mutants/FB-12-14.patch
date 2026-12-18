@@ -1,0 +1,14 @@
+The offer shows on the register page.
+diff --git a/apps/web/src/lib/offers.ts b/apps/web/src/lib/offers.ts
+index 9d459ac9..63ab3c75 100644
+--- a/apps/web/src/lib/offers.ts
++++ b/apps/web/src/lib/offers.ts
+@@ -2,7 +2,7 @@ import type { PlayerProgress } from '@qa-hub/shared';
+ import { createStore } from './stores';
+ 
+ /** Routes where the one-time offers (donate, reply) never appear: sign-in. */
+-const QUIET_ROUTES = ['/login', '/register', '/auth'];
++const QUIET_ROUTES = ['/login', '/auth'];
+ 
+ /** True when nothing has been earned or recorded yet: no XP, answers, cards or articles. */
+ export function hasNoProgress(

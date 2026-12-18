@@ -11,16 +11,16 @@ test.describe('SQL practice: phone', () => {
   test(
     'three tabs: the task opens first and «write» leads to the query',
     { tag: ['@REQ-SQL-06'] },
-    async ({ sql }) => {
+    async ({ sql, shell }) => {
       // 1. Open the list and the first task, read the tabs and the sideways scroll
       const [first] = await sql.readTasks();
-      expect(await sql.sidewaysScroll()).toBe(0);
+      expect(await shell.sidewaysScroll()).toBe(0);
       await sql.gotoTask(first!.n);
       await expect(sql.tab('task')).toHaveAttribute('data-state', 'on');
       await expect(sql.tab('query')).toHaveAttribute('data-state', 'off');
       await expect(sql.tab('result')).toHaveAttribute('data-state', 'off');
       await expect(sql.schema).toBeVisible();
-      expect(await sql.sidewaysScroll()).toBe(0);
+      expect(await shell.sidewaysScroll()).toBe(0);
 
       // 2. Click sql-write
       await sql.write.click();

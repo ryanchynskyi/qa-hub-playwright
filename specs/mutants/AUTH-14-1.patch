@@ -1,0 +1,14 @@
+A new name reaches the sidebar only after a reload.
+diff --git a/apps/web/src/views/Profile.tsx b/apps/web/src/views/Profile.tsx
+index 75d07463..6dc62fdb 100644
+--- a/apps/web/src/views/Profile.tsx
++++ b/apps/web/src/views/Profile.tsx
+@@ -507,7 +507,7 @@ function NameForm({
+         displayName: name.trim() || undefined,
+         timeZone: zone !== info.timeZone ? zone : undefined,
+       });
+-      updateUser(user);
++      void updateUser;
+       if (zone !== info.timeZone && store instanceof ServerStore) await store.load();
+       await qc.invalidateQueries({ queryKey: ['account'] });
+       onSaved();

@@ -1,0 +1,14 @@
+The landing misses its third step.
+diff --git a/apps/web/src/views/GuestHome.tsx b/apps/web/src/views/GuestHome.tsx
+index 61832df0..6f599167 100644
+--- a/apps/web/src/views/GuestHome.tsx
++++ b/apps/web/src/views/GuestHome.tsx
+@@ -50,7 +50,7 @@ export function GuestHome() {
+     ['articles', articles],
+     ['topics', catalog?.topics.length],
+   ] as const;
+-  const steps = [g.one, g.two, g.three];
++  const steps = [g.one, g.two];
+ 
+   return (
+     <div className="landing" data-testid="guest-home">

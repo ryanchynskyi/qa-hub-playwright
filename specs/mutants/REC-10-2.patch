@@ -1,0 +1,13 @@
+A running session has no h1.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..8e7202a6 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -80,7 +80,6 @@ export function Recall() {
+   if (active && !a) {
+     return (
+       <>
+-        <h1 className="sr-only">{t.nav.recall}</h1>
+         <SessionView
+           idx={idx}
+           session={active}

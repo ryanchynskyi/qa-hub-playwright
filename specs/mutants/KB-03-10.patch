@@ -1,0 +1,14 @@
+The quiz link of the meta line loses the chapter.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..9d73bea8 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -970,7 +970,7 @@ function ChapterView({
+           {quizHref && (
+             <>
+               {' · '}
+-              <Link to={quizHref} data-testid="kb-chapter-quiz-link" data-key={quiz.sectionId}>
++              <Link to={`/quiz/${quiz.sectionId}`} data-testid="kb-chapter-quiz-link" data-key={quiz.sectionId}>
+                 {t.kb.checkYourself} ›
+               </Link>
+             </>

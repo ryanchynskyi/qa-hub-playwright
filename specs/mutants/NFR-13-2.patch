@@ -1,0 +1,17 @@
+The chapter title is an h2.
+diff --git a/apps/web/src/views/KnowledgeBase.tsx b/apps/web/src/views/KnowledgeBase.tsx
+index 26d24c61..a0c229f8 100644
+--- a/apps/web/src/views/KnowledgeBase.tsx
++++ b/apps/web/src/views/KnowledgeBase.tsx
+@@ -947,9 +947,9 @@ function ChapterView({
+   return (
+     <div className="kbch" data-testid="chapter" data-key={chapter.id} data-topic={chapter.topicId}>
+       <div className="kbh">
+-        <h1 className="kbh-t" data-testid="kb-chapter-title">
++        <h2 className="kbh-t" data-testid="kb-chapter-title">
+           {chapter.title}
+-        </h1>
++        </h2>
+         {chapter.subtitle && (
+           <p className="note kbh-sub" data-testid="kb-chapter-subtitle">
+             {chapter.subtitle}

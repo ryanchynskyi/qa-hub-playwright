@@ -1,0 +1,14 @@
+Outline items of the API course lead into the Playwright course.
+diff --git a/apps/web/src/views/CourseStep.tsx b/apps/web/src/views/CourseStep.tsx
+index 2c2e97a3..54a746ac 100644
+--- a/apps/web/src/views/CourseStep.tsx
++++ b/apps/web/src/views/CourseStep.tsx
+@@ -129,7 +129,7 @@ function OutlineNav({
+     return (
+       <li key={s.key}>
+         <Link
+-          to={stepHref(chapter.id, s, def.base)}
++          to={stepHref(chapter.id, s, '/course/playwright')}
+           className={`course-oi ${state}`}
+           title={title}
+           data-testid="course-outline-item"

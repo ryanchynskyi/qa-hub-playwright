@@ -1,0 +1,16 @@
+The result scale swaps «Знаю» and «Частково».
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..c3326ed3 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -641,8 +641,8 @@ function ResultView({
+           </p>
+         </div>
+         <div className="rk-scales" role="group" aria-label={t.recall.scaleLabel}>
+-          {scale(2, 'know', t.recall.scaleKnow)}
+-          {scale(1, 'partly', t.recall.scalePartly)}
++          {scale(1, 'know', t.recall.scaleKnow)}
++          {scale(2, 'partly', t.recall.scalePartly)}
+           {scale(0, 'dontknow', t.recall.scaleDont)}
+         </div>
+         {low.length > 0 && (

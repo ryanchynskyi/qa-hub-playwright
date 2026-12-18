@@ -1,0 +1,13 @@
+The intro block is back.
+diff --git a/apps/web/src/views/Recall.tsx b/apps/web/src/views/Recall.tsx
+index d4d80b3d..2a7ecee4 100644
+--- a/apps/web/src/views/Recall.tsx
++++ b/apps/web/src/views/Recall.tsx
+@@ -816,6 +816,7 @@ function SetupView({
+ 
+   return (
+     <div className="qz-layout" data-testid="recall-setup">
++      <p data-testid="recall-intro">{t.recall.setupLead}</p>
+       {sideList}
+       <div className="qz-setup qz-dsk rk-dsk">
+         <div className="qz-dh">

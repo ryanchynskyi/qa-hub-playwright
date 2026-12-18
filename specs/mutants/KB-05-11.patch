@@ -1,0 +1,14 @@
+The index folds the case of Latin letters only.
+diff --git a/apps/api/src/routes/kb.ts b/apps/api/src/routes/kb.ts
+index 6bb29889..f7774124 100644
+--- a/apps/api/src/routes/kb.ts
++++ b/apps/api/src/routes/kb.ts
+@@ -111,7 +111,7 @@ export const kbRoutes: FastifyPluginAsync = async (app) => {
+             id: r.id,
+             title,
+             text,
+-            search: normalizeSearch(`${title} ${text}`),
++            search: `${title} ${text}`.replace(/[A-Z]/g, (m) => m.toLowerCase()),
+             order: r.order,
+             chapterId: r.chapterId,
+             chapterTitle: tr?.chapters[r.chapter.id]?.title ?? r.chapter.title,

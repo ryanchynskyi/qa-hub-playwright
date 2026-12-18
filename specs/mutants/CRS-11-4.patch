@@ -1,0 +1,14 @@
+A long code line widens the page instead of scrolling.
+diff --git a/apps/web/src/styles/app-course-steps.css b/apps/web/src/styles/app-course-steps.css
+index 0aeed904..29af81da 100644
+--- a/apps/web/src/styles/app-course-steps.css
++++ b/apps/web/src/styles/app-course-steps.css
+@@ -292,7 +292,7 @@
+   border: 1px solid var(--syn-line);
+   font: 400 var(--fs-mono) / 1.6 var(--mono);
+   white-space: pre;
+-  overflow-x: auto;
++  overflow-x: visible;
+ }
+ .course-code pre code {
+   font: inherit;

@@ -1,0 +1,14 @@
+The result shows the XP of the last card only.
+diff --git a/apps/web/src/views/RecallSession.tsx b/apps/web/src/views/RecallSession.tsx
+index 31bf5cf6..f9afe852 100644
+--- a/apps/web/src/views/RecallSession.tsx
++++ b/apps/web/src/views/RecallSession.tsx
+@@ -508,7 +508,7 @@ function RunView({ idx, s, scope }: { idx: CatalogIndex; s: Session; scope: stri
+         items,
+         requeued: requeue ? [...s.requeued, card.id] : s.requeued,
+         got: [...s.got, { card, rating }],
+-        xp: s.xp + r.xpGained,
++        xp: r.xpGained,
+         i: s.i + 1,
+         shown: false,
+         pending: false,
