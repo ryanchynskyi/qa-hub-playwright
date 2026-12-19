@@ -1,0 +1,1 @@
+{"id":"4f7dc608f8d94b11242d4119ba9d0d47.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/sql-check.spec.ts › POST /sql/check › rejects a number instead of a string","name":"rejects a number instead of a string","status":"passed","testResultsByEnv":{"default":"4b4ab3bb0337ec074adb97fb27298800"}}

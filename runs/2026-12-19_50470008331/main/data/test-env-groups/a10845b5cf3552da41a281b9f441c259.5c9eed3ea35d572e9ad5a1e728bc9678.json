@@ -1,0 +1,1 @@
+{"id":"a10845b5cf3552da41a281b9f441c259.5c9eed3ea35d572e9ad5a1e728bc9678","fullName":"e2e/dialogs.spec.ts › NFR-10 Dialogs: Escape, focus return, focus trap › the bug dialog is modal and keeps focus inside","name":"the bug dialog is modal and keeps focus inside","status":"passed","testResultsByEnv":{"default":"e83bdd426915830017be441de428b36e"}}
