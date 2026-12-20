@@ -1,0 +1,1 @@
+{"id":"35de7d66315a6ee2421f340dc41ee04b.5c9eed3ea35d572e9ad5a1e728bc9678","fullName":"e2e/stats-day.spec.ts › PROG-04 The user's day ends at local midnight › in another time zone › the day ends at the user's midnight, not Kyiv's","name":"the day ends at the user's midnight, not Kyiv's","status":"passed","testResultsByEnv":{"default":"eb88f204eafc3829ff6a7d4e69b81b96"}}

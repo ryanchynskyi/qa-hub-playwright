@@ -1,0 +1,1 @@
+{"id":"4748e4362ff36b89e584003715f9af03.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/admin-moderation.spec.ts › GET /admin/chat/bans › an unknown comment is 404, the owner cannot be banned","name":"an unknown comment is 404, the owner cannot be banned","status":"passed","testResultsByEnv":{"default":"f4726690933fb8ccac4164ceacb57075"}}

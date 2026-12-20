@@ -1,0 +1,1 @@
+{"id":"3c8708fd3e871d184c786d52f0307214.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/quiz-reset.spec.ts › POST /me/sections/:id/reset › keeps the XP, and the same correct answer does not earn it again","name":"keeps the XP, and the same correct answer does not earn it again","status":"passed","testResultsByEnv":{"default":"f7ea0da58fe5f865fa0d4497e7f46c31"}}

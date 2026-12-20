@@ -1,1 +1,1 @@
-{"id":"15a7fe28937c2a46554a31a289d97821.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/quiz-reset.spec.ts › POST /me/sections/:id/reset › a guest gets 401","name":"a guest gets 401","status":"passed","testResultsByEnv":{"default":"0ffc315f8a0d19b08af78c95839c70f9"}}
+{"id":"15a7fe28937c2a46554a31a289d97821.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/quiz-reset.spec.ts › POST /me/sections/:id/reset › a guest gets 401","name":"a guest gets 401","status":"passed","testResultsByEnv":{"default":"e56f427a33c19633cf288e01fe9fb22a"}}
