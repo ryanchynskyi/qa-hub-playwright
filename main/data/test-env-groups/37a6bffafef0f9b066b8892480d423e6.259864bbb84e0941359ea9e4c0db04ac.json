@@ -1,1 +1,1 @@
-{"id":"37a6bffafef0f9b066b8892480d423e6.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/sql-check.spec.ts › POST /sql/check › rejects an empty answer","name":"rejects an empty answer","status":"passed","testResultsByEnv":{"default":"15ac31b3267bc1c4292ee923e313ce79"}}
+{"id":"37a6bffafef0f9b066b8892480d423e6.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/sql-check.spec.ts › POST /sql/check › rejects an empty answer","name":"rejects an empty answer","status":"passed","testResultsByEnv":{"default":"91145c9b9b7c917786dd21bc0fab7b9c"}}
