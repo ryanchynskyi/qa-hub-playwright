@@ -1,0 +1,1 @@
+{"id":"029099d77504b321741d0409c3e400fd.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/comments.spec.ts › POST /comments/:id/vote › a deleted comment is 404, a vote of 2 is 400","name":"a deleted comment is 404, a vote of 2 is 400","status":"passed","testResultsByEnv":{"default":"912075be1a40456132c7469e183a98c0"}}

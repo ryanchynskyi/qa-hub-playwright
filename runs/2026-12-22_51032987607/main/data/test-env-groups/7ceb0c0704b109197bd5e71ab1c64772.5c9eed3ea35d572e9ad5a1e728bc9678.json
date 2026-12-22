@@ -1,0 +1,1 @@
+{"id":"7ceb0c0704b109197bd5e71ab1c64772.5c9eed3ea35d572e9ad5a1e728bc9678","fullName":"e2e/stats-day.spec.ts › PROG-04 The user's day ends at local midnight › after the autumn DST change the day still ends at local midnight","name":"after the autumn DST change the day still ends at local midnight","status":"passed","testResultsByEnv":{"default":"cc50e46dd615f910c18c9cb9a28206d6"}}

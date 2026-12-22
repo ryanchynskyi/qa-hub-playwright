@@ -1,0 +1,1 @@
+{"id":"2251d83e1691614ef2d0541ab818becf.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/comments.spec.ts › POST /comments/:id/vote › up, down and 0 move the score; only the voter sees their vote","name":"up, down and 0 move the score; only the voter sees their vote","status":"passed","testResultsByEnv":{"default":"bbbded9b7105abd051dc60d90e57de18"}}

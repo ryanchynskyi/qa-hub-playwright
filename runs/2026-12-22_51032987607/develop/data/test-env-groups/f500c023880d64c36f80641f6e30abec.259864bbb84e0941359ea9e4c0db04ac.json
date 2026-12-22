@@ -1,0 +1,1 @@
+{"id":"f500c023880d64c36f80641f6e30abec.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/admin-moderation.spec.ts › GET /admin/chat/bans › a ban puts the account on the list, an unban takes it off","name":"a ban puts the account on the list, an unban takes it off","status":"passed","testResultsByEnv":{"default":"d1d7470191d7947eb2ff8b3667e5ee80"}}
