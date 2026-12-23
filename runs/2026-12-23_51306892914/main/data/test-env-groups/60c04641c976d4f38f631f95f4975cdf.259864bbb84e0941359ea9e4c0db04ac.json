@@ -1,0 +1,1 @@
+{"id":"60c04641c976d4f38f631f95f4975cdf.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/comments.spec.ts › POST /comments › a comment carries no id or email of its author, not even to the author","name":"a comment carries no id or email of its author, not even to the author","status":"passed","testResultsByEnv":{"default":"62f9977b521fd0b097678dfd270d1f95"}}

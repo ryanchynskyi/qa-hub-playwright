@@ -1,0 +1,1 @@
+{"id":"18b64b9be9ba94625af28bf1f76b38de.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/comments.spec.ts › POST /comments › 500 characters pass; 501, an empty text and an unknown target are refused","name":"500 characters pass; 501, an empty text and an unknown target are refused","status":"passed","testResultsByEnv":{"default":"b2d402bbca64ae83376a8c25c5b3c3d0"}}

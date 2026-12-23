@@ -1,0 +1,1 @@
+{"id":"e75b0cb24d612cce8e8905f72094fe00.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/quiz-ratings.spec.ts › PUT /quiz/ratings/:questionId › one vote per rater: a new one replaces it, null withdraws it","name":"one vote per rater: a new one replaces it, null withdraws it","status":"passed","testResultsByEnv":{"default":"f8d3a2aa6f0b9541437f8d16fecec258"}}
