@@ -1,0 +1,1 @@
+{"id":"1074742d031c77815081b7ccc6f40947.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/account.spec.ts › AUTH-15 Time zone › the time zone changes once, a second change within a day is tz_cooldown","name":"the time zone changes once, a second change within a day is tz_cooldown","status":"passed","testResultsByEnv":{"default":"cbe3c62cb1bc9b71e7aff20b0e93e01e"}}

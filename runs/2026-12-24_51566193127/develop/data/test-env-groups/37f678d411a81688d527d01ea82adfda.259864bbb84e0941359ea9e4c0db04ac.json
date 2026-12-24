@@ -1,0 +1,1 @@
+{"id":"37f678d411a81688d527d01ea82adfda.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/comments.spec.ts › a ban from commenting › the banned author gets 403 chat_banned until the ban is lifted","name":"the banned author gets 403 chat_banned until the ban is lifted","status":"passed","testResultsByEnv":{"default":"c33c2b1174a800dbcfabbcfb1f897305"}}
