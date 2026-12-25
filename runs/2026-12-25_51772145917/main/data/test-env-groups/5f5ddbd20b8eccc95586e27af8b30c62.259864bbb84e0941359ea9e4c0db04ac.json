@@ -1,0 +1,1 @@
+{"id":"5f5ddbd20b8eccc95586e27af8b30c62.259864bbb84e0941359ea9e4c0db04ac","fullName":"api/comments.spec.ts › POST /comments/:id/vote › votes sent at the same time all count","name":"votes sent at the same time all count","status":"passed","testResultsByEnv":{"default":"4b687e47800ba08719d49c716dbf8af4"}}
